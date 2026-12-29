@@ -1,0 +1,1 @@
+var e={UploaderFile:`interface UploaderFile { id: string; name: string; size?: string; state?: UploaderFileState; progress?: number; caption?: ReactNode; error?: ReactNode; previewUrl?: string; }`,UploaderFileState:`type UploaderFileState = "uploading" | "uploaded" | "replaceable" | "alert"`};export{e as types};

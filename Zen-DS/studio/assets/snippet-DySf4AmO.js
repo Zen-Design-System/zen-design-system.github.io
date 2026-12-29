@@ -1,0 +1,4 @@
+function e(e){let t=e.split(/\r\n|\n|\r/);return t.map((e,n)=>{let r=e.replace(/\t/g,` `);return n>0&&(r=r.replace(/^ +/,``)),n<t.length-1&&(r=r.replace(/ +$/,``)),r}).filter(Boolean).join(` `)}var t={sourceType:`module`,plugins:[`jsx`,`typescript`]};function n(e,n){try{return{ast:e(n,t),source:n}}catch(r){let i=n.split(`
+`),a=i.findIndex((e,t)=>/^<[A-Za-z>]/.test(e)&&!i.slice(0,t).some(e=>/^<[A-Za-z>]/.test(e)));if(a<0)throw r;let o=`${i.slice(0,a).join(`
+`)}\n<>\n${i.slice(a).join(`
+`)}\n</>;\n`;try{return{ast:e(o,t),source:o}}catch(e){throw r instanceof Error&&r.message.startsWith(`Adjacent JSX`)?e:r}}}export{n,e as t};

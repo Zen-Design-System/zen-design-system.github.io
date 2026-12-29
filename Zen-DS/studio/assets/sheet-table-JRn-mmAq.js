@@ -1,0 +1,1 @@
+var e={SheetTableColumn:`interface SheetTableColumn<T> { id: string; header: ReactNode; width?: string; cell?: (row: T, index: number) => ReactNode; content?: SheetTableContent; field?: string; bold?: boolean; }`,SheetTableContent:`type SheetTableContent = "text" | "code" | "keys"`};export{e as types};

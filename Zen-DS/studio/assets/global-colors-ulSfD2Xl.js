@@ -1,0 +1,7691 @@
+var e=`{
+  "Global Colors": {
+    "modes": [
+      "Zen",
+      "Zen-High-Contrast"
+    ],
+    "tokens": [
+      {
+        "name": "Light/Tomato/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFCFA",
+          "Zen-High-Contrast": "#FFFCFA"
+        }
+      },
+      {
+        "name": "Light/Tomato/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF5F3",
+          "Zen-High-Contrast": "#FFF5F3"
+        }
+      },
+      {
+        "name": "Light/Tomato/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE7E1",
+          "Zen-High-Contrast": "#FFE7E1"
+        }
+      },
+      {
+        "name": "Light/Tomato/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFD3C7",
+          "Zen-High-Contrast": "#FFD3C7"
+        }
+      },
+      {
+        "name": "Light/Tomato/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFC0AF",
+          "Zen-High-Contrast": "#FFC0AF"
+        }
+      },
+      {
+        "name": "Light/Tomato/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFAE99",
+          "Zen-High-Contrast": "#FFAE99"
+        }
+      },
+      {
+        "name": "Light/Tomato/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF9F87",
+          "Zen-High-Contrast": "#FF9F87"
+        }
+      },
+      {
+        "name": "Light/Tomato/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF9176",
+          "Zen-High-Contrast": "#FF9176"
+        }
+      },
+      {
+        "name": "Light/Tomato/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E5532E",
+          "Zen-High-Contrast": "#E5532E"
+        }
+      },
+      {
+        "name": "Light/Tomato/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CB3A13",
+          "Zen-High-Contrast": "#CB3A13"
+        }
+      },
+      {
+        "name": "Light/Tomato/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#941B00",
+          "Zen-High-Contrast": "#941B00"
+        }
+      },
+      {
+        "name": "Light/Tomato/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#580300",
+          "Zen-High-Contrast": "#580300"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF690505",
+          "Zen-High-Contrast": "#FF690505"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF2F050C",
+          "Zen-High-Contrast": "#FF2F050C"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF34011E",
+          "Zen-High-Contrast": "#FF34011E"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF370038",
+          "Zen-High-Contrast": "#FF370038"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF360050",
+          "Zen-High-Contrast": "#891C008A"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF350066",
+          "Zen-High-Contrast": "#981F009E"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF330078",
+          "Zen-High-Contrast": "#A42000AE"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF330089",
+          "Zen-High-Contrast": "#FF330089"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DF2D00D1",
+          "Zen-High-Contrast": "#DF2D00D1"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C72A00EC",
+          "Zen-High-Contrast": "#C72A00EC"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#941B00",
+          "Zen-High-Contrast": "#941B00"
+        }
+      },
+      {
+        "name": "Light/Tomato-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#580300",
+          "Zen-High-Contrast": "#580300"
+        }
+      },
+      {
+        "name": "Light/Crimson/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFBFC",
+          "Zen-High-Contrast": "#FFFBFC"
+        }
+      },
+      {
+        "name": "Light/Crimson/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF5F5",
+          "Zen-High-Contrast": "#FFF5F5"
+        }
+      },
+      {
+        "name": "Light/Crimson/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE6E9",
+          "Zen-High-Contrast": "#FFE6E9"
+        }
+      },
+      {
+        "name": "Light/Crimson/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFD2D7",
+          "Zen-High-Contrast": "#FFD2D7"
+        }
+      },
+      {
+        "name": "Light/Crimson/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFBDC6",
+          "Zen-High-Contrast": "#FFBDC6"
+        }
+      },
+      {
+        "name": "Light/Crimson/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFABB8",
+          "Zen-High-Contrast": "#FFABB8"
+        }
+      },
+      {
+        "name": "Light/Crimson/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF9BAC",
+          "Zen-High-Contrast": "#FF9BAC"
+        }
+      },
+      {
+        "name": "Light/Crimson/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF8CA2",
+          "Zen-High-Contrast": "#FF8CA2"
+        }
+      },
+      {
+        "name": "Light/Crimson/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E94E75",
+          "Zen-High-Contrast": "#E94E75"
+        }
+      },
+      {
+        "name": "Light/Crimson/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CF3461",
+          "Zen-High-Contrast": "#CF3461"
+        }
+      },
+      {
+        "name": "Light/Crimson/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#941140",
+          "Zen-High-Contrast": "#941140"
+        }
+      },
+      {
+        "name": "Light/Crimson/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#590023",
+          "Zen-High-Contrast": "#590023"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF054404",
+          "Zen-High-Contrast": "#FF054404"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF05050A",
+          "Zen-High-Contrast": "#FF05050A"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF022119",
+          "Zen-High-Contrast": "#FF022119"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF011D2D",
+          "Zen-High-Contrast": "#FF011D2D"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF002342",
+          "Zen-High-Contrast": "#7E00137C"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF002854",
+          "Zen-High-Contrast": "#8F00188B"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF012C64",
+          "Zen-High-Contrast": "#9A001E9A"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF003173",
+          "Zen-High-Contrast": "#FF003173"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DF0038B1",
+          "Zen-High-Contrast": "#DF0038B1"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C30039CB",
+          "Zen-High-Contrast": "#C30039CB"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8C0033EE",
+          "Zen-High-Contrast": "#8C0033EE"
+        }
+      },
+      {
+        "name": "Light/Crimson-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#590023",
+          "Zen-High-Contrast": "#590023"
+        }
+      },
+      {
+        "name": "Light/Pink/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFBFD",
+          "Zen-High-Contrast": "#FFFBFD"
+        }
+      },
+      {
+        "name": "Light/Pink/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF5F9",
+          "Zen-High-Contrast": "#FFF5F9"
+        }
+      },
+      {
+        "name": "Light/Pink/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE5F2",
+          "Zen-High-Contrast": "#FFE5F2"
+        }
+      },
+      {
+        "name": "Light/Pink/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFD0E8",
+          "Zen-High-Contrast": "#FFD0E8"
+        }
+      },
+      {
+        "name": "Light/Pink/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFBADF",
+          "Zen-High-Contrast": "#FFBADF"
+        }
+      },
+      {
+        "name": "Light/Pink/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA7D9",
+          "Zen-High-Contrast": "#FFA7D9"
+        }
+      },
+      {
+        "name": "Light/Pink/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF96D3",
+          "Zen-High-Contrast": "#FF96D3"
+        }
+      },
+      {
+        "name": "Light/Pink/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF86CF",
+          "Zen-High-Contrast": "#FF86CF"
+        }
+      },
+      {
+        "name": "Light/Pink/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E854B2",
+          "Zen-High-Contrast": "#E854B2"
+        }
+      },
+      {
+        "name": "Light/Pink/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CD3B9C",
+          "Zen-High-Contrast": "#C63496"
+        }
+      },
+      {
+        "name": "Light/Pink/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8F146B",
+          "Zen-High-Contrast": "#8F146B"
+        }
+      },
+      {
+        "name": "Light/Pink/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#570041",
+          "Zen-High-Contrast": "#570041"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF058204",
+          "Zen-High-Contrast": "#FF058204"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF05690A",
+          "Zen-High-Contrast": "#FF05690A"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF00801A",
+          "Zen-High-Contrast": "#FF00801A"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF01832F",
+          "Zen-High-Contrast": "#FF01832F"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF008945",
+          "Zen-High-Contrast": "#8100477F"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF019158",
+          "Zen-High-Contrast": "#91005590"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF009469",
+          "Zen-High-Contrast": "#9E005FA1"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF009A79",
+          "Zen-High-Contrast": "#FF009A79"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DD008CAB",
+          "Zen-High-Contrast": "#DD008CAB"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BE007EC4",
+          "Zen-High-Contrast": "#B7007BCB"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#86005EEB",
+          "Zen-High-Contrast": "#86005EEB"
+        }
+      },
+      {
+        "name": "Light/Pink-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#570041",
+          "Zen-High-Contrast": "#570041"
+        }
+      },
+      {
+        "name": "Light/Plum/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFBFF",
+          "Zen-High-Contrast": "#FFFBFF"
+        }
+      },
+      {
+        "name": "Light/Plum/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF4FE",
+          "Zen-High-Contrast": "#FFF4FE"
+        }
+      },
+      {
+        "name": "Light/Plum/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE4FD",
+          "Zen-High-Contrast": "#FFE4FD"
+        }
+      },
+      {
+        "name": "Light/Plum/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FCCFFB",
+          "Zen-High-Contrast": "#FCCFFB"
+        }
+      },
+      {
+        "name": "Light/Plum/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F7BBF6",
+          "Zen-High-Contrast": "#F7BBF6"
+        }
+      },
+      {
+        "name": "Light/Plum/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F5A8F5",
+          "Zen-High-Contrast": "#F5A8F5"
+        }
+      },
+      {
+        "name": "Light/Plum/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F595F7",
+          "Zen-High-Contrast": "#F595F7"
+        }
+      },
+      {
+        "name": "Light/Plum/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EC8CEF",
+          "Zen-High-Contrast": "#EC8CEF"
+        }
+      },
+      {
+        "name": "Light/Plum/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BB4ABF",
+          "Zen-High-Contrast": "#BB4ABF"
+        }
+      },
+      {
+        "name": "Light/Plum/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#A332A9",
+          "Zen-High-Contrast": "#A332A9"
+        }
+      },
+      {
+        "name": "Light/Plum/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#781A7F",
+          "Zen-High-Contrast": "#781A7F"
+        }
+      },
+      {
+        "name": "Light/Plum/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#46004E",
+          "Zen-High-Contrast": "#46004E"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF05FF04",
+          "Zen-High-Contrast": "#FF05FF04"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF05E80B",
+          "Zen-High-Contrast": "#FF05E80B"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF00EC1B",
+          "Zen-High-Contrast": "#FF00EC1B"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EF01EA30",
+          "Zen-High-Contrast": "#EF01EA30"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E100DD44",
+          "Zen-High-Contrast": "#7300717F"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E201E257",
+          "Zen-High-Contrast": "#8200828F"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E700EC6A",
+          "Zen-High-Contrast": "#910094A2"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D500DC73",
+          "Zen-High-Contrast": "#D500DC73"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9F00A5B5",
+          "Zen-High-Contrast": "#9F00A5B5"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8D0094CD",
+          "Zen-High-Contrast": "#8D0094CD"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#690071E5",
+          "Zen-High-Contrast": "#690071E5"
+        }
+      },
+      {
+        "name": "Light/Plum-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#46004E",
+          "Zen-High-Contrast": "#46004E"
+        }
+      },
+      {
+        "name": "Light/Purple/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FEFBFF",
+          "Zen-High-Contrast": "#FEFBFF"
+        }
+      },
+      {
+        "name": "Light/Purple/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FBF5FF",
+          "Zen-High-Contrast": "#FBF5FF"
+        }
+      },
+      {
+        "name": "Light/Purple/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F5E7FF",
+          "Zen-High-Contrast": "#F5E7FF"
+        }
+      },
+      {
+        "name": "Light/Purple/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EDD4FF",
+          "Zen-High-Contrast": "#EDD4FF"
+        }
+      },
+      {
+        "name": "Light/Purple/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E4C1FF",
+          "Zen-High-Contrast": "#E4C1FF"
+        }
+      },
+      {
+        "name": "Light/Purple/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DDB1FF",
+          "Zen-High-Contrast": "#DDB1FF"
+        }
+      },
+      {
+        "name": "Light/Purple/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D7A3FF",
+          "Zen-High-Contrast": "#D7A3FF"
+        }
+      },
+      {
+        "name": "Light/Purple/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D196FF",
+          "Zen-High-Contrast": "#D196FF"
+        }
+      },
+      {
+        "name": "Light/Purple/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9141C3",
+          "Zen-High-Contrast": "#9141C3"
+        }
+      },
+      {
+        "name": "Light/Purple/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7C29AD",
+          "Zen-High-Contrast": "#7C29AD"
+        }
+      },
+      {
+        "name": "Light/Purple/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#621E8D",
+          "Zen-High-Contrast": "#621E8D"
+        }
+      },
+      {
+        "name": "Light/Purple/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#360057",
+          "Zen-High-Contrast": "#360057"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C105FF04",
+          "Zen-High-Contrast": "#C105FF04"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9B05FF0A",
+          "Zen-High-Contrast": "#9B05FF0A"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9602FF18",
+          "Zen-High-Contrast": "#9602FF18"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9401FF2B",
+          "Zen-High-Contrast": "#9401FF2B"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9001FF3E",
+          "Zen-High-Contrast": "#48007C79"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9000FF4E",
+          "Zen-High-Contrast": "#51008C87"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9000FF5C",
+          "Zen-High-Contrast": "#58009894"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8F00FF69",
+          "Zen-High-Contrast": "#8F00FF69"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6C00AFBE",
+          "Zen-High-Contrast": "#6C00AFBE"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#63009DD6",
+          "Zen-High-Contrast": "#63009DD6"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4D007EE1",
+          "Zen-High-Contrast": "#4D007EE1"
+        }
+      },
+      {
+        "name": "Light/Purple-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#360057",
+          "Zen-High-Contrast": "#360057"
+        }
+      },
+      {
+        "name": "Light/Violet/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FCFCFF",
+          "Zen-High-Contrast": "#FCFCFF"
+        }
+      },
+      {
+        "name": "Light/Violet/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F7F6FF",
+          "Zen-High-Contrast": "#F7F6FF"
+        }
+      },
+      {
+        "name": "Light/Violet/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#ECEAFF",
+          "Zen-High-Contrast": "#ECEAFF"
+        }
+      },
+      {
+        "name": "Light/Violet/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DDD9FF",
+          "Zen-High-Contrast": "#DDD9FF"
+        }
+      },
+      {
+        "name": "Light/Violet/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CEC9FF",
+          "Zen-High-Contrast": "#CEC9FF"
+        }
+      },
+      {
+        "name": "Light/Violet/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C2BAFF",
+          "Zen-High-Contrast": "#C2BAFF"
+        }
+      },
+      {
+        "name": "Light/Violet/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#B7AFFF",
+          "Zen-High-Contrast": "#B7AFFF"
+        }
+      },
+      {
+        "name": "Light/Violet/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#AEA4FF",
+          "Zen-High-Contrast": "#AEA4FF"
+        }
+      },
+      {
+        "name": "Light/Violet/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7755E7",
+          "Zen-High-Contrast": "#7755E7"
+        }
+      },
+      {
+        "name": "Light/Violet/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#643ED0",
+          "Zen-High-Contrast": "#643ED0"
+        }
+      },
+      {
+        "name": "Light/Violet/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4A2BA4",
+          "Zen-High-Contrast": "#4A2BA4"
+        }
+      },
+      {
+        "name": "Light/Violet/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#27006E",
+          "Zen-High-Contrast": "#27006E"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0505FF03",
+          "Zen-High-Contrast": "#0505FF03"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2105FF09",
+          "Zen-High-Contrast": "#2105FF09"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1A02FF15",
+          "Zen-High-Contrast": "#1A02FF15"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1C02FF26",
+          "Zen-High-Contrast": "#1C02FF26"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1800FF36",
+          "Zen-High-Contrast": "#0C007171"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1E00FF45",
+          "Zen-High-Contrast": "#1300847E"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1A00FF50",
+          "Zen-High-Contrast": "#13009087"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1C00FF5B",
+          "Zen-High-Contrast": "#1C00FF5B"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3300DBAA",
+          "Zen-High-Contrast": "#3300DBAA"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3200C1C1",
+          "Zen-High-Contrast": "#3200C1C1"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#250092D4",
+          "Zen-High-Contrast": "#250092D4"
+        }
+      },
+      {
+        "name": "Light/Violet-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#27006E",
+          "Zen-High-Contrast": "#27006E"
+        }
+      },
+      {
+        "name": "Light/Indigo/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FCFCFF",
+          "Zen-High-Contrast": "#FCFCFF"
+        }
+      },
+      {
+        "name": "Light/Indigo/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F5F7FF",
+          "Zen-High-Contrast": "#F5F7FF"
+        }
+      },
+      {
+        "name": "Light/Indigo/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E6ECFF",
+          "Zen-High-Contrast": "#E6ECFF"
+        }
+      },
+      {
+        "name": "Light/Indigo/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D3DCFF",
+          "Zen-High-Contrast": "#D3DCFF"
+        }
+      },
+      {
+        "name": "Light/Indigo/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C0CDFF",
+          "Zen-High-Contrast": "#C0CDFF"
+        }
+      },
+      {
+        "name": "Light/Indigo/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#AFC0FF",
+          "Zen-High-Contrast": "#AFC0FF"
+        }
+      },
+      {
+        "name": "Light/Indigo/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#A1B5FF",
+          "Zen-High-Contrast": "#A1B5FF"
+        }
+      },
+      {
+        "name": "Light/Indigo/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#95ABFF",
+          "Zen-High-Contrast": "#95ABFF"
+        }
+      },
+      {
+        "name": "Light/Indigo/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4752F0",
+          "Zen-High-Contrast": "#4752F0"
+        }
+      },
+      {
+        "name": "Light/Indigo/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#373AD9",
+          "Zen-High-Contrast": "#373AD9"
+        }
+      },
+      {
+        "name": "Light/Indigo/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#272DB1",
+          "Zen-High-Contrast": "#272DB1"
+        }
+      },
+      {
+        "name": "Light/Indigo/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0F0075",
+          "Zen-High-Contrast": "#0F0075"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0505FF03",
+          "Zen-High-Contrast": "#0505FF03"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0537FF0A",
+          "Zen-High-Contrast": "#0537FF0A"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#023FFF19",
+          "Zen-High-Contrast": "#023FFF19"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0135FF2C",
+          "Zen-High-Contrast": "#0135FF2C"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0135FF3F",
+          "Zen-High-Contrast": "#00177A79"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0036FF50",
+          "Zen-High-Contrast": "#001C8D88"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0036FF5E",
+          "Zen-High-Contrast": "#001E9694"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0035FF6A",
+          "Zen-High-Contrast": "#0035FF6A"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#000FEAB8",
+          "Zen-High-Contrast": "#000FEAB8"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0004CFC8",
+          "Zen-High-Contrast": "#0004CFC8"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0007A3D8",
+          "Zen-High-Contrast": "#0007A3D8"
+        }
+      },
+      {
+        "name": "Light/Indigo-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0F0075",
+          "Zen-High-Contrast": "#0F0075"
+        }
+      },
+      {
+        "name": "Light/Cyan/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F9FDFF",
+          "Zen-High-Contrast": "#F9FDFF"
+        }
+      },
+      {
+        "name": "Light/Cyan/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#ECFAFF",
+          "Zen-High-Contrast": "#ECFAFF"
+        }
+      },
+      {
+        "name": "Light/Cyan/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D6F1FC",
+          "Zen-High-Contrast": "#D6F1FC"
+        }
+      },
+      {
+        "name": "Light/Cyan/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BBE3F4",
+          "Zen-High-Contrast": "#BBE3F4"
+        }
+      },
+      {
+        "name": "Light/Cyan/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#A0D6ED",
+          "Zen-High-Contrast": "#A0D6ED"
+        }
+      },
+      {
+        "name": "Light/Cyan/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#84CCEA",
+          "Zen-High-Contrast": "#84CCEA"
+        }
+      },
+      {
+        "name": "Light/Cyan/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#66C3E9",
+          "Zen-High-Contrast": "#66C3E9"
+        }
+      },
+      {
+        "name": "Light/Cyan/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5ABAE1",
+          "Zen-High-Contrast": "#5ABAE1"
+        }
+      },
+      {
+        "name": "Light/Cyan/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#12A2CE",
+          "Zen-High-Contrast": "#12A2CE"
+        }
+      },
+      {
+        "name": "Light/Cyan/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#008AB1",
+          "Zen-High-Contrast": "#007B9F"
+        }
+      },
+      {
+        "name": "Light/Cyan/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#005C79",
+          "Zen-High-Contrast": "#005C79"
+        }
+      },
+      {
+        "name": "Light/Cyan/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#003347",
+          "Zen-High-Contrast": "#003347"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#05ACFF06",
+          "Zen-High-Contrast": "#05ACFF06"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#02BCFF13",
+          "Zen-High-Contrast": "#02BCFF13"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00A8EC29",
+          "Zen-High-Contrast": "#00A8EC29"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0096D644",
+          "Zen-High-Contrast": "#0096D644"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0091CF5F",
+          "Zen-High-Contrast": "#00567B9A"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0095D47B",
+          "Zen-High-Contrast": "#00648CB6"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#009BDA99",
+          "Zen-High-Contrast": "#00759FDC"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0095D1A5",
+          "Zen-High-Contrast": "#0095D1A5"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#009BCAED",
+          "Zen-High-Contrast": "#009BCAED"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#008AB1",
+          "Zen-High-Contrast": "#007B9F"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#005C79",
+          "Zen-High-Contrast": "#005C79"
+        }
+      },
+      {
+        "name": "Light/Cyan-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#003347",
+          "Zen-High-Contrast": "#003347"
+        }
+      },
+      {
+        "name": "Light/Teal/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F7FDFB",
+          "Zen-High-Contrast": "#F7FDFB"
+        }
+      },
+      {
+        "name": "Light/Teal/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EBFBF6",
+          "Zen-High-Contrast": "#EBFBF6"
+        }
+      },
+      {
+        "name": "Light/Teal/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D6F2EB",
+          "Zen-High-Contrast": "#D6F2EB"
+        }
+      },
+      {
+        "name": "Light/Teal/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BBE6DC",
+          "Zen-High-Contrast": "#BBE6DC"
+        }
+      },
+      {
+        "name": "Light/Teal/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9EDACD",
+          "Zen-High-Contrast": "#9EDACD"
+        }
+      },
+      {
+        "name": "Light/Teal/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#81D1C1",
+          "Zen-High-Contrast": "#81D1C1"
+        }
+      },
+      {
+        "name": "Light/Teal/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#60C9B7",
+          "Zen-High-Contrast": "#60C9B7"
+        }
+      },
+      {
+        "name": "Light/Teal/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#52C0AE",
+          "Zen-High-Contrast": "#52C0AE"
+        }
+      },
+      {
+        "name": "Light/Teal/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#02B19C",
+          "Zen-High-Contrast": "#02B19C"
+        }
+      },
+      {
+        "name": "Light/Teal/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#009785",
+          "Zen-High-Contrast": "#008071"
+        }
+      },
+      {
+        "name": "Light/Teal/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#006358",
+          "Zen-High-Contrast": "#006358"
+        }
+      },
+      {
+        "name": "Light/Teal/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#003932",
+          "Zen-High-Contrast": "#003932"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#05C18208",
+          "Zen-High-Contrast": "#05C18208"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#02CC8D14",
+          "Zen-High-Contrast": "#02CC8D14"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00AE8329",
+          "Zen-High-Contrast": "#00AE8329"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00A17C44",
+          "Zen-High-Contrast": "#00A17C44"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#009E7C61",
+          "Zen-High-Contrast": "#005F4D9C"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00A2827E",
+          "Zen-High-Contrast": "#006F5BBA"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00A88C9F",
+          "Zen-High-Contrast": "#008473E9"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00A288AD",
+          "Zen-High-Contrast": "#00A288AD"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00B09BFD",
+          "Zen-High-Contrast": "#00B09BFD"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#009785",
+          "Zen-High-Contrast": "#008071"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#006358",
+          "Zen-High-Contrast": "#006358"
+        }
+      },
+      {
+        "name": "Light/Teal-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#003932",
+          "Zen-High-Contrast": "#003932"
+        }
+      },
+      {
+        "name": "Light/Grass/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F8FDF8",
+          "Zen-High-Contrast": "#F8FDF8"
+        }
+      },
+      {
+        "name": "Light/Grass/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EEFBEE",
+          "Zen-High-Contrast": "#EEFBEE"
+        }
+      },
+      {
+        "name": "Light/Grass/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DCF2DC",
+          "Zen-High-Contrast": "#DCF2DC"
+        }
+      },
+      {
+        "name": "Light/Grass/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C4E6C5",
+          "Zen-High-Contrast": "#C4E6C5"
+        }
+      },
+      {
+        "name": "Light/Grass/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#ACDAAE",
+          "Zen-High-Contrast": "#ACDAAE"
+        }
+      },
+      {
+        "name": "Light/Grass/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#94D199",
+          "Zen-High-Contrast": "#94D199"
+        }
+      },
+      {
+        "name": "Light/Grass/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7CC985",
+          "Zen-High-Contrast": "#7CC985"
+        }
+      },
+      {
+        "name": "Light/Grass/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#71C07C",
+          "Zen-High-Contrast": "#71C07C"
+        }
+      },
+      {
+        "name": "Light/Grass/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3A9C4C",
+          "Zen-High-Contrast": "#3A9C4C"
+        }
+      },
+      {
+        "name": "Light/Grass/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1A8537",
+          "Zen-High-Contrast": "#178336"
+        }
+      },
+      {
+        "name": "Light/Grass/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#006023",
+          "Zen-High-Contrast": "#006023"
+        }
+      },
+      {
+        "name": "Light/Grass/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#003512",
+          "Zen-High-Contrast": "#003512"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#05B80507",
+          "Zen-High-Contrast": "#05B80507"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#01C30111",
+          "Zen-High-Contrast": "#01C30111"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#01A10123",
+          "Zen-High-Contrast": "#01A10123"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0193053B",
+          "Zen-High-Contrast": "#0193053B"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#008E0753",
+          "Zen-High-Contrast": "#004E048D"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00910C6B",
+          "Zen-High-Contrast": "#005C0AA4"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00961283",
+          "Zen-High-Contrast": "#006711BC"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#008E148E",
+          "Zen-High-Contrast": "#008E148E"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#007F17C5",
+          "Zen-High-Contrast": "#007F17C5"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#007721E5",
+          "Zen-High-Contrast": "#007722E8"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#006023",
+          "Zen-High-Contrast": "#006023"
+        }
+      },
+      {
+        "name": "Light/Grass-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#003512",
+          "Zen-High-Contrast": "#003512"
+        }
+      },
+      {
+        "name": "Light/Orange/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFCF9",
+          "Zen-High-Contrast": "#FFFCF9"
+        }
+      },
+      {
+        "name": "Light/Orange/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF6EE",
+          "Zen-High-Contrast": "#FFF6EE"
+        }
+      },
+      {
+        "name": "Light/Orange/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE8D8",
+          "Zen-High-Contrast": "#FFE8D8"
+        }
+      },
+      {
+        "name": "Light/Orange/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFD5B7",
+          "Zen-High-Contrast": "#FFD5B7"
+        }
+      },
+      {
+        "name": "Light/Orange/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFC295",
+          "Zen-High-Contrast": "#FFC295"
+        }
+      },
+      {
+        "name": "Light/Orange/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB176",
+          "Zen-High-Contrast": "#FFB176"
+        }
+      },
+      {
+        "name": "Light/Orange/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F8A566",
+          "Zen-High-Contrast": "#F8A566"
+        }
+      },
+      {
+        "name": "Light/Orange/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F19A58",
+          "Zen-High-Contrast": "#F19A58"
+        }
+      },
+      {
+        "name": "Light/Orange/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E37A02",
+          "Zen-High-Contrast": "#E37A02"
+        }
+      },
+      {
+        "name": "Light/Orange/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C36600",
+          "Zen-High-Contrast": "#B05B00"
+        }
+      },
+      {
+        "name": "Light/Orange/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9F5309",
+          "Zen-High-Contrast": "#994F00"
+        }
+      },
+      {
+        "name": "Light/Orange/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#532A0A",
+          "Zen-High-Contrast": "#532A0A"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF820506",
+          "Zen-High-Contrast": "#FF820506"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF790111",
+          "Zen-High-Contrast": "#FF790111"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF690027",
+          "Zen-High-Contrast": "#FF690027"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF6B0148",
+          "Zen-High-Contrast": "#FF6B0148"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF6C006A",
+          "Zen-High-Contrast": "#9C4300A4"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF6E0089",
+          "Zen-High-Contrast": "#AD4D00C3"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F3690099",
+          "Zen-High-Contrast": "#AE4F00D5"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EA6500A7",
+          "Zen-High-Contrast": "#EA6500A7"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E37900FD",
+          "Zen-High-Contrast": "#E37900FD"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C36600",
+          "Zen-High-Contrast": "#B05B00"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9C4D00F6",
+          "Zen-High-Contrast": "#994F00"
+        }
+      },
+      {
+        "name": "Light/Orange-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4C2100F5",
+          "Zen-High-Contrast": "#4C2100F5"
+        }
+      },
+      {
+        "name": "Light/Brown/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFCF9",
+          "Zen-High-Contrast": "#FFFCF9"
+        }
+      },
+      {
+        "name": "Light/Brown/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF6EF",
+          "Zen-High-Contrast": "#FFF6EF"
+        }
+      },
+      {
+        "name": "Light/Brown/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE8D8",
+          "Zen-High-Contrast": "#FFE8D8"
+        }
+      },
+      {
+        "name": "Light/Brown/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F3D8C3",
+          "Zen-High-Contrast": "#F3D8C3"
+        }
+      },
+      {
+        "name": "Light/Brown/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EBC8AC",
+          "Zen-High-Contrast": "#EBC8AC"
+        }
+      },
+      {
+        "name": "Light/Brown/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E4BA99",
+          "Zen-High-Contrast": "#E4BA99"
+        }
+      },
+      {
+        "name": "Light/Brown/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DFAE88",
+          "Zen-High-Contrast": "#DFAE88"
+        }
+      },
+      {
+        "name": "Light/Brown/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D6A57D",
+          "Zen-High-Contrast": "#D6A57D"
+        }
+      },
+      {
+        "name": "Light/Brown/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9F6838",
+          "Zen-High-Contrast": "#9F6838"
+        }
+      },
+      {
+        "name": "Light/Brown/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8C5625",
+          "Zen-High-Contrast": "#8C5625"
+        }
+      },
+      {
+        "name": "Light/Brown/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#754B24",
+          "Zen-High-Contrast": "#754B24"
+        }
+      },
+      {
+        "name": "Light/Brown/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#422301",
+          "Zen-High-Contrast": "#422301"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF820506",
+          "Zen-High-Contrast": "#FF820506"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF700110",
+          "Zen-High-Contrast": "#FF700110"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF690027",
+          "Zen-High-Contrast": "#FF690027"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CC5A013C",
+          "Zen-High-Contrast": "#CC5A013C"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C2560053",
+          "Zen-High-Contrast": "#6B2F008D"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BC530066",
+          "Zen-High-Contrast": "#7232009F"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BA520077",
+          "Zen-High-Contrast": "#783600AE"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#AF4F0082",
+          "Zen-High-Contrast": "#AF4F0082"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#843E00C7",
+          "Zen-High-Contrast": "#843E00C7"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#783900DA",
+          "Zen-High-Contrast": "#783900DA"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5E2D00DB",
+          "Zen-High-Contrast": "#5E2D00DB"
+        }
+      },
+      {
+        "name": "Light/Brown-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#412200FE",
+          "Zen-High-Contrast": "#412200FE"
+        }
+      },
+      {
+        "name": "Light/Sky/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F7FDFF",
+          "Zen-High-Contrast": "#F7FDFF"
+        }
+      },
+      {
+        "name": "Light/Sky/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EBFAFE",
+          "Zen-High-Contrast": "#EBFAFE"
+        }
+      },
+      {
+        "name": "Light/Sky/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D6F1F8",
+          "Zen-High-Contrast": "#D6F1F8"
+        }
+      },
+      {
+        "name": "Light/Sky/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BBE4F0",
+          "Zen-High-Contrast": "#BBE4F0"
+        }
+      },
+      {
+        "name": "Light/Sky/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9FD7E7",
+          "Zen-High-Contrast": "#9FD7E7"
+        }
+      },
+      {
+        "name": "Light/Sky/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#82CDE2",
+          "Zen-High-Contrast": "#82CDE2"
+        }
+      },
+      {
+        "name": "Light/Sky/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#62C5DF",
+          "Zen-High-Contrast": "#62C5DF"
+        }
+      },
+      {
+        "name": "Light/Sky/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#55BCD7",
+          "Zen-High-Contrast": "#55BCD7"
+        }
+      },
+      {
+        "name": "Light/Sky/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4DCFEF",
+          "Zen-High-Contrast": "#4DCFEF"
+        }
+      },
+      {
+        "name": "Light/Sky/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#27B3D4",
+          "Zen-High-Contrast": "#27B3D4"
+        }
+      },
+      {
+        "name": "Light/Sky/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#006A81",
+          "Zen-High-Contrast": "#006A81"
+        }
+      },
+      {
+        "name": "Light/Sky/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#004151",
+          "Zen-High-Contrast": "#004151"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#05C1FF08",
+          "Zen-High-Contrast": "#05C1FF08"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#02C0F214",
+          "Zen-High-Contrast": "#02C0F214"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00A8D429",
+          "Zen-High-Contrast": "#00A8D429"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#009AC744",
+          "Zen-High-Contrast": "#009AC744"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0095BF60",
+          "Zen-High-Contrast": "#0059739B"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0099C47D",
+          "Zen-High-Contrast": "#006884B8"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00A1CB9D",
+          "Zen-High-Contrast": "#007D99E3"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#009BC3AA",
+          "Zen-High-Contrast": "#009BC3AA"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00BAE8B2",
+          "Zen-High-Contrast": "#00BAE8B2"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00A5CCD8",
+          "Zen-High-Contrast": "#00A5CCD8"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#006A81",
+          "Zen-High-Contrast": "#006A81"
+        }
+      },
+      {
+        "name": "Light/Sky-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#004151",
+          "Zen-High-Contrast": "#004151"
+        }
+      },
+      {
+        "name": "Light/Mint/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F8FEFB",
+          "Zen-High-Contrast": "#F8FEFB"
+        }
+      },
+      {
+        "name": "Light/Mint/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E9FCF2",
+          "Zen-High-Contrast": "#E9FCF2"
+        }
+      },
+      {
+        "name": "Light/Mint/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D3F4E3",
+          "Zen-High-Contrast": "#D3F4E3"
+        }
+      },
+      {
+        "name": "Light/Mint/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#B7E8D0",
+          "Zen-High-Contrast": "#B7E8D0"
+        }
+      },
+      {
+        "name": "Light/Mint/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#98DDBD",
+          "Zen-High-Contrast": "#98DDBD"
+        }
+      },
+      {
+        "name": "Light/Mint/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#77D4AC",
+          "Zen-High-Contrast": "#77D4AC"
+        }
+      },
+      {
+        "name": "Light/Mint/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#50CD9E",
+          "Zen-High-Contrast": "#50CD9E"
+        }
+      },
+      {
+        "name": "Light/Mint/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3EC495",
+          "Zen-High-Contrast": "#3EC495"
+        }
+      },
+      {
+        "name": "Light/Mint/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#40E7AD",
+          "Zen-High-Contrast": "#40E7AD"
+        }
+      },
+      {
+        "name": "Light/Mint/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00C993",
+          "Zen-High-Contrast": "#00C993"
+        }
+      },
+      {
+        "name": "Light/Mint/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#007455",
+          "Zen-High-Contrast": "#007455"
+        }
+      },
+      {
+        "name": "Light/Mint/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#004835",
+          "Zen-High-Contrast": "#004835"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#05DB7007",
+          "Zen-High-Contrast": "#05DB7007"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#02DD6A16",
+          "Zen-High-Contrast": "#02DD6A16"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#01BF5D2C",
+          "Zen-High-Contrast": "#01BF5D2C"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#01AE5948",
+          "Zen-High-Contrast": "#01AE5948"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00AB5C67",
+          "Zen-High-Contrast": "#00693CA3"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00AE6488",
+          "Zen-High-Contrast": "#007B4BC8"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00B672AF",
+          "Zen-High-Contrast": "#009068"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00B173C1",
+          "Zen-High-Contrast": "#00B173C1"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00DF92BF",
+          "Zen-High-Contrast": "#00DF92BF"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00C993",
+          "Zen-High-Contrast": "#00C993"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#007455",
+          "Zen-High-Contrast": "#007455"
+        }
+      },
+      {
+        "name": "Light/Mint-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#004835",
+          "Zen-High-Contrast": "#004835"
+        }
+      },
+      {
+        "name": "Light/Yellow/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFCF7",
+          "Zen-High-Contrast": "#FFFCF7"
+        }
+      },
+      {
+        "name": "Light/Yellow/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF6E9",
+          "Zen-High-Contrast": "#FFF6E9"
+        }
+      },
+      {
+        "name": "Light/Yellow/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFEAC7",
+          "Zen-High-Contrast": "#FFEAC7"
+        }
+      },
+      {
+        "name": "Light/Yellow/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFD796",
+          "Zen-High-Contrast": "#FFD796"
+        }
+      },
+      {
+        "name": "Light/Yellow/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F9C66E",
+          "Zen-High-Contrast": "#F9C66E"
+        }
+      },
+      {
+        "name": "Light/Yellow/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EDBA5E",
+          "Zen-High-Contrast": "#EDBA5E"
+        }
+      },
+      {
+        "name": "Light/Yellow/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E2B054",
+          "Zen-High-Contrast": "#E2B054"
+        }
+      },
+      {
+        "name": "Light/Yellow/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DAA641",
+          "Zen-High-Contrast": "#DAA641"
+        }
+      },
+      {
+        "name": "Light/Yellow/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFBA1A",
+          "Zen-High-Contrast": "#FFBA1A"
+        }
+      },
+      {
+        "name": "Light/Yellow/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DDA000",
+          "Zen-High-Contrast": "#DDA000"
+        }
+      },
+      {
+        "name": "Light/Yellow/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#946B00",
+          "Zen-High-Contrast": "#876100"
+        }
+      },
+      {
+        "name": "Light/Yellow/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#45371B",
+          "Zen-High-Contrast": "#45371B"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA10508",
+          "Zen-High-Contrast": "#FFA10508"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF980216",
+          "Zen-High-Contrast": "#FF980216"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA00038",
+          "Zen-High-Contrast": "#FFA00038"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF9E0069",
+          "Zen-High-Contrast": "#FF9E0069"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F49B0091",
+          "Zen-High-Contrast": "#AA7000D3"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E39200A1",
+          "Zen-High-Contrast": "#A87200EA"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D48900AB",
+          "Zen-High-Contrast": "#A57500"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CD8800BE",
+          "Zen-High-Contrast": "#CD8800BE"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB200E5",
+          "Zen-High-Contrast": "#FFB200E5"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DDA000",
+          "Zen-High-Contrast": "#DDA000"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#946B00",
+          "Zen-High-Contrast": "#876100"
+        }
+      },
+      {
+        "name": "Light/Yellow-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2F2000E4",
+          "Zen-High-Contrast": "#2F2000E4"
+        }
+      },
+      {
+        "name": "Light/Bronze/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFCFA",
+          "Zen-High-Contrast": "#FFFCFA"
+        }
+      },
+      {
+        "name": "Light/Bronze/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF5F1",
+          "Zen-High-Contrast": "#FFF5F1"
+        }
+      },
+      {
+        "name": "Light/Bronze/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE8DC",
+          "Zen-High-Contrast": "#FFE8DC"
+        }
+      },
+      {
+        "name": "Light/Bronze/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFD4C0",
+          "Zen-High-Contrast": "#FFD4C0"
+        }
+      },
+      {
+        "name": "Light/Bronze/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FCC2A6",
+          "Zen-High-Contrast": "#FCC2A6"
+        }
+      },
+      {
+        "name": "Light/Bronze/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FBB18D",
+          "Zen-High-Contrast": "#FBB18D"
+        }
+      },
+      {
+        "name": "Light/Bronze/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FCA276",
+          "Zen-High-Contrast": "#FCA276"
+        }
+      },
+      {
+        "name": "Light/Bronze/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F4986C",
+          "Zen-High-Contrast": "#F4986C"
+        }
+      },
+      {
+        "name": "Light/Bronze/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D76F37",
+          "Zen-High-Contrast": "#D76F37"
+        }
+      },
+      {
+        "name": "Light/Bronze/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BE581E",
+          "Zen-High-Contrast": "#B95418"
+        }
+      },
+      {
+        "name": "Light/Bronze/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#873500",
+          "Zen-High-Contrast": "#873500"
+        }
+      },
+      {
+        "name": "Light/Bronze/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#511800",
+          "Zen-High-Contrast": "#511800"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF690505",
+          "Zen-High-Contrast": "#FF690505"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF49000E",
+          "Zen-High-Contrast": "#FF49000E"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF580123",
+          "Zen-High-Contrast": "#FF580123"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF52013F",
+          "Zen-High-Contrast": "#FF52013F"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F6510159",
+          "Zen-High-Contrast": "#8B2D0093"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F6510172",
+          "Zen-High-Contrast": "#9C3300AA"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F9520089",
+          "Zen-High-Contrast": "#A83A00C2"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EC4C0093",
+          "Zen-High-Contrast": "#EC4C0093"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CC4800C8",
+          "Zen-High-Contrast": "#CC4800C8"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#B54200E1",
+          "Zen-High-Contrast": "#B24200E7"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#873500",
+          "Zen-High-Contrast": "#873500"
+        }
+      },
+      {
+        "name": "Light/Bronze-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#511800",
+          "Zen-High-Contrast": "#511800"
+        }
+      },
+      {
+        "name": "Light/Golden/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFCF7",
+          "Zen-High-Contrast": "#FFFCF7"
+        }
+      },
+      {
+        "name": "Light/Golden/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF6E7",
+          "Zen-High-Contrast": "#FFF6E7"
+        }
+      },
+      {
+        "name": "Light/Golden/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFEAC2",
+          "Zen-High-Contrast": "#FFEAC2"
+        }
+      },
+      {
+        "name": "Light/Golden/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F6DAA6",
+          "Zen-High-Contrast": "#F6DAA6"
+        }
+      },
+      {
+        "name": "Light/Golden/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EDCA85",
+          "Zen-High-Contrast": "#EDCA85"
+        }
+      },
+      {
+        "name": "Light/Golden/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E1BD77",
+          "Zen-High-Contrast": "#E1BD77"
+        }
+      },
+      {
+        "name": "Light/Golden/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D6B36D",
+          "Zen-High-Contrast": "#D6B36D"
+        }
+      },
+      {
+        "name": "Light/Golden/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CEAA5F",
+          "Zen-High-Contrast": "#CEAA5F"
+        }
+      },
+      {
+        "name": "Light/Golden/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C99A2C",
+          "Zen-High-Contrast": "#C99A2C"
+        }
+      },
+      {
+        "name": "Light/Golden/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#AF8200",
+          "Zen-High-Contrast": "#926B00"
+        }
+      },
+      {
+        "name": "Light/Golden/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8C6E28",
+          "Zen-High-Contrast": "#7B5E13"
+        }
+      },
+      {
+        "name": "Light/Golden/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#423822",
+          "Zen-High-Contrast": "#423822"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA10508",
+          "Zen-High-Contrast": "#FFA10508"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA00218",
+          "Zen-High-Contrast": "#FFA00218"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA8013D",
+          "Zen-High-Contrast": "#FFA8013D"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E5950159",
+          "Zen-High-Contrast": "#E5950159"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D990007A",
+          "Zen-High-Contrast": "#8E5F00B7"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C7830088",
+          "Zen-High-Contrast": "#895B00C4"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#B77A0092",
+          "Zen-High-Contrast": "#815800CD"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#B17800A0",
+          "Zen-High-Contrast": "#B17800A0"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BE8500D3",
+          "Zen-High-Contrast": "#BE8500D3"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#AF8200",
+          "Zen-High-Contrast": "#926B00"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#775300D7",
+          "Zen-High-Contrast": "#705100EC"
+        }
+      },
+      {
+        "name": "Light/Golden-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#251900DD",
+          "Zen-High-Contrast": "#251900DD"
+        }
+      },
+      {
+        "name": "Light/Gray/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FCFCFC",
+          "Zen-High-Contrast": "#FCFCFC"
+        }
+      },
+      {
+        "name": "Light/Gray/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F7F7F7",
+          "Zen-High-Contrast": "#F7F7F7"
+        }
+      },
+      {
+        "name": "Light/Gray/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#ECECEC",
+          "Zen-High-Contrast": "#ECECEC"
+        }
+      },
+      {
+        "name": "Light/Gray/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E5E5E5",
+          "Zen-High-Contrast": "#E5E5E5"
+        }
+      },
+      {
+        "name": "Light/Gray/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DEDEDE",
+          "Zen-High-Contrast": "#DEDEDE"
+        }
+      },
+      {
+        "name": "Light/Gray/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D7D7D7",
+          "Zen-High-Contrast": "#D7D7D7"
+        }
+      },
+      {
+        "name": "Light/Gray/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D0D0D0",
+          "Zen-High-Contrast": "#D0D0D0"
+        }
+      },
+      {
+        "name": "Light/Gray/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BBBBBB",
+          "Zen-High-Contrast": "#BBBBBB"
+        }
+      },
+      {
+        "name": "Light/Gray/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8D8D8D",
+          "Zen-High-Contrast": "#8D8D8D"
+        }
+      },
+      {
+        "name": "Light/Gray/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#838383",
+          "Zen-High-Contrast": "#717171"
+        }
+      },
+      {
+        "name": "Light/Gray/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4F4F4F",
+          "Zen-High-Contrast": "#4F4F4F"
+        }
+      },
+      {
+        "name": "Light/Gray/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#121212",
+          "Zen-High-Contrast": "#121212"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#05050503",
+          "Zen-High-Contrast": "#05050503"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#05050508",
+          "Zen-High-Contrast": "#05050508"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#02020213",
+          "Zen-High-Contrast": "#02020213"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0000001A",
+          "Zen-High-Contrast": "#0000001A"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#01010121",
+          "Zen-High-Contrast": "#0000006B"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00000028",
+          "Zen-High-Contrast": "#01010172"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0101012F",
+          "Zen-High-Contrast": "#00000077"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00000044",
+          "Zen-High-Contrast": "#00000044"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#01010172",
+          "Zen-High-Contrast": "#0000008A"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0000007C",
+          "Zen-High-Contrast": "#0000008E"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#000000B0",
+          "Zen-High-Contrast": "#000000B0"
+        }
+      },
+      {
+        "name": "Light/Gray-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#000000ED",
+          "Zen-High-Contrast": "#000000ED"
+        }
+      },
+      {
+        "name": "Light/Blue/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FAFCFF",
+          "Zen-High-Contrast": "#FAFCFF"
+        }
+      },
+      {
+        "name": "Light/Blue/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F3F8FF",
+          "Zen-High-Contrast": "#F3F8FF"
+        }
+      },
+      {
+        "name": "Light/Blue/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E2EDFF",
+          "Zen-High-Contrast": "#E2EDFF"
+        }
+      },
+      {
+        "name": "Light/Blue/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CADEFF",
+          "Zen-High-Contrast": "#CADEFF"
+        }
+      },
+      {
+        "name": "Light/Blue/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#B3D0FF",
+          "Zen-High-Contrast": "#B3D0FF"
+        }
+      },
+      {
+        "name": "Light/Blue/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9FC4FF",
+          "Zen-High-Contrast": "#9FC4FF"
+        }
+      },
+      {
+        "name": "Light/Blue/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8EB9FF",
+          "Zen-High-Contrast": "#8EB9FF"
+        }
+      },
+      {
+        "name": "Light/Blue/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7DB0FF",
+          "Zen-High-Contrast": "#7DB0FF"
+        }
+      },
+      {
+        "name": "Light/Blue/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0F73FF",
+          "Zen-High-Contrast": "#0F73FF"
+        }
+      },
+      {
+        "name": "Light/Blue/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#005FD9",
+          "Zen-High-Contrast": "#005FD9"
+        }
+      },
+      {
+        "name": "Light/Blue/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00479F",
+          "Zen-High-Contrast": "#00479F"
+        }
+      },
+      {
+        "name": "Light/Blue/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#002559",
+          "Zen-High-Contrast": "#002559"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0569FF05",
+          "Zen-High-Contrast": "#0569FF05"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#056DFF0C",
+          "Zen-High-Contrast": "#056DFF0C"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0161FF1D",
+          "Zen-High-Contrast": "#0161FF1D"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0060FF35",
+          "Zen-High-Contrast": "#0060FF35"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0162FF4C",
+          "Zen-High-Contrast": "#00348786"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0063FF60",
+          "Zen-High-Contrast": "#003B9998"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0061FF71",
+          "Zen-High-Contrast": "#003DA4A6"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0064FF82",
+          "Zen-High-Contrast": "#0064FF82"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#006AFFF0",
+          "Zen-High-Contrast": "#006AFFF0"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#005FD9",
+          "Zen-High-Contrast": "#005FD9"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00479F",
+          "Zen-High-Contrast": "#00479F"
+        }
+      },
+      {
+        "name": "Light/Blue-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#002559",
+          "Zen-High-Contrast": "#002559"
+        }
+      },
+      {
+        "name": "Dark/Tomato/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#171110",
+          "Zen-High-Contrast": "#171110"
+        }
+      },
+      {
+        "name": "Dark/Tomato/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2B1D18",
+          "Zen-High-Contrast": "#2B1D18"
+        }
+      },
+      {
+        "name": "Dark/Tomato/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3D231C",
+          "Zen-High-Contrast": "#3D231C"
+        }
+      },
+      {
+        "name": "Dark/Tomato/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#552A1F",
+          "Zen-High-Contrast": "#552A1F"
+        }
+      },
+      {
+        "name": "Dark/Tomato/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6B2F1F",
+          "Zen-High-Contrast": "#6B2F1F"
+        }
+      },
+      {
+        "name": "Dark/Tomato/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#80311D",
+          "Zen-High-Contrast": "#80311D"
+        }
+      },
+      {
+        "name": "Dark/Tomato/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#962F13",
+          "Zen-High-Contrast": "#962F13"
+        }
+      },
+      {
+        "name": "Dark/Tomato/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#A0341A",
+          "Zen-High-Contrast": "#A0341A"
+        }
+      },
+      {
+        "name": "Dark/Tomato/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E5532E",
+          "Zen-High-Contrast": "#E5532E"
+        }
+      },
+      {
+        "name": "Dark/Tomato/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7756",
+          "Zen-High-Contrast": "#FF7756"
+        }
+      },
+      {
+        "name": "Dark/Tomato/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA08A",
+          "Zen-High-Contrast": "#FFA08A"
+        }
+      },
+      {
+        "name": "Dark/Tomato/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFEBE6",
+          "Zen-High-Contrast": "#FFEBE6"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF000002",
+          "Zen-High-Contrast": "#FF000002"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FE7A4B1B",
+          "Zen-High-Contrast": "#FE7A4B1B"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FE6F492E",
+          "Zen-High-Contrast": "#FE6F492E"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF674048",
+          "Zen-High-Contrast": "#FF674048"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF5F3560",
+          "Zen-High-Contrast": "#FF89688B"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF552A77",
+          "Zen-High-Contrast": "#FF7D5BA5"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF46148E",
+          "Zen-High-Contrast": "#FF714CBE"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF4B1F99",
+          "Zen-High-Contrast": "#FF4B1F99"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF5B31E3",
+          "Zen-High-Contrast": "#FF5B31E3"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7B59F5",
+          "Zen-High-Contrast": "#FF7B59F5"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA68FF5",
+          "Zen-High-Contrast": "#FFA68FF5"
+        }
+      },
+      {
+        "name": "Dark/Tomato-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF4EFF5",
+          "Zen-High-Contrast": "#FFF4EFF5"
+        }
+      },
+      {
+        "name": "Dark/Crimson/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#171112",
+          "Zen-High-Contrast": "#171112"
+        }
+      },
+      {
+        "name": "Dark/Crimson/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2C1C1E",
+          "Zen-High-Contrast": "#2C1C1E"
+        }
+      },
+      {
+        "name": "Dark/Crimson/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3E2226",
+          "Zen-High-Contrast": "#3E2226"
+        }
+      },
+      {
+        "name": "Dark/Crimson/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#552831",
+          "Zen-High-Contrast": "#552831"
+        }
+      },
+      {
+        "name": "Dark/Crimson/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6C2C39",
+          "Zen-High-Contrast": "#6C2C39"
+        }
+      },
+      {
+        "name": "Dark/Crimson/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#812D40",
+          "Zen-High-Contrast": "#812D40"
+        }
+      },
+      {
+        "name": "Dark/Crimson/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#972845",
+          "Zen-High-Contrast": "#972845"
+        }
+      },
+      {
+        "name": "Dark/Crimson/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#A12F4C",
+          "Zen-High-Contrast": "#A12F4C"
+        }
+      },
+      {
+        "name": "Dark/Crimson/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E94E75",
+          "Zen-High-Contrast": "#E94E75"
+        }
+      },
+      {
+        "name": "Dark/Crimson/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7793",
+          "Zen-High-Contrast": "#FF7793"
+        }
+      },
+      {
+        "name": "Dark/Crimson/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF9CAF",
+          "Zen-High-Contrast": "#FF9CAF"
+        }
+      },
+      {
+        "name": "Dark/Crimson/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFEBEE",
+          "Zen-High-Contrast": "#FFEBEE"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF001202",
+          "Zen-High-Contrast": "#FF001202"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FE6D7F1C",
+          "Zen-High-Contrast": "#FE6D7F1C"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF687E2F",
+          "Zen-High-Contrast": "#FF687E2F"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF608048",
+          "Zen-High-Contrast": "#FF608048"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF567961",
+          "Zen-High-Contrast": "#FF83978C"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF4C7478",
+          "Zen-High-Contrast": "#FF768FA6"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF396D8F",
+          "Zen-High-Contrast": "#FF6886BE"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF42729A",
+          "Zen-High-Contrast": "#FF42729A"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF547FE8",
+          "Zen-High-Contrast": "#FF547FE8"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7B98F5",
+          "Zen-High-Contrast": "#FF7B98F5"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA2B6F5",
+          "Zen-High-Contrast": "#FFA2B6F5"
+        }
+      },
+      {
+        "name": "Dark/Crimson-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF4F7F5",
+          "Zen-High-Contrast": "#FFF4F7F5"
+        }
+      },
+      {
+        "name": "Dark/Pink/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#161114",
+          "Zen-High-Contrast": "#161114"
+        }
+      },
+      {
+        "name": "Dark/Pink/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2A1C24",
+          "Zen-High-Contrast": "#2A1C24"
+        }
+      },
+      {
+        "name": "Dark/Pink/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3C2131",
+          "Zen-High-Contrast": "#3C2131"
+        }
+      },
+      {
+        "name": "Dark/Pink/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#532840",
+          "Zen-High-Contrast": "#532840"
+        }
+      },
+      {
+        "name": "Dark/Pink/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#682B50",
+          "Zen-High-Contrast": "#682B50"
+        }
+      },
+      {
+        "name": "Dark/Pink/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7C2C5F",
+          "Zen-High-Contrast": "#7C2C5F"
+        }
+      },
+      {
+        "name": "Dark/Pink/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#91276C",
+          "Zen-High-Contrast": "#91276C"
+        }
+      },
+      {
+        "name": "Dark/Pink/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9A2E75",
+          "Zen-High-Contrast": "#9A2E75"
+        }
+      },
+      {
+        "name": "Dark/Pink/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E854B2",
+          "Zen-High-Contrast": "#E854B2"
+        }
+      },
+      {
+        "name": "Dark/Pink/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7DCC",
+          "Zen-High-Contrast": "#FF7DCC"
+        }
+      },
+      {
+        "name": "Dark/Pink/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA1D8",
+          "Zen-High-Contrast": "#FFA1D8"
+        }
+      },
+      {
+        "name": "Dark/Pink/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFEBF6",
+          "Zen-High-Contrast": "#FFEBF6"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF00FF01",
+          "Zen-High-Contrast": "#FF00FF01"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FD74C21A",
+          "Zen-High-Contrast": "#FD74C21A"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FE66C02D",
+          "Zen-High-Contrast": "#FE66C02D"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FE62B946",
+          "Zen-High-Contrast": "#FE62B946"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF57BD5D",
+          "Zen-High-Contrast": "#FF86CC87"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF4CBE72",
+          "Zen-High-Contrast": "#FF78CB9D"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF39BA89",
+          "Zen-High-Contrast": "#FF68C4B7"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF43BE92",
+          "Zen-High-Contrast": "#FF43BE92"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF5BC3E6",
+          "Zen-High-Contrast": "#FF5BC3E6"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF81D4F5",
+          "Zen-High-Contrast": "#FF81D4F5"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA7E0F5",
+          "Zen-High-Contrast": "#FFA7E0F5"
+        }
+      },
+      {
+        "name": "Dark/Pink-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF4FFF5",
+          "Zen-High-Contrast": "#FFF4FFF5"
+        }
+      },
+      {
+        "name": "Dark/Plum/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#151115",
+          "Zen-High-Contrast": "#151115"
+        }
+      },
+      {
+        "name": "Dark/Plum/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#281C27",
+          "Zen-High-Contrast": "#281C27"
+        }
+      },
+      {
+        "name": "Dark/Plum/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#372337",
+          "Zen-High-Contrast": "#372337"
+        }
+      },
+      {
+        "name": "Dark/Plum/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4C2A4B",
+          "Zen-High-Contrast": "#4C2A4B"
+        }
+      },
+      {
+        "name": "Dark/Plum/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5F2F5F",
+          "Zen-High-Contrast": "#5F2F5F"
+        }
+      },
+      {
+        "name": "Dark/Plum/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#703272",
+          "Zen-High-Contrast": "#703272"
+        }
+      },
+      {
+        "name": "Dark/Plum/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#813084",
+          "Zen-High-Contrast": "#813084"
+        }
+      },
+      {
+        "name": "Dark/Plum/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8A378D",
+          "Zen-High-Contrast": "#8A378D"
+        }
+      },
+      {
+        "name": "Dark/Plum/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BB4ABF",
+          "Zen-High-Contrast": "#BB4ABF"
+        }
+      },
+      {
+        "name": "Dark/Plum/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D867DD",
+          "Zen-High-Contrast": "#D867DD"
+        }
+      },
+      {
+        "name": "Dark/Plum/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F993FF",
+          "Zen-High-Contrast": "#F993FF"
+        }
+      },
+      {
+        "name": "Dark/Plum/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FEE5FF",
+          "Zen-High-Contrast": "#FEE5FF"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF00FF01",
+          "Zen-High-Contrast": "#FF00FF01"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7EF418",
+          "Zen-High-Contrast": "#FF7EF418"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FE7EFE28",
+          "Zen-High-Contrast": "#FE7EFE28"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF74FB3E",
+          "Zen-High-Contrast": "#FF74FB3E"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF6BFF53",
+          "Zen-High-Contrast": "#FF95FC7B"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FA61FE68",
+          "Zen-High-Contrast": "#FF8CFF90"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F850FF7B",
+          "Zen-High-Contrast": "#FA7BFFA6"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F959FF84",
+          "Zen-High-Contrast": "#F959FF84"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FA5FFFBA",
+          "Zen-High-Contrast": "#FA5FFFBA"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F975FFDB",
+          "Zen-High-Contrast": "#F975FFDB"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF98FFF5",
+          "Zen-High-Contrast": "#FF98FFF5"
+        }
+      },
+      {
+        "name": "Dark/Plum-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFEEFFF5",
+          "Zen-High-Contrast": "#FFEEFFF5"
+        }
+      },
+      {
+        "name": "Dark/Purple/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#141116",
+          "Zen-High-Contrast": "#141116"
+        }
+      },
+      {
+        "name": "Dark/Purple/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#251D2A",
+          "Zen-High-Contrast": "#251D2A"
+        }
+      },
+      {
+        "name": "Dark/Purple/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#32243C",
+          "Zen-High-Contrast": "#32243C"
+        }
+      },
+      {
+        "name": "Dark/Purple/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#432D53",
+          "Zen-High-Contrast": "#432D53"
+        }
+      },
+      {
+        "name": "Dark/Purple/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#53336A",
+          "Zen-High-Contrast": "#53336A"
+        }
+      },
+      {
+        "name": "Dark/Purple/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#62387F",
+          "Zen-High-Contrast": "#62387F"
+        }
+      },
+      {
+        "name": "Dark/Purple/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#713895",
+          "Zen-High-Contrast": "#713895"
+        }
+      },
+      {
+        "name": "Dark/Purple/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#783F9F",
+          "Zen-High-Contrast": "#783F9F"
+        }
+      },
+      {
+        "name": "Dark/Purple/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9141C3",
+          "Zen-High-Contrast": "#9141C3"
+        }
+      },
+      {
+        "name": "Dark/Purple/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#AB5CE0",
+          "Zen-High-Contrast": "#B264E8"
+        }
+      },
+      {
+        "name": "Dark/Purple/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D6A4FF",
+          "Zen-High-Contrast": "#D6A4FF"
+        }
+      },
+      {
+        "name": "Dark/Purple/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F2E6FF",
+          "Zen-High-Contrast": "#F2E6FF"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF00FF00",
+          "Zen-High-Contrast": "#FF00FF00"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CC7EFD1A",
+          "Zen-High-Contrast": "#CC7EFD1A"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C677FE2D",
+          "Zen-High-Contrast": "#C677FE2D"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C474FE46",
+          "Zen-High-Contrast": "#C474FE46"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C16BFF5F",
+          "Zen-High-Contrast": "#CE93FF89"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C065FF75",
+          "Zen-High-Contrast": "#CC88FFA0"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BE57FF8D",
+          "Zen-High-Contrast": "#CB7CFFB9"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BD5EFF98",
+          "Zen-High-Contrast": "#BD5EFF98"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BC51FFBE",
+          "Zen-High-Contrast": "#BC51FFBE"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C267FFDE",
+          "Zen-High-Contrast": "#C36DFFE6"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DEAAFFF5",
+          "Zen-High-Contrast": "#DEAAFFF5"
+        }
+      },
+      {
+        "name": "Dark/Purple-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FBEFFFF5",
+          "Zen-High-Contrast": "#FBEFFFF5"
+        }
+      },
+      {
+        "name": "Dark/Violet/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#121217",
+          "Zen-High-Contrast": "#121217"
+        }
+      },
+      {
+        "name": "Dark/Violet/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#201F2D",
+          "Zen-High-Contrast": "#201F2D"
+        }
+      },
+      {
+        "name": "Dark/Violet/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2A2741",
+          "Zen-High-Contrast": "#2A2741"
+        }
+      },
+      {
+        "name": "Dark/Violet/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#37305B",
+          "Zen-High-Contrast": "#37305B"
+        }
+      },
+      {
+        "name": "Dark/Violet/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#423875",
+          "Zen-High-Contrast": "#423875"
+        }
+      },
+      {
+        "name": "Dark/Violet/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4D3E8E",
+          "Zen-High-Contrast": "#4D3E8E"
+        }
+      },
+      {
+        "name": "Dark/Violet/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#573FA9",
+          "Zen-High-Contrast": "#573FA9"
+        }
+      },
+      {
+        "name": "Dark/Violet/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5D47B3",
+          "Zen-High-Contrast": "#5D47B3"
+        }
+      },
+      {
+        "name": "Dark/Violet/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7755E7",
+          "Zen-High-Contrast": "#7755E7"
+        }
+      },
+      {
+        "name": "Dark/Violet/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8E73FF",
+          "Zen-High-Contrast": "#8E73FF"
+        }
+      },
+      {
+        "name": "Dark/Violet/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#B6B0FF",
+          "Zen-High-Contrast": "#B6B0FF"
+        }
+      },
+      {
+        "name": "Dark/Violet/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EBEBFF",
+          "Zen-High-Contrast": "#EBEBFF"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1212F506",
+          "Zen-High-Contrast": "#1212F506"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8D84FF1D",
+          "Zen-High-Contrast": "#8D84FF1D"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8B7CFE33",
+          "Zen-High-Contrast": "#8B7CFE33"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8A73FE4F",
+          "Zen-High-Contrast": "#8A73FE4F"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#856DFF6B",
+          "Zen-High-Contrast": "#9F92FF96"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8366FF86",
+          "Zen-High-Contrast": "#9986FFB4"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7E59FFA3",
+          "Zen-High-Contrast": "#927AFFD2"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8060FFAD",
+          "Zen-High-Contrast": "#8060FFAD"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#825DFFE5",
+          "Zen-High-Contrast": "#825DFFE5"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9377FFF5",
+          "Zen-High-Contrast": "#9377FFF5"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BDB7FFF5",
+          "Zen-High-Contrast": "#BDB7FFF5"
+        }
+      },
+      {
+        "name": "Dark/Violet-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F4F4FFF5",
+          "Zen-High-Contrast": "#F4F4FFF5"
+        }
+      },
+      {
+        "name": "Dark/Indigo/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#111218",
+          "Zen-High-Contrast": "#111218"
+        }
+      },
+      {
+        "name": "Dark/Indigo/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1C1F2F",
+          "Zen-High-Contrast": "#1C1F2F"
+        }
+      },
+      {
+        "name": "Dark/Indigo/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#222845",
+          "Zen-High-Contrast": "#222845"
+        }
+      },
+      {
+        "name": "Dark/Indigo/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2A3261",
+          "Zen-High-Contrast": "#2A3261"
+        }
+      },
+      {
+        "name": "Dark/Indigo/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#303C7D",
+          "Zen-High-Contrast": "#303C7D"
+        }
+      },
+      {
+        "name": "Dark/Indigo/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#354299",
+          "Zen-High-Contrast": "#354299"
+        }
+      },
+      {
+        "name": "Dark/Indigo/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3945B6",
+          "Zen-High-Contrast": "#3945B6"
+        }
+      },
+      {
+        "name": "Dark/Indigo/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3E4CC2",
+          "Zen-High-Contrast": "#3E4CC2"
+        }
+      },
+      {
+        "name": "Dark/Indigo/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4752F0",
+          "Zen-High-Contrast": "#4752F0"
+        }
+      },
+      {
+        "name": "Dark/Indigo/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5D72FF",
+          "Zen-High-Contrast": "#657CFF"
+        }
+      },
+      {
+        "name": "Dark/Indigo/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#A1B6FF",
+          "Zen-High-Contrast": "#A1B6FF"
+        }
+      },
+      {
+        "name": "Dark/Indigo/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E4EBFF",
+          "Zen-High-Contrast": "#E4EBFF"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0012FF04",
+          "Zen-High-Contrast": "#0012FF04"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#637CFE1F",
+          "Zen-High-Contrast": "#637CFE1F"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5C78FE37",
+          "Zen-High-Contrast": "#5C78FE37"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5A72FF55",
+          "Zen-High-Contrast": "#5A72FF55"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#546FFF73",
+          "Zen-High-Contrast": "#7892FF9F"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4F66FF91",
+          "Zen-High-Contrast": "#6C86FFC0"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4A5CFFB0",
+          "Zen-High-Contrast": "#657AFFE1"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4D60FFBD",
+          "Zen-High-Contrast": "#4D60FFBD"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4B56FFEF",
+          "Zen-High-Contrast": "#4B56FFEF"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6076FFF5",
+          "Zen-High-Contrast": "#6880FFF5"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#A7BDFFF5",
+          "Zen-High-Contrast": "#A7BDFFF5"
+        }
+      },
+      {
+        "name": "Dark/Indigo-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EDF4FFF5",
+          "Zen-High-Contrast": "#EDF4FFF5"
+        }
+      },
+      {
+        "name": "Dark/Cyan/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#101315",
+          "Zen-High-Contrast": "#101315"
+        }
+      },
+      {
+        "name": "Dark/Cyan/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#182226",
+          "Zen-High-Contrast": "#182226"
+        }
+      },
+      {
+        "name": "Dark/Cyan/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1A2C35",
+          "Zen-High-Contrast": "#1A2C35"
+        }
+      },
+      {
+        "name": "Dark/Cyan/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1A3A46",
+          "Zen-High-Contrast": "#1A3A46"
+        }
+      },
+      {
+        "name": "Dark/Cyan/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#164659",
+          "Zen-High-Contrast": "#164659"
+        }
+      },
+      {
+        "name": "Dark/Cyan/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0A5169",
+          "Zen-High-Contrast": "#0A5169"
+        }
+      },
+      {
+        "name": "Dark/Cyan/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0B5A73",
+          "Zen-High-Contrast": "#0B5A73"
+        }
+      },
+      {
+        "name": "Dark/Cyan/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0C617D",
+          "Zen-High-Contrast": "#0C617D"
+        }
+      },
+      {
+        "name": "Dark/Cyan/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#12A2CE",
+          "Zen-High-Contrast": "#12A2CE"
+        }
+      },
+      {
+        "name": "Dark/Cyan/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#39B7E5",
+          "Zen-High-Contrast": "#39B7E5"
+        }
+      },
+      {
+        "name": "Dark/Cyan/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#70D5FF",
+          "Zen-High-Contrast": "#70D5FF"
+        }
+      },
+      {
+        "name": "Dark/Cyan/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E1F5FF",
+          "Zen-High-Contrast": "#E1F5FF"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FFFF01",
+          "Zen-High-Contrast": "#00FFFF01"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#59CEFD16",
+          "Zen-High-Contrast": "#59CEFD16"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#48C2FE26",
+          "Zen-High-Contrast": "#48C2FE26"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#36C8FE38",
+          "Zen-High-Contrast": "#36C8FE38"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1FBFFF4D",
+          "Zen-High-Contrast": "#6AD1FF74"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00BFFF5D",
+          "Zen-High-Contrast": "#5BD1FF86"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#01C2FF69",
+          "Zen-High-Contrast": "#59D0FF94"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#05C1FF73",
+          "Zen-High-Contrast": "#05C1FF73"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#12C7FFCA",
+          "Zen-High-Contrast": "#12C7FFCA"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3ECBFFE3",
+          "Zen-High-Contrast": "#3ECBFFE3"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#74DDFFF5",
+          "Zen-High-Contrast": "#74DDFFF5"
+        }
+      },
+      {
+        "name": "Dark/Cyan-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EAFEFFF5",
+          "Zen-High-Contrast": "#EAFEFFF5"
+        }
+      },
+      {
+        "name": "Dark/Teal/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#101312",
+          "Zen-High-Contrast": "#101312"
+        }
+      },
+      {
+        "name": "Dark/Teal/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#182220",
+          "Zen-High-Contrast": "#182220"
+        }
+      },
+      {
+        "name": "Dark/Teal/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#182E29",
+          "Zen-High-Contrast": "#182E29"
+        }
+      },
+      {
+        "name": "Dark/Teal/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#193C35",
+          "Zen-High-Contrast": "#193C35"
+        }
+      },
+      {
+        "name": "Dark/Teal/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#114940",
+          "Zen-High-Contrast": "#114940"
+        }
+      },
+      {
+        "name": "Dark/Teal/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0A5549",
+          "Zen-High-Contrast": "#0A5549"
+        }
+      },
+      {
+        "name": "Dark/Teal/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0B5D51",
+          "Zen-High-Contrast": "#0B5D51"
+        }
+      },
+      {
+        "name": "Dark/Teal/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0D6559",
+          "Zen-High-Contrast": "#0D6559"
+        }
+      },
+      {
+        "name": "Dark/Teal/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#02B19C",
+          "Zen-High-Contrast": "#02B19C"
+        }
+      },
+      {
+        "name": "Dark/Teal/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#28BEA9",
+          "Zen-High-Contrast": "#28BEA9"
+        }
+      },
+      {
+        "name": "Dark/Teal/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#70E5D2",
+          "Zen-High-Contrast": "#70E5D2"
+        }
+      },
+      {
+        "name": "Dark/Teal/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CAFFF5",
+          "Zen-High-Contrast": "#CAFFF5"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FF1200",
+          "Zen-High-Contrast": "#00FF1200"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6AFDE011",
+          "Zen-High-Contrast": "#6AFDE011"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#44FDD31E",
+          "Zen-High-Contrast": "#44FDD31E"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#39FED72D",
+          "Zen-High-Contrast": "#39FED72D"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0EFED73B",
+          "Zen-High-Contrast": "#73FFE45F"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FFD648",
+          "Zen-High-Contrast": "#69FFDF6F"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FFDA50",
+          "Zen-High-Contrast": "#69FFE379"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#04FEDC5A",
+          "Zen-High-Contrast": "#04FEDC5A"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FFE0AB",
+          "Zen-High-Contrast": "#00FFE0AB"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#30FFE2B9",
+          "Zen-High-Contrast": "#30FFE2B9"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7BFFE9E3",
+          "Zen-High-Contrast": "#7BFFE9E3"
+        }
+      },
+      {
+        "name": "Dark/Teal-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D2FFFEF5",
+          "Zen-High-Contrast": "#D2FFFEF5"
+        }
+      },
+      {
+        "name": "Dark/Grass/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#101310",
+          "Zen-High-Contrast": "#101310"
+        }
+      },
+      {
+        "name": "Dark/Grass/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1A221A",
+          "Zen-High-Contrast": "#1A221A"
+        }
+      },
+      {
+        "name": "Dark/Grass/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1D2E1E",
+          "Zen-High-Contrast": "#1D2E1E"
+        }
+      },
+      {
+        "name": "Dark/Grass/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#223C25",
+          "Zen-High-Contrast": "#223C25"
+        }
+      },
+      {
+        "name": "Dark/Grass/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#234928",
+          "Zen-High-Contrast": "#234928"
+        }
+      },
+      {
+        "name": "Dark/Grass/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#205528",
+          "Zen-High-Contrast": "#205528"
+        }
+      },
+      {
+        "name": "Dark/Grass/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#176027",
+          "Zen-High-Contrast": "#176027"
+        }
+      },
+      {
+        "name": "Dark/Grass/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1C672D",
+          "Zen-High-Contrast": "#1C672D"
+        }
+      },
+      {
+        "name": "Dark/Grass/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3A9C4C",
+          "Zen-High-Contrast": "#3A9C4C"
+        }
+      },
+      {
+        "name": "Dark/Grass/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#59B968",
+          "Zen-High-Contrast": "#59B968"
+        }
+      },
+      {
+        "name": "Dark/Grass/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#76CC84",
+          "Zen-High-Contrast": "#76CC84"
+        }
+      },
+      {
+        "name": "Dark/Grass/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#CAFFD2",
+          "Zen-High-Contrast": "#CAFFD2"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FF0000",
+          "Zen-High-Contrast": "#00FF0000"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#88FD8811",
+          "Zen-High-Contrast": "#88FD8811"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6EFD771E",
+          "Zen-High-Contrast": "#6EFD771E"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6CFE7D2D",
+          "Zen-High-Contrast": "#6CFE7D2D"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5BFE703B",
+          "Zen-High-Contrast": "#96FFA05F"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#43FF6048",
+          "Zen-High-Contrast": "#86FF926E"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#21FE5254",
+          "Zen-High-Contrast": "#73FF877C"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2EFF5D5C",
+          "Zen-High-Contrast": "#2EFF5D5C"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#57FF7595",
+          "Zen-High-Contrast": "#57FF7595"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#77FF8CB4",
+          "Zen-High-Contrast": "#77FF8CB4"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#91FFA3C8",
+          "Zen-High-Contrast": "#91FFA3C8"
+        }
+      },
+      {
+        "name": "Dark/Grass-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D2FFDAF5",
+          "Zen-High-Contrast": "#D2FFDAF5"
+        }
+      },
+      {
+        "name": "Dark/Orange/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#15120F",
+          "Zen-High-Contrast": "#15120F"
+        }
+      },
+      {
+        "name": "Dark/Orange/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2A1E14",
+          "Zen-High-Contrast": "#2A1E14"
+        }
+      },
+      {
+        "name": "Dark/Orange/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3F230B",
+          "Zen-High-Contrast": "#3F230B"
+        }
+      },
+      {
+        "name": "Dark/Orange/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#542C08",
+          "Zen-High-Contrast": "#542C08"
+        }
+      },
+      {
+        "name": "Dark/Orange/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#663407",
+          "Zen-High-Contrast": "#663407"
+        }
+      },
+      {
+        "name": "Dark/Orange/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#733D08",
+          "Zen-High-Contrast": "#733D08"
+        }
+      },
+      {
+        "name": "Dark/Orange/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7F4309",
+          "Zen-High-Contrast": "#7F4309"
+        }
+      },
+      {
+        "name": "Dark/Orange/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#89490A",
+          "Zen-High-Contrast": "#89490A"
+        }
+      },
+      {
+        "name": "Dark/Orange/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E37A02",
+          "Zen-High-Contrast": "#E37A02"
+        }
+      },
+      {
+        "name": "Dark/Orange/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FB8F30",
+          "Zen-High-Contrast": "#FB8F30"
+        }
+      },
+      {
+        "name": "Dark/Orange/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB988",
+          "Zen-High-Contrast": "#FFB988"
+        }
+      },
+      {
+        "name": "Dark/Orange/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE8DA",
+          "Zen-High-Contrast": "#FFE8DA"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF120002",
+          "Zen-High-Contrast": "#FF120002"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FD88261A",
+          "Zen-High-Contrast": "#FD88261A"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF6C0030",
+          "Zen-High-Contrast": "#FF6C0030"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF700047",
+          "Zen-High-Contrast": "#FF700047"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF72005A",
+          "Zen-High-Contrast": "#FF975284"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7B0068",
+          "Zen-High-Contrast": "#FF9A4E94"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7D0075",
+          "Zen-High-Contrast": "#FF9B4CA1"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7F0280",
+          "Zen-High-Contrast": "#FF7F0280"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF8800E1",
+          "Zen-High-Contrast": "#FF8800E1"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF9431F5",
+          "Zen-High-Contrast": "#FF9431F5"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFC08DF5",
+          "Zen-High-Contrast": "#FFC08DF5"
+        }
+      },
+      {
+        "name": "Dark/Orange-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF1E2F5",
+          "Zen-High-Contrast": "#FFF1E2F5"
+        }
+      },
+      {
+        "name": "Dark/Brown/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#141211",
+          "Zen-High-Contrast": "#141211"
+        }
+      },
+      {
+        "name": "Dark/Brown/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#251F1A",
+          "Zen-High-Contrast": "#251F1A"
+        }
+      },
+      {
+        "name": "Dark/Brown/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#34271E",
+          "Zen-High-Contrast": "#34271E"
+        }
+      },
+      {
+        "name": "Dark/Brown/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#453223",
+          "Zen-High-Contrast": "#453223"
+        }
+      },
+      {
+        "name": "Dark/Brown/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#563C26",
+          "Zen-High-Contrast": "#563C26"
+        }
+      },
+      {
+        "name": "Dark/Brown/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#644327",
+          "Zen-High-Contrast": "#644327"
+        }
+      },
+      {
+        "name": "Dark/Brown/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#714928",
+          "Zen-High-Contrast": "#714928"
+        }
+      },
+      {
+        "name": "Dark/Brown/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7A502C",
+          "Zen-High-Contrast": "#7A502C"
+        }
+      },
+      {
+        "name": "Dark/Brown/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9F6838",
+          "Zen-High-Contrast": "#9F6838"
+        }
+      },
+      {
+        "name": "Dark/Brown/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#BB8252",
+          "Zen-High-Contrast": "#BB8252"
+        }
+      },
+      {
+        "name": "Dark/Brown/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E3AE82",
+          "Zen-High-Contrast": "#E3AE82"
+        }
+      },
+      {
+        "name": "Dark/Brown/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE8D4",
+          "Zen-High-Contrast": "#FFE8D4"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF120002",
+          "Zen-High-Contrast": "#FF120002"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FDB27515",
+          "Zen-High-Contrast": "#FDB27515"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FEA46525",
+          "Zen-High-Contrast": "#FEA46525"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FEA66137",
+          "Zen-High-Contrast": "#FEA66137"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA45849",
+          "Zen-High-Contrast": "#FFC08B6E"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA04F58",
+          "Zen-High-Contrast": "#FFBA8081"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF9B4966",
+          "Zen-High-Contrast": "#FFB57890"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF9F4D70",
+          "Zen-High-Contrast": "#FF9F4D70"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA35298",
+          "Zen-High-Contrast": "#FFA35298"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFAF6CB6",
+          "Zen-High-Contrast": "#FFAF6CB6"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFC391E1",
+          "Zen-High-Contrast": "#FFC391E1"
+        }
+      },
+      {
+        "name": "Dark/Brown-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF1DCF5",
+          "Zen-High-Contrast": "#FFF1DCF5"
+        }
+      },
+      {
+        "name": "Dark/Sky/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#101314",
+          "Zen-High-Contrast": "#101314"
+        }
+      },
+      {
+        "name": "Dark/Sky/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#172224",
+          "Zen-High-Contrast": "#172224"
+        }
+      },
+      {
+        "name": "Dark/Sky/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#182D32",
+          "Zen-High-Contrast": "#182D32"
+        }
+      },
+      {
+        "name": "Dark/Sky/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#193A43",
+          "Zen-High-Contrast": "#193A43"
+        }
+      },
+      {
+        "name": "Dark/Sky/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#134754",
+          "Zen-High-Contrast": "#134754"
+        }
+      },
+      {
+        "name": "Dark/Sky/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0A5262",
+          "Zen-High-Contrast": "#0A5262"
+        }
+      },
+      {
+        "name": "Dark/Sky/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0B5A6C",
+          "Zen-High-Contrast": "#0B5A6C"
+        }
+      },
+      {
+        "name": "Dark/Sky/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0C6275",
+          "Zen-High-Contrast": "#0C6275"
+        }
+      },
+      {
+        "name": "Dark/Sky/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4DCFEF",
+          "Zen-High-Contrast": "#4DCFEF"
+        }
+      },
+      {
+        "name": "Dark/Sky/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1DAFCE",
+          "Zen-High-Contrast": "#1DAFCE"
+        }
+      },
+      {
+        "name": "Dark/Sky/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4ECFF0",
+          "Zen-High-Contrast": "#4ECFF0"
+        }
+      },
+      {
+        "name": "Dark/Sky/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EBFAFF",
+          "Zen-High-Contrast": "#EBFAFF"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FFFF01",
+          "Zen-High-Contrast": "#00FFFF01"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#54E5FF13",
+          "Zen-High-Contrast": "#54E5FF13"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3ED9FD23",
+          "Zen-High-Contrast": "#3ED9FD23"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#34D3FF35",
+          "Zen-High-Contrast": "#34D3FF35"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#16D0FF47",
+          "Zen-High-Contrast": "#6AE0FF6C"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00D3FF55",
+          "Zen-High-Contrast": "#60E0FF7C"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00CFFF61",
+          "Zen-High-Contrast": "#5DDDFF89"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#04D1FF6B",
+          "Zen-High-Contrast": "#04D1FF6B"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#51DDFFEE",
+          "Zen-High-Contrast": "#51DDFFEE"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#20D8FFCA",
+          "Zen-High-Contrast": "#20D8FFCA"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#52DCFFEF",
+          "Zen-High-Contrast": "#52DCFFEF"
+        }
+      },
+      {
+        "name": "Dark/Sky-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F4FFFFF5",
+          "Zen-High-Contrast": "#F4FFFFF5"
+        }
+      },
+      {
+        "name": "Dark/Mint/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0F1311",
+          "Zen-High-Contrast": "#0F1311"
+        }
+      },
+      {
+        "name": "Dark/Mint/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#16221D",
+          "Zen-High-Contrast": "#16221D"
+        }
+      },
+      {
+        "name": "Dark/Mint/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#172E25",
+          "Zen-High-Contrast": "#172E25"
+        }
+      },
+      {
+        "name": "Dark/Mint/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#133D2D",
+          "Zen-High-Contrast": "#133D2D"
+        }
+      },
+      {
+        "name": "Dark/Mint/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#094B34",
+          "Zen-High-Contrast": "#094B34"
+        }
+      },
+      {
+        "name": "Dark/Mint/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0A563C",
+          "Zen-High-Contrast": "#0A563C"
+        }
+      },
+      {
+        "name": "Dark/Mint/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0B5E43",
+          "Zen-High-Contrast": "#0B5E43"
+        }
+      },
+      {
+        "name": "Dark/Mint/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0D6649",
+          "Zen-High-Contrast": "#0D6649"
+        }
+      },
+      {
+        "name": "Dark/Mint/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#40E7AD",
+          "Zen-High-Contrast": "#40E7AD"
+        }
+      },
+      {
+        "name": "Dark/Mint/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00C48E",
+          "Zen-High-Contrast": "#00C48E"
+        }
+      },
+      {
+        "name": "Dark/Mint/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3CE7AF",
+          "Zen-High-Contrast": "#3CE7AF"
+        }
+      },
+      {
+        "name": "Dark/Mint/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E7FFF4",
+          "Zen-High-Contrast": "#E7FFF4"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FF0000",
+          "Zen-High-Contrast": "#00FF0000"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4DFDB411",
+          "Zen-High-Contrast": "#4DFDB411"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3CFDB21E",
+          "Zen-High-Contrast": "#3CFDB21E"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#17FEA62E",
+          "Zen-High-Contrast": "#17FEA62E"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FFA03D",
+          "Zen-High-Contrast": "#6BFFBE62"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FFA549",
+          "Zen-High-Contrast": "#69FFBE6F"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FFAC51",
+          "Zen-High-Contrast": "#67FFC179"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#04FFAD5B",
+          "Zen-High-Contrast": "#04FFAD5B"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#45FFBEE5",
+          "Zen-High-Contrast": "#45FFBEE5"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#00FFB7C0",
+          "Zen-High-Contrast": "#00FFB7C0"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#41FFC1E5",
+          "Zen-High-Contrast": "#41FFC1E5"
+        }
+      },
+      {
+        "name": "Dark/Mint-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F0FFFDF5",
+          "Zen-High-Contrast": "#F0FFFDF5"
+        }
+      },
+      {
+        "name": "Dark/Yellow/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#15120F",
+          "Zen-High-Contrast": "#15120F"
+        }
+      },
+      {
+        "name": "Dark/Yellow/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#281F0F",
+          "Zen-High-Contrast": "#281F0F"
+        }
+      },
+      {
+        "name": "Dark/Yellow/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3A2604",
+          "Zen-High-Contrast": "#3A2604"
+        }
+      },
+      {
+        "name": "Dark/Yellow/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#483205",
+          "Zen-High-Contrast": "#483205"
+        }
+      },
+      {
+        "name": "Dark/Yellow/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#573C07",
+          "Zen-High-Contrast": "#573C07"
+        }
+      },
+      {
+        "name": "Dark/Yellow/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#624508",
+          "Zen-High-Contrast": "#624508"
+        }
+      },
+      {
+        "name": "Dark/Yellow/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6D4D09",
+          "Zen-High-Contrast": "#6D4D09"
+        }
+      },
+      {
+        "name": "Dark/Yellow/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#75540A",
+          "Zen-High-Contrast": "#75540A"
+        }
+      },
+      {
+        "name": "Dark/Yellow/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFBA1A",
+          "Zen-High-Contrast": "#FFBA1A"
+        }
+      },
+      {
+        "name": "Dark/Yellow/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D79B00",
+          "Zen-High-Contrast": "#D79B00"
+        }
+      },
+      {
+        "name": "Dark/Yellow/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FDBB18",
+          "Zen-High-Contrast": "#FDBB18"
+        }
+      },
+      {
+        "name": "Dark/Yellow/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FCE9C6",
+          "Zen-High-Contrast": "#FCE9C6"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF120002",
+          "Zen-High-Contrast": "#FF120002"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA10017",
+          "Zen-High-Contrast": "#FFA10017"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF8D002A",
+          "Zen-High-Contrast": "#FF8D002A"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA20039",
+          "Zen-High-Contrast": "#FFA20039"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA3004A",
+          "Zen-High-Contrast": "#FFBD5970"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFAA0056",
+          "Zen-High-Contrast": "#FFC0577E"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFAC0061",
+          "Zen-High-Contrast": "#FFC2558A"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB0006B",
+          "Zen-High-Contrast": "#FFB0006B"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFC11AF5",
+          "Zen-High-Contrast": "#FFC11AF5"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB700D4",
+          "Zen-High-Contrast": "#FFB700D4"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFC218F5",
+          "Zen-High-Contrast": "#FFC218F5"
+        }
+      },
+      {
+        "name": "Dark/Yellow-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF2CEF5",
+          "Zen-High-Contrast": "#FFF2CEF5"
+        }
+      },
+      {
+        "name": "Dark/Bronze/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#151110",
+          "Zen-High-Contrast": "#151110"
+        }
+      },
+      {
+        "name": "Dark/Bronze/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#281E18",
+          "Zen-High-Contrast": "#281E18"
+        }
+      },
+      {
+        "name": "Dark/Bronze/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#39251C",
+          "Zen-High-Contrast": "#39251C"
+        }
+      },
+      {
+        "name": "Dark/Bronze/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4D2F1F",
+          "Zen-High-Contrast": "#4D2F1F"
+        }
+      },
+      {
+        "name": "Dark/Bronze/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#613620",
+          "Zen-High-Contrast": "#613620"
+        }
+      },
+      {
+        "name": "Dark/Bronze/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#743B1D",
+          "Zen-High-Contrast": "#743B1D"
+        }
+      },
+      {
+        "name": "Dark/Bronze/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#863D13",
+          "Zen-High-Contrast": "#863D13"
+        }
+      },
+      {
+        "name": "Dark/Bronze/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8F441A",
+          "Zen-High-Contrast": "#8F441A"
+        }
+      },
+      {
+        "name": "Dark/Bronze/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D76F37",
+          "Zen-High-Contrast": "#D76F37"
+        }
+      },
+      {
+        "name": "Dark/Bronze/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F88C56",
+          "Zen-High-Contrast": "#F88C56"
+        }
+      },
+      {
+        "name": "Dark/Bronze/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA77F",
+          "Zen-High-Contrast": "#FFA77F"
+        }
+      },
+      {
+        "name": "Dark/Bronze/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFECE4",
+          "Zen-High-Contrast": "#FFECE4"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF000001",
+          "Zen-High-Contrast": "#FF000001"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF935318",
+          "Zen-High-Contrast": "#FF935318"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FE854F2A",
+          "Zen-High-Contrast": "#FE854F2A"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF86463F",
+          "Zen-High-Contrast": "#FF86463F"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7E3C55",
+          "Zen-High-Contrast": "#FFA1727D"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF752D6A",
+          "Zen-High-Contrast": "#FF946195"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF6A147D",
+          "Zen-High-Contrast": "#FF8B50A9"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF712187",
+          "Zen-High-Contrast": "#FF712187"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF823ED4",
+          "Zen-High-Contrast": "#FF823ED4"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF9159F5",
+          "Zen-High-Contrast": "#FF9159F5"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFAD84F5",
+          "Zen-High-Contrast": "#FFAD84F5"
+        }
+      },
+      {
+        "name": "Dark/Bronze-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF5EDF5",
+          "Zen-High-Contrast": "#FFF5EDF5"
+        }
+      },
+      {
+        "name": "Dark/Golden/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#14120F",
+          "Zen-High-Contrast": "#14120F"
+        }
+      },
+      {
+        "name": "Dark/Golden/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#261F13",
+          "Zen-High-Contrast": "#261F13"
+        }
+      },
+      {
+        "name": "Dark/Golden/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#362808",
+          "Zen-High-Contrast": "#362808"
+        }
+      },
+      {
+        "name": "Dark/Golden/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#463305",
+          "Zen-High-Contrast": "#463305"
+        }
+      },
+      {
+        "name": "Dark/Golden/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#553D07",
+          "Zen-High-Contrast": "#553D07"
+        }
+      },
+      {
+        "name": "Dark/Golden/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#604608",
+          "Zen-High-Contrast": "#604608"
+        }
+      },
+      {
+        "name": "Dark/Golden/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6A4E09",
+          "Zen-High-Contrast": "#6A4E09"
+        }
+      },
+      {
+        "name": "Dark/Golden/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#73550A",
+          "Zen-High-Contrast": "#73550A"
+        }
+      },
+      {
+        "name": "Dark/Golden/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C99A2C",
+          "Zen-High-Contrast": "#C99A2C"
+        }
+      },
+      {
+        "name": "Dark/Golden/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#AA7E00",
+          "Zen-High-Contrast": "#CC9F39"
+        }
+      },
+      {
+        "name": "Dark/Golden/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#C89A2C",
+          "Zen-High-Contrast": "#E1B34A"
+        }
+      },
+      {
+        "name": "Dark/Golden/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F7EACE",
+          "Zen-High-Contrast": "#F7EACE"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF120001",
+          "Zen-High-Contrast": "#FF120001"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FDAB1E16",
+          "Zen-High-Contrast": "#FDAB1E16"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA90025",
+          "Zen-High-Contrast": "#FFA90025"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFAC0037",
+          "Zen-High-Contrast": "#FFAC0037"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFAB0048",
+          "Zen-High-Contrast": "#FFC45B6D"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB10054",
+          "Zen-High-Contrast": "#FFC6597B"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB4005E",
+          "Zen-High-Contrast": "#FFC95786"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB60068",
+          "Zen-High-Contrast": "#FFB60068"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFC234C5",
+          "Zen-High-Contrast": "#FFC234C5"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFBB00A3",
+          "Zen-High-Contrast": "#FFC644C8"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFC334C4",
+          "Zen-High-Contrast": "#FFCA52DF"
+        }
+      },
+      {
+        "name": "Dark/Golden-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF3D6F5",
+          "Zen-High-Contrast": "#FFF3D6F5"
+        }
+      },
+      {
+        "name": "Dark/Gray/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#121212",
+          "Zen-High-Contrast": "#121212"
+        }
+      },
+      {
+        "name": "Dark/Gray/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#212121",
+          "Zen-High-Contrast": "#212121"
+        }
+      },
+      {
+        "name": "Dark/Gray/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2B2B2B",
+          "Zen-High-Contrast": "#2B2B2B"
+        }
+      },
+      {
+        "name": "Dark/Gray/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#353535",
+          "Zen-High-Contrast": "#353535"
+        }
+      },
+      {
+        "name": "Dark/Gray/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3E3E3E",
+          "Zen-High-Contrast": "#3E3E3E"
+        }
+      },
+      {
+        "name": "Dark/Gray/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#464646",
+          "Zen-High-Contrast": "#464646"
+        }
+      },
+      {
+        "name": "Dark/Gray/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4E4E4E",
+          "Zen-High-Contrast": "#4E4E4E"
+        }
+      },
+      {
+        "name": "Dark/Gray/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#696969",
+          "Zen-High-Contrast": "#696969"
+        }
+      },
+      {
+        "name": "Dark/Gray/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8D8D8D",
+          "Zen-High-Contrast": "#8D8D8D"
+        }
+      },
+      {
+        "name": "Dark/Gray/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9F9F9F",
+          "Zen-High-Contrast": "#9F9F9F"
+        }
+      },
+      {
+        "name": "Dark/Gray/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D5D5D5",
+          "Zen-High-Contrast": "#D5D5D5"
+        }
+      },
+      {
+        "name": "Dark/Gray/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FDFDFD",
+          "Zen-High-Contrast": "#FDFDFD"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#12121200",
+          "Zen-High-Contrast": "#12121200"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FCFCFC10",
+          "Zen-High-Contrast": "#FCFCFC10"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FEFEFE1B",
+          "Zen-High-Contrast": "#FEFEFE1B"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FEFEFE26",
+          "Zen-High-Contrast": "#FEFEFE26"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFFFF2F",
+          "Zen-High-Contrast": "#FFFFFF55"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FEFEFE38",
+          "Zen-High-Contrast": "#FFFFFF5F"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FEFEFE41",
+          "Zen-High-Contrast": "#FFFFFF6A"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FEFEFE5E",
+          "Zen-High-Contrast": "#FEFEFE5E"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFFFF84",
+          "Zen-High-Contrast": "#FFFFFF84"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFFFF98",
+          "Zen-High-Contrast": "#FFFFFF98"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFFFFD2",
+          "Zen-High-Contrast": "#FFFFFFD2"
+        }
+      },
+      {
+        "name": "Dark/Gray-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFFFFF5",
+          "Zen-High-Contrast": "#FFFFFFF5"
+        }
+      },
+      {
+        "name": "Dark/Blue/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0F1217",
+          "Zen-High-Contrast": "#0F1217"
+        }
+      },
+      {
+        "name": "Dark/Blue/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#18202E",
+          "Zen-High-Contrast": "#18202E"
+        }
+      },
+      {
+        "name": "Dark/Blue/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1B2A43",
+          "Zen-High-Contrast": "#1B2A43"
+        }
+      },
+      {
+        "name": "Dark/Blue/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1D355F",
+          "Zen-High-Contrast": "#1D355F"
+        }
+      },
+      {
+        "name": "Dark/Blue/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1C417A",
+          "Zen-High-Contrast": "#1C417A"
+        }
+      },
+      {
+        "name": "Dark/Blue/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#164894",
+          "Zen-High-Contrast": "#164894"
+        }
+      },
+      {
+        "name": "Dark/Blue/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#084DB1",
+          "Zen-High-Contrast": "#084DB1"
+        }
+      },
+      {
+        "name": "Dark/Blue/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0B54BC",
+          "Zen-High-Contrast": "#0B54BC"
+        }
+      },
+      {
+        "name": "Dark/Blue/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0F73FF",
+          "Zen-High-Contrast": "#0F73FF"
+        }
+      },
+      {
+        "name": "Dark/Blue/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5094FF",
+          "Zen-High-Contrast": "#5094FF"
+        }
+      },
+      {
+        "name": "Dark/Blue/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#8DBBFF",
+          "Zen-High-Contrast": "#8DBBFF"
+        }
+      },
+      {
+        "name": "Dark/Blue/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#E4EFFF",
+          "Zen-High-Contrast": "#E4EFFF"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0012FF03",
+          "Zen-High-Contrast": "#0012FF03"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#4488FD1E",
+          "Zen-High-Contrast": "#4488FD1E"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3D86FF35",
+          "Zen-High-Contrast": "#3D86FF35"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#347EFF53",
+          "Zen-High-Contrast": "#347EFF53"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#297DFF70",
+          "Zen-High-Contrast": "#5D9BFF9A"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#1974FF8C",
+          "Zen-High-Contrast": "#4B91FFB8"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#036AFFAB",
+          "Zen-High-Contrast": "#3A85FFDA"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#086EFFB7",
+          "Zen-High-Contrast": "#086EFFB7"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#0F77FFF5",
+          "Zen-High-Contrast": "#0F77FFF5"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5399FFF5",
+          "Zen-High-Contrast": "#5399FFF5"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#92C2FFF5",
+          "Zen-High-Contrast": "#92C2FFF5"
+        }
+      },
+      {
+        "name": "Dark/Blue-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#EDF8FFF5",
+          "Zen-High-Contrast": "#EDF8FFF5"
+        }
+      },
+      {
+        "name": "Light/Zen/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFFBFD",
+          "Zen-High-Contrast": "#FFFBFD"
+        }
+      },
+      {
+        "name": "Light/Zen/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF4FA",
+          "Zen-High-Contrast": "#FFF4FA"
+        }
+      },
+      {
+        "name": "Light/Zen/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFE5F4",
+          "Zen-High-Contrast": "#FFE5F4"
+        }
+      },
+      {
+        "name": "Light/Zen/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFD0EC",
+          "Zen-High-Contrast": "#FFD0EC"
+        }
+      },
+      {
+        "name": "Light/Zen/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFBAE5",
+          "Zen-High-Contrast": "#FFBAE5"
+        }
+      },
+      {
+        "name": "Light/Zen/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFA6DF",
+          "Zen-High-Contrast": "#FFA6DF"
+        }
+      },
+      {
+        "name": "Light/Zen/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF95DB",
+          "Zen-High-Contrast": "#FF95DB"
+        }
+      },
+      {
+        "name": "Light/Zen/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF84D9",
+          "Zen-High-Contrast": "#FF84D9"
+        }
+      },
+      {
+        "name": "Light/Zen/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F755C9",
+          "Zen-High-Contrast": "#F755C9"
+        }
+      },
+      {
+        "name": "Light/Zen/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#DC39B2",
+          "Zen-High-Contrast": "#CB25A3"
+        }
+      },
+      {
+        "name": "Light/Zen/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#950678",
+          "Zen-High-Contrast": "#950678"
+        }
+      },
+      {
+        "name": "Light/Zen/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5A004A",
+          "Zen-High-Contrast": "#5A004A"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF058204",
+          "Zen-High-Contrast": "#FF058204"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF058D0B",
+          "Zen-High-Contrast": "#FF058D0B"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF00931A",
+          "Zen-High-Contrast": "#FF00931A"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF01982F",
+          "Zen-High-Contrast": "#FF01982F"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF009F45",
+          "Zen-High-Contrast": "#82005480"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF01A459",
+          "Zen-High-Contrast": "#93006092"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF00A86A",
+          "Zen-High-Contrast": "#9F006BA2"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF00B07B",
+          "Zen-High-Contrast": "#FF00B07B"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F300AEAA",
+          "Zen-High-Contrast": "#F300AEAA"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#D2009CC6",
+          "Zen-High-Contrast": "#C20093DA"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#930075F9",
+          "Zen-High-Contrast": "#930075F9"
+        }
+      },
+      {
+        "name": "Light/Zen-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#5A004A",
+          "Zen-High-Contrast": "#5A004A"
+        }
+      },
+      {
+        "name": "Dark/Zen/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#161014",
+          "Zen-High-Contrast": "#161014"
+        }
+      },
+      {
+        "name": "Dark/Zen/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#2B1B25",
+          "Zen-High-Contrast": "#2B1B25"
+        }
+      },
+      {
+        "name": "Dark/Zen/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#3D2033",
+          "Zen-High-Contrast": "#3D2033"
+        }
+      },
+      {
+        "name": "Dark/Zen/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#542644",
+          "Zen-High-Contrast": "#542644"
+        }
+      },
+      {
+        "name": "Dark/Zen/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#6A2957",
+          "Zen-High-Contrast": "#6A2957"
+        }
+      },
+      {
+        "name": "Dark/Zen/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#7F2666",
+          "Zen-High-Contrast": "#7F2666"
+        }
+      },
+      {
+        "name": "Dark/Zen/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#941F75",
+          "Zen-High-Contrast": "#941F75"
+        }
+      },
+      {
+        "name": "Dark/Zen/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#9D267E",
+          "Zen-High-Contrast": "#9D267E"
+        }
+      },
+      {
+        "name": "Dark/Zen/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#F755C9",
+          "Zen-High-Contrast": "#F755C9"
+        }
+      },
+      {
+        "name": "Dark/Zen/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7BD6",
+          "Zen-High-Contrast": "#FF7BD6"
+        }
+      },
+      {
+        "name": "Dark/Zen/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB1E5",
+          "Zen-High-Contrast": "#FFB1E5"
+        }
+      },
+      {
+        "name": "Dark/Zen/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFEDF9",
+          "Zen-High-Contrast": "#FFEDF9"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/1",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF00FF01",
+          "Zen-High-Contrast": "#FF00FF01"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/2",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FE67C51B",
+          "Zen-High-Contrast": "#FE67C51B"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/3",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FE5FC72E",
+          "Zen-High-Contrast": "#FE5FC72E"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/4",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF5AC547",
+          "Zen-High-Contrast": "#FF5AC547"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/5",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF50CB5F",
+          "Zen-High-Contrast": "#FF80D689"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/6",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF3DC975",
+          "Zen-High-Contrast": "#FF6ED1A1"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/7",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF2AC68C",
+          "Zen-High-Contrast": "#FF5FCEBA"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/8",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF34CA96",
+          "Zen-High-Contrast": "#FF34CA96"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/9",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF58D1F5",
+          "Zen-High-Contrast": "#FF58D1F5"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/10",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FF7FDEF5",
+          "Zen-High-Contrast": "#FF7FDEF5"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/11",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFB8EEF5",
+          "Zen-High-Contrast": "#FFB8EEF5"
+        }
+      },
+      {
+        "name": "Dark/Zen-Alpha/12",
+        "type": "COLOR",
+        "valuesByMode": {
+          "Zen": "#FFF6FFF5",
+          "Zen-High-Contrast": "#FFF6FFF5"
+        }
+      }
+    ]
+  }
+}
+`;export{e as default};

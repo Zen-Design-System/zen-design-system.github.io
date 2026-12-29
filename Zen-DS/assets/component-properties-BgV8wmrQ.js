@@ -1,0 +1,1 @@
+import{t as e}from"./component-properties-VopVzqEu.js";export{e as default};

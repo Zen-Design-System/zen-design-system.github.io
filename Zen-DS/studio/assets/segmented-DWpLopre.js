@@ -1,0 +1,1 @@
+var e={SegmentedOption:`type SegmentedOption = { id: string; label: ReactNode; leading?: IconName | ReactNode; badge?: ReactNode; state?: SegmentedState; disabled?: boolean; "aria-label"?: string; }`,SegmentedState:`type SegmentedState = "default" | "hover" | "focused" | "disabled"`};export{e as types};

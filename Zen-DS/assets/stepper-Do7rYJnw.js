@@ -1,0 +1,1 @@
+var e={StepperStep:`interface StepperStep { id: string; title: ReactNode; caption?: ReactNode; icon?: IconName | ReactElement; error?: boolean; }`};export{e as types};

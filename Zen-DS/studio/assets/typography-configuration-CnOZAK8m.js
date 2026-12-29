@@ -1,0 +1,793 @@
+var e=`{
+  "Typography Configuration": {
+    "modes": [
+      "Dashboard",
+      "Popular",
+      "Mobile",
+      "Studio"
+    ],
+    "tokens": [
+      {
+        "name": "Typography/Font-Family/Display",
+        "type": "STRING",
+        "valuesByMode": {
+          "Dashboard": "Inter",
+          "Popular": "Inter",
+          "Mobile": "Inter",
+          "Studio": "Inter"
+        }
+      },
+      {
+        "name": "Typography/Font-Family/Heading",
+        "type": "STRING",
+        "valuesByMode": {
+          "Dashboard": "Inter",
+          "Popular": "Inter",
+          "Mobile": "Inter",
+          "Studio": "Inter"
+        }
+      },
+      {
+        "name": "Typography/Font-Family/Sans",
+        "type": "STRING",
+        "valuesByMode": {
+          "Dashboard": "Inter",
+          "Popular": "Inter",
+          "Mobile": "Inter",
+          "Studio": "Inter"
+        }
+      },
+      {
+        "name": "Typography/Font-Family/Button",
+        "type": "STRING",
+        "valuesByMode": {
+          "Dashboard": "Inter",
+          "Popular": "Inter",
+          "Mobile": "Inter",
+          "Studio": "Inter"
+        }
+      },
+      {
+        "name": "Typography/Font-Family/Dev",
+        "type": "STRING",
+        "valuesByMode": {
+          "Dashboard": "JetBrains Mono",
+          "Popular": "JetBrains Mono",
+          "Mobile": "JetBrains Mono",
+          "Studio": "JetBrains Mono"
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Display-1",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 45,
+          "Popular": 60,
+          "Mobile": 52,
+          "Studio": 40
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Display-1",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 52,
+          "Popular": 68,
+          "Mobile": 60,
+          "Studio": 48
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Display-1",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -1.5800000429153442,
+          "Popular": -3,
+          "Mobile": -2.0799999237060547,
+          "Studio": -1.4
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Display-2",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 40,
+          "Popular": 52,
+          "Mobile": 46,
+          "Studio": 36
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Display-2",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 44,
+          "Popular": 60,
+          "Mobile": 52,
+          "Studio": 44
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Display-2",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -1.2000000476837158,
+          "Popular": -2.0799999237060547,
+          "Mobile": -1.840000033378601,
+          "Studio": -1.08
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Display-3",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 36,
+          "Popular": 46,
+          "Mobile": 41,
+          "Studio": 32
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Display-3",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 44,
+          "Popular": 52,
+          "Mobile": 48,
+          "Studio": 40
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Display-3",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -1.0800000429153442,
+          "Popular": -1.840000033378601,
+          "Mobile": -1.6399999856948853,
+          "Studio": -0.96
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Display-4",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 32,
+          "Popular": 40,
+          "Mobile": 36,
+          "Studio": 28
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Display-4",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 40,
+          "Popular": 48,
+          "Mobile": 44,
+          "Studio": 36
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Display-4",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -0.9599999785423279,
+          "Popular": -1.600000023841858,
+          "Mobile": -1.0800000429153442,
+          "Studio": -0.84
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Heading-1",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 28,
+          "Popular": 36,
+          "Mobile": 32,
+          "Studio": 24
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Heading-1",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 36,
+          "Popular": 44,
+          "Mobile": 40,
+          "Studio": 32
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Heading-1",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -0.8399999737739563,
+          "Popular": -1.2599999904632568,
+          "Mobile": -0.9599999785423279,
+          "Studio": -0.72
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Heading-4",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 20,
+          "Popular": 24,
+          "Mobile": 23,
+          "Studio": 18
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Heading-4",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 28,
+          "Popular": 32,
+          "Mobile": 32,
+          "Studio": 24
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Heading-4",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -0.6000000238418579,
+          "Popular": -0.7200000286102295,
+          "Mobile": -0.6899999976158142,
+          "Studio": -0.54
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Subheading",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 18,
+          "Popular": 20,
+          "Mobile": 20,
+          "Studio": 15
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Subheading",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 24,
+          "Popular": 28,
+          "Mobile": 28,
+          "Studio": 22
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Subheading",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -0.36000001430511475,
+          "Popular": -0.6000000238418579,
+          "Mobile": -0.6000000238418579,
+          "Studio": -0.3
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Body-Base",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 14,
+          "Popular": 16,
+          "Mobile": 16,
+          "Studio": 13
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Body-Base",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 20,
+          "Popular": 24,
+          "Mobile": 24,
+          "Studio": 20
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Body-Base",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -0.14000000059604645,
+          "Popular": -0.3199999928474426,
+          "Mobile": -0.1599999964237213,
+          "Studio": -0.13
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Body-Small",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 12,
+          "Popular": 14,
+          "Mobile": 14,
+          "Studio": 12
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Body-Small",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 16,
+          "Popular": 20,
+          "Mobile": 20,
+          "Studio": 16
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Body-Small",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -0.11999999731779099,
+          "Popular": -0.2800000011920929,
+          "Mobile": -0.14000000059604645,
+          "Studio": -0.12
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Caption",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 11,
+          "Popular": 12,
+          "Mobile": 13,
+          "Studio": 11
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Caption",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 16,
+          "Popular": 16,
+          "Mobile": 16,
+          "Studio": 16
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Caption",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": 0,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Label-Small",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 9,
+          "Popular": 10,
+          "Mobile": 10,
+          "Studio": 9
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Label-Small",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 12,
+          "Popular": 12,
+          "Mobile": 12,
+          "Studio": 12
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Label-Small",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": 0,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Button-Label-L",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 14,
+          "Popular": 16,
+          "Mobile": 16,
+          "Studio": 13
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Button-Label-L",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 20,
+          "Popular": 24,
+          "Mobile": 24,
+          "Studio": 20
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Button-Label-L",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": -0.3199999928474426,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Button-Label-M",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 14,
+          "Popular": 16,
+          "Mobile": 16,
+          "Studio": 13
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Button-Label-M",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 20,
+          "Popular": 24,
+          "Mobile": 24,
+          "Studio": 20
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Button-Label-M",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": -0.3199999928474426,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Button-Label-S",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 14,
+          "Popular": 16,
+          "Mobile": 16,
+          "Studio": 12
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Button-Label-S",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 20,
+          "Popular": 24,
+          "Mobile": 24,
+          "Studio": 16
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Button-Label-S",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": -0.3199999928474426,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Button-Label-XS",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 12,
+          "Popular": 14,
+          "Mobile": 14,
+          "Studio": 11
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Button-Label-XS",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 12,
+          "Popular": 16,
+          "Mobile": 14,
+          "Studio": 12
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Button-Label-XS",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": -0.2800000011920929,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      },
+      {
+        "name": "Typography/Font-Size/ALL-CAPS-M",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 14,
+          "Popular": 16,
+          "Mobile": 16,
+          "Studio": 12
+        }
+      },
+      {
+        "name": "Typography/Line-Height/ALL-CAPS-M",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 16,
+          "Popular": 20,
+          "Mobile": 18,
+          "Studio": 16
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/ALL-CAPS-M",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": 0,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      },
+      {
+        "name": "Typography/Font-Size/ALL-CAPS-S",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 12,
+          "Popular": 14,
+          "Mobile": 14,
+          "Studio": 11
+        }
+      },
+      {
+        "name": "Typography/Line-Height/ALL-CAPS-S",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 16,
+          "Popular": 16,
+          "Mobile": 20,
+          "Studio": 16
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/ALL-CAPS-S",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": 0,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Heading-3",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 22,
+          "Popular": 28,
+          "Mobile": 26,
+          "Studio": 20
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Heading-3",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 28,
+          "Popular": 36,
+          "Mobile": 36,
+          "Studio": 28
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Heading-3",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -0.6600000262260437,
+          "Popular": -0.8399999737739563,
+          "Mobile": -0.7799999713897705,
+          "Studio": -0.6
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Button-Label-XL",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 16,
+          "Popular": 20,
+          "Mobile": 18,
+          "Studio": 15
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Button-Label-XL",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 24,
+          "Popular": 32,
+          "Mobile": 28,
+          "Studio": 22
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Button-Label-XL",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": -0.4000000059604645,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Heading-2",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 25,
+          "Popular": 32,
+          "Mobile": 29,
+          "Studio": 22
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Heading-2",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 32,
+          "Popular": 40,
+          "Mobile": 36,
+          "Studio": 28
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Heading-2",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -0.75,
+          "Popular": -0.9599999785423279,
+          "Mobile": -0.8700000047683716,
+          "Studio": -0.66
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Body-Extra",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 16,
+          "Popular": 18,
+          "Mobile": 18,
+          "Studio": 15
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Body-Extra",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 24,
+          "Popular": 24,
+          "Mobile": 24,
+          "Studio": 22
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Body-Extra",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -0.1599999964237213,
+          "Popular": -0.36000001430511475,
+          "Mobile": -0.27000001072883606,
+          "Studio": -0.15
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Display-Extra-1",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 65,
+          "Popular": 88,
+          "Mobile": 74,
+          "Studio": 56
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Display-Extra-1",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 72,
+          "Popular": 100,
+          "Mobile": 84,
+          "Studio": 64
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Display-Extra-1",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -2.880000114440918,
+          "Popular": -3.5199999809265137,
+          "Mobile": -3.2699999809265137,
+          "Studio": -2.48
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Display-Extra-2",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 58,
+          "Popular": 78,
+          "Mobile": 66,
+          "Studio": 50
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Display-Extra-2",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 60,
+          "Popular": 88,
+          "Mobile": 70,
+          "Studio": 56
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Display-Extra-2",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -2.380000114440918,
+          "Popular": -3.119999885559082,
+          "Mobile": -2.700000047683716,
+          "Studio": -2.05
+        }
+      },
+      {
+        "name": "Typography/Font-Size/Display-Extra-3",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 51,
+          "Popular": 68,
+          "Mobile": 58,
+          "Studio": 44
+        }
+      },
+      {
+        "name": "Typography/Line-Height/Display-Extra-3",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 58,
+          "Popular": 72,
+          "Mobile": 66,
+          "Studio": 52
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Display-Extra-3",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": -1.899999976158142,
+          "Popular": -2.7200000286102295,
+          "Mobile": -2.319999933242798,
+          "Studio": -1.64
+        }
+      },
+      {
+        "name": "Typography/Letter-Spacing/Body-Code",
+        "type": "FLOAT",
+        "valuesByMode": {
+          "Dashboard": 0,
+          "Popular": 0,
+          "Mobile": 0,
+          "Studio": 0
+        }
+      }
+    ]
+  }
+}
+`;export{e as default};

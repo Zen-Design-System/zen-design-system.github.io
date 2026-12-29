@@ -1,0 +1,1 @@
+var e={InputLeadingTrailingOption:`type InputLeadingTrailingOption = { value: string; label: ReactNode; caption?: ReactNode; icon?: IconName | ReactNode; flag?: ReactNode; }`};export{e as types};

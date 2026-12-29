@@ -1,0 +1,6259 @@
+var e=`{
+  "$comment": "Generated. Zen DS component guidelines for AI agents: pick a component by use/avoid, then read its markdown (Do/Don't + Props) or docs/api/<slug>.json; run \`npm run usage:check\` to enforce the harness rules.",
+  "components": [
+    {
+      "slug": "button",
+      "title": "Button & IconButton",
+      "file": "docs/guidelines/button.md",
+      "apiFile": "docs/api/button.json",
+      "figma": "Button/Main, Button/Flat, Button/Overlay, Button/Icon-* (page 119:183941)",
+      "import": "import { Button, IconButton } from \\"@zen-ds/react\\";",
+      "purpose": "Triggers an action on the current surface (save, submit, open, delete). Navigation between pages is a link, not a Button.",
+      "use": [
+        "Committing or cancelling a task (forms, dialogs, toolbars).",
+        "Icon-only actions in dense toolbars (IconButton + aria-label + Tooltip)."
+      ],
+      "avoid": [
+        "Choosing a filter, sort or scope → Chip (variant=\\"advanced\\").",
+        "Switching views or sections → Segmented or Tabs.",
+        "Navigating to another page → a link or Sidebar item."
+      ],
+      "props": {
+        "Button": [
+          "level?: primary|accent|secondary|tertiary|danger|danger-subtle|positive|positive-subtle|surface|danger-secondary|positive-secondary|inverse|white|white-overlay|black-overlay|inverse-subtle",
+          "variant?: primary|accent|secondary|tertiary|danger|danger-subtle|positive|positive-subtle|surface|danger-secondary|positive-secondary|inverse|white|white-overlay|black-overlay|inverse-subtle (deprecated)",
+          "size?: 2xs|xs|sm|md|lg|xl|2xsmall|xsmall|small|medium|large|xlarge = md",
+          "appearance?: main|flat|overlay = main",
+          "state?: default|hover|pressed|focused|disabled",
+          "startIcon?: IconName|ReactNode",
+          "endIcon?: IconName|ReactNode",
+          "leftIcon?: IconName|ReactNode (deprecated)",
+          "rightIcon?: IconName|ReactNode (deprecated)",
+          "children: ReactNode",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLButtonElement>"
+        ],
+        "IconButton": [
+          "icon: IconName|ReactNode",
+          "level?: primary|accent|secondary|tertiary|danger|danger-subtle|positive|positive-subtle|surface|danger-secondary|positive-secondary|inverse|white|white-overlay|black-overlay|inverse-subtle",
+          "variant?: primary|accent|secondary|tertiary|danger|danger-subtle|positive|positive-subtle|surface|danger-secondary|positive-secondary|inverse|white|white-overlay|black-overlay|inverse-subtle (deprecated)",
+          "size?: 2xs|xs|sm|md|lg|xl|2xsmall|xsmall|small|medium|large|xlarge = md",
+          "appearance?: main|flat|overlay = main",
+          "state?: default|hover|pressed|focused|disabled",
+          "tooltip?: ReactNode|false",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLButtonElement>"
+        ]
+      },
+      "do": [
+        "Give each surface exactly one Primary button, the main CTA.",
+        "Use Tertiary for every other action; it is the most common level.",
+        "Pair actions as Tertiary (dismiss) + Primary (commit), with Primary last, on the right.",
+        "Use Danger or Danger-Subtle for irreversible actions (Delete, Discard).",
+        "Start labels with a verb and keep them to 1–3 words (\\"Save changes\\", \\"Invite\\").",
+        "Disable a button only while its precondition is unmet, and explain why nearby (help text, validation).",
+        "Show progress on the button itself (\\"Deleting…\\") and disable siblings while it runs.",
+        "Use Flat Primary (Button/Icon-Flat Small) for close and dismiss icon buttons in Dialog, ModalForm and Side Panel headers (harness: button/flat-level).",
+        "Size buttons by layout: a full-width button (mobile CTA, empty state, stacked form footer) is Medium or larger; Small buttons (2xs · xs · sm) hug their label and align to the start.",
+        "On a phone, put the main action in the footer as Large (lg) full-width buttons, Primary on top and at most one Tertiary alternative below; small sizes (2xs–sm) always hug their label (harness: button/small-full-width).",
+        "Let every icon-only action show its name as a tooltip after 1s of hover (IconButton does it by default; custom icon-only controls spread useIconTooltip(label).bind() and render .tooltip) (harness: icon-button/tooltip, button/icon-only-raw)."
+      ],
+      "dont": [
+        "Don't use Secondary as the default second button. It is a rare highlight (e.g. a pressed toolbar toggle); justify it with zen-allow-secondary.",
+        "Don't use Accent for ordinary primaries; reserve it for promoted CTAs (upsell, onboarding, the floating feedback action).",
+        "Don't put two Primary buttons side by side.",
+        "Don't use a Button to open a filter/sort list.",
+        "Don't ship an IconButton without aria-label.",
+        "Don't use vague labels (\\"OK\\", \\"Click here\\") for consequential actions.",
+        "Don't use \\"OK\\", \\"Yes\\", \\"Submit\\" or \\"Click here\\"; name the outcome (harness: button/vague-label).",
+        "Don't stretch a Small button (2xs · xs · sm) across its container: a thin, wide button reads as a divider or input, and the label floats in empty space. Use size md, or let it hug (harness: button/small-full-width).",
+        "Don't label a Button \\"Filters\\" or give it a filter icon to open filters; that trigger is a Chip (harness: button/filter-is-chip).",
+        "Don't draw a Back button or IconButton with a left arrow on mobile/tablet; use icon-chevron-left-line-medium (harness: navigation/back-chevron).",
+        "Don't build an icon-only action from a raw <button> + <Icon>, and don't pass tooltip={false} unless a visible label sits right beside it.",
+        "Don't use XSmall / 2XSmall text buttons for ordinary actions (examples, cards, toolbars, forms, footers) — use sm or larger. XSmall/2XSmall are only for special compact pills beside a row, like the App Store's Get · Install · Open (harness: button/compact-size-special)."
+      ],
+      "rules": [
+        "button/secondary-justified",
+        "button/filter-is-chip",
+        "button/accent-is-promoted",
+        "button/destructive-is-danger",
+        "icon-button/needs-name",
+        "icon-button/needs-action",
+        "icon-button/tooltip",
+        "button/icon-only-raw",
+        "navigation/back-chevron",
+        "button/flat-level",
+        "button/small-full-width",
+        "file-icon/not-an-action",
+        "button/vague-label",
+        "button/one-primary",
+        "button/compact-size-special",
+        "focus/visible-ring",
+        "focus/ring-token",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "icon/unknown-name",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "chip",
+      "title": "Chip / Pill",
+      "file": "docs/guidelines/chip.md",
+      "apiFile": "docs/api/chip.json",
+      "figma": "Chip/Advanced, Chip/Normal, Chip/Number-Only (page 320:79626)",
+      "import": "import { Chip, ChipGroup } from \\"@zen-ds/react\\";",
+      "purpose": "Compact, selectable tokens. Advanced chips are the Zen filter control: each owns a Popover of options.",
+      "use": [
+        "Filter/sort/scope/status/owner pickers (variant=\\"advanced\\" + popoverItems).",
+        "Toggleable topic pills (variant=\\"normal\\", aria-pressed).",
+        "Counts in dense layouts (variant=\\"number-only\\"): without onClick or selected it is a static count, not a button."
+      ],
+      "avoid": [
+        "Primary actions → Button.",
+        "Read-only labels or statuses → Badge.",
+        "Values inside an input → Tag."
+      ],
+      "props": {
+        "Chip": [
+          "ref?: Ref<HTMLButtonElement>",
+          "children?: ReactNode",
+          "variant?: advanced|normal|number-only = advanced",
+          "size?: xs|sm|md|xsmall|small|medium = md",
+          "level?: primary|secondary|black-overlay|white-overlay|overlay = secondary",
+          "theme?: text-only|leading-icon|leading-photo",
+          "state?: default|hover|press|focused|placeholder|disabled = default",
+          "selected?: boolean",
+          "defaultSelected?: boolean",
+          "select?: boolean (deprecated)",
+          "dropdown?: boolean",
+          "selectionMode?: single|multiple",
+          "selectionCount?: number",
+          "counter?: number|string",
+          "value?: number|string",
+          "leading?: IconName|ReactNode",
+          "photoSrc?: string",
+          "photoAlt?: string = ",
+          "trailing?: IconName|ReactNode",
+          "popoverItems?: PopoverItemData[]",
+          "popoverOpen?: boolean",
+          "defaultPopoverOpen?: boolean = false",
+          "popoverMultiple?: boolean = false",
+          "onPopoverOpenChange?: (open: boolean) => void",
+          "onPopoverSelect?: (item: PopoverItemData) => void",
+          "onClearSelection?: () => void",
+          "popoverLabel?: ReactNode",
+          "popoverSearch?: boolean = false",
+          "popoverSearchValue?: string = ",
+          "onPopoverSearchChange?: (value: string) => void",
+          "popoverSearchPlaceholder?: string",
+          "popoverScrollBar?: boolean = true",
+          "onPopoverCreate?: (value: string) => void",
+          "popoverCreateLabel?: ReactNode",
+          "popoverPortal?: boolean = false",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "ChipGroup": [
+          "ref?: Ref<HTMLDivElement>",
+          "options: ChipGroupOption[]",
+          "value?: string|null",
+          "defaultValue?: string|null = null",
+          "onValueChange?: (value: string) => void",
+          "aria-label?: string",
+          "size?: xs|sm|md|xsmall|small|medium = sm",
+          "level?: primary|secondary|black-overlay|white-overlay|overlay = primary",
+          "disabled?: boolean = false",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Space chips side by side Gap/XSmall (8px): a row Stack of Chips takes gap=\\"xs\\", and ChipGroup spaces its chips so already (the user 2026-10-24; harness: chip/row-gap).",
+        "On a colour band, a Solid hue card or a photo, give every chip an overlay level (ChipGroup too): black-overlay by default (level=\\"overlay\\"), white-overlay on a solid colour. Primary and Secondary take mode tokens that flip in dark mode, and their Accent focus ring vanishes on the band.",
+        "When exactly one value applies (Repeat: Daily / Weekly / Monthly), use <ChipGroup>: it is a radio group with roving focus and aria-checked; never hand-set role=\\"radio\\" on Chips.",
+        "Pick the level by how many can be on (user rule 2026-10-04): a multi-select group of toggles is Secondary for every chip (Selected = the 2px dark outline), a single-select group is Primary for every chip (Selected = the dark fill). Never switch a chip's level when it is selected.",
+        "Put a group of chips in its own Stack (or chip row) with Spacing/Gap/XSmall (8px) between chips, never the gap of the form or fieldset around it.",
+        "Keep the medium size (the default) on desktop and phones, so a filter row lines up with Search and Buttons (40px); small only inside a genuinely narrow component space.",
+        "Use one Advanced chip per filter dimension (Status, Owner, Date).",
+        "Show a count with a Number-only chip and no handler: it renders as a static count (Figma: a compact indicator for counts). Give it onClick or selected only when pressing the number does something.",
+        "Show the chosen value as the chip label for single selection; show the counter for multiple.",
+        "Wire onClearSelection so Delete/Backspace and the × clear the filter.",
+        "Offer \\"Clear all\\" (Tertiary button) when two or more filters are active.",
+        "Keep Advanced chips' Popover open while toggling multiple options (popoverMultiple).",
+        "Show the count on multiple-selection chips (harness: chip/multiple-needs-count).",
+        "On a phone, keep filter chips in one horizontally scrolling row (no wrapping). With popoverItems the choices open in a Bottom Sheet by themselves (SelectField's rule): List + ListItem rows, the picked one \`selected\` with a check, titled popoverLabel; a pick closes it, popoverMultiple keeps it open until Done. Show the result count with a plural label and offer Clear filters on an empty result."
+      ],
+      "dont": [
+        "Don't use Secondary or any Button to open a filter list.",
+        "Don't use an overlay level on a page surface (Canvas, Surface, a Pale card), and don't put white-overlay on a light colour or photo: its light text needs a dark or saturated colour under it.",
+        "In a row that scrolls sideways on a wider screen (overflow-x: auto clips both axes), pass \`popoverPortal\` so the chip's menu opens in the overlay layer, whole and anchored under it; leave it off inside a Dialog or Bottom Sheet.",
+        "Don't use Segmented to filter data (Segmented switches views).",
+        "Don't give a Normal or Number-only chip popoverItems.",
+        "Don't wrap chips inside another button."
+      ],
+      "rules": [
+        "button/filter-is-chip",
+        "chip/popover-needs-advanced",
+        "flag/no-emoji-flag",
+        "chip/multiple-needs-count",
+        "chip/row-gap",
+        "chip/radio-is-chip-group",
+        "chip/needs-action",
+        "popover/people-have-avatars",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "copy/plural-count",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "input",
+      "title": "Input fields",
+      "file": "docs/guidelines/input.md",
+      "apiFile": "docs/api/input.json",
+      "figma": "Input/Text-Field, Select-Field, Date-Field, Color-Field, Inline-Field, Number-Align-Left/Center, Text-Area, Autocomplete-Field, Heading, Property-Field (+ .Primitives/Input/Property-Value, Property-Icon) (page 373:97258)",
+      "import": "import { InputField, SelectField, DateField, ColorField, NumberField, TextAreaField, AutocompleteField, RichTextField, PropertyField, PropertyText, PropertySelect, PropertyStatus, PropertyDate, PropertyPeople, PropertyTags, InputLabel, InputHelpText, InputLeadingTrailing, InputContent, ControlBarSelectItem, RichTextEditorBar, HeadingField, InputConditionItem, InputConditions } from \\"@zen-ds/react\\";",
+      "purpose": "Collect a single value from the user. All fields share Label → Field → Help-Text anatomy and the Leading/Trailing slots.",
+      "use": [
+        "Free text → InputField.",
+        "Long text → TextAreaField.",
+        "One option from a list → SelectField (≤ 10 options), otherwise AutocompleteField. On mobile (breakpoint mobile, or inside a phone frame) SelectField opens its options in a Bottom Sheet — a List with the picked row selected and checked; a pick closes it — instead of the Popover.",
+        "Dates → DateField.",
+        "Any colour → ColorField (it opens ColorPicker).",
+        "Dense property panels and inspectors → layout=\\"inline\\" on InputField, SelectField or ColorField (Figma Input/Inline-Field): the label inside the field, the value at the end, rows Spacing/Gap/XSmall apart.",
+        "Quantities → NumberField (steppers).",
+        "Inline editable titles → HeadingField: one line for short names (a board, a file), multiline when titles run long (documents, announcements, tasks).",
+        "Formatted long text (announcements, descriptions) → RichTextField.",
+        "A record's properties edited in place — status, priority, dates, people, labels on a task, ticket or deal → PropertyField with one value cell (PropertyText, PropertySelect, PropertyStatus, PropertyDate, PropertyPeople, PropertyTags): the label column on the left, the borderless value on the right, rows Spacing/Gap/2XSmall apart."
+      ],
+      "avoid": [
+        "Searching/filtering content → Search.",
+        "Binary settings → Toggle or Checkbox.",
+        "2–5 mutually exclusive visible options → RadioButton group or Segmented."
+      ],
+      "props": {
+        "InputField": [
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "labelOptional?: boolean",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive",
+          "helpIcon?: boolean",
+          "characterLimit?: ReactNode|true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "size?: sm|md|lg|xl|small|medium|large|xlarge = md",
+          "state?: default|hover|focused|typing|inputted|read-only|disabled|inputted-error|blank-error|error",
+          "leading?: IconName|ReactNode",
+          "trailing?: IconName|ReactNode",
+          "layout?: stacked|inline",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "onValueChange?: (value: string) => void",
+          "ref?: Ref<HTMLInputElement>"
+        ],
+        "SelectField": [
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "labelOptional?: boolean",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive",
+          "helpIcon?: boolean",
+          "characterLimit?: ReactNode|true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "size?: sm|md|lg|xl|small|medium|large|xlarge = md",
+          "state?: default|hover|focused|typing|inputted|read-only|disabled|inputted-error|blank-error|error",
+          "leading?: IconName|ReactNode",
+          "trailing?: IconName|ReactNode",
+          "layout?: stacked|inline",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "options?: SelectFieldOption[] = []",
+          "onValueChange?: (value: string, option: SelectFieldOption) => void",
+          "placeholder?: string",
+          "onFocus?: FocusEventHandler<HTMLSelectElement>",
+          "onBlur?: FocusEventHandler<HTMLSelectElement>",
+          "popoverLabel?: ReactNode",
+          "popoverSearch?: boolean = false",
+          "popoverSearchPlaceholder?: string",
+          "popoverWidth?: fill|hug|number",
+          "popoverOpen?: boolean",
+          "defaultPopoverOpen?: boolean = false",
+          "onPopoverOpenChange?: (open: boolean) => void",
+          "readOnly?: boolean = false",
+          "ref?: Ref<HTMLSelectElement>"
+        ],
+        "DateField": [
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "labelOptional?: boolean",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive",
+          "helpIcon?: boolean",
+          "characterLimit?: ReactNode|true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "size?: sm|md|lg|xl|small|medium|large|xlarge",
+          "state?: default|hover|focused|typing|inputted|read-only|disabled|inputted-error|blank-error|error",
+          "leading?: IconName|ReactNode",
+          "trailing?: IconName|ReactNode",
+          "layout?: stacked|inline",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "onValueChange?: (value: string) => void",
+          "ref?: Ref<HTMLInputElement>",
+          "datePicker?: boolean = true",
+          "datePickerActions?: boolean = false",
+          "onDateChange?: (date: Date|null) => void",
+          "minDate?: Date",
+          "maxDate?: Date",
+          "today?: Date"
+        ],
+        "ColorField": [
+          "value?: string",
+          "defaultValue?: string",
+          "onValueChange?: (value: string) => void",
+          "colorPicker?: boolean = true",
+          "pickerFormat?: hex|rgb|hsl|hsb",
+          "savedColors?: string[]",
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "labelOptional?: boolean",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive",
+          "helpIcon?: boolean",
+          "characterLimit?: ReactNode|true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "state?: default|hover|focused|typing|inputted|read-only|disabled|inputted-error|blank-error|error",
+          "trailing?: IconName|ReactNode",
+          "layout?: stacked|inline",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLInputElement>"
+        ],
+        "NumberField": [
+          "align?: left|center = left",
+          "value?: number|null",
+          "defaultValue?: number|null = null",
+          "onValueChange?: (value: number|null) => void",
+          "min?: number",
+          "max?: number",
+          "step?: number = 1",
+          "decrementLabel?: string",
+          "incrementLabel?: string",
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "labelOptional?: boolean",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive",
+          "helpIcon?: boolean",
+          "characterLimit?: ReactNode|true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "size?: sm|md|lg|xl|small|medium|large|xlarge",
+          "state?: default|hover|focused|typing|inputted|read-only|disabled|inputted-error|blank-error|error",
+          "leading?: IconName|ReactNode",
+          "trailing?: IconName|ReactNode",
+          "layout?: stacked|inline",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLInputElement>"
+        ],
+        "TextAreaField": [
+          "size?: Exclude<InputSize, xlarge|xl> = md",
+          "onValueChange?: (value: string) => void",
+          "ref?: Ref<HTMLTextAreaElement>",
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "labelOptional?: boolean",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive",
+          "helpIcon?: boolean",
+          "characterLimit?: ReactNode|true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "state?: default|hover|focused|typing|inputted|read-only|disabled|inputted-error|blank-error|error",
+          "leading?: IconName|ReactNode",
+          "trailing?: IconName|ReactNode",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "AutocompleteField": [
+          "id?: string",
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive = neutral",
+          "helpIcon?: boolean = true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "options: AutocompleteOption[]",
+          "value?: string[]",
+          "defaultValue?: string[] = []",
+          "onValueChange?: (value: string[]) => void",
+          "onChange?: (value: string[]) => void (deprecated)",
+          "invalidValues?: string[] = []",
+          "readOnly?: boolean = false",
+          "disabled?: boolean = false",
+          "addLabel?: ReactNode",
+          "popoverLabel?: ReactNode",
+          "searchPlaceholder?: string",
+          "onCreate?: (label: string) => string|void",
+          "createLabel?: ReactNode",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "RichTextField": [
+          "id?: string",
+          "size?: Exclude<InputSize, xlarge|xl> = md",
+          "value?: string",
+          "defaultValue?: string",
+          "onValueChange?: (html: string, text: string) => void",
+          "placeholder?: string",
+          "readOnly?: boolean = false",
+          "required?: boolean",
+          "maxLength?: number",
+          "editorBar?: boolean = true",
+          "editorBarTheme?: subtle|solid|inverse = subtle",
+          "onFocus?: (event: FocusEvent<HTMLDivElement>) => void",
+          "onBlur?: (event: FocusEvent<HTMLDivElement>) => void",
+          "ref?: Ref<HTMLDivElement>",
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "labelOptional?: boolean",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive",
+          "helpIcon?: boolean",
+          "characterLimit?: ReactNode|true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "state?: default|hover|focused|typing|inputted|read-only|disabled|inputted-error|blank-error|error",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "PropertyField": [
+          "ref?: Ref<HTMLDivElement>",
+          "label: ReactNode",
+          "icon?: IconName|ReactNode",
+          "action?: { label: string; onClick?: () => void }",
+          "children?: ReactNode",
+          "className?: string"
+        ],
+        "PropertyText": [
+          "ref?: Ref<HTMLElement>",
+          "placeholder?: ReactNode",
+          "readOnly?: boolean",
+          "state?: default|inputted|hover|editing",
+          "aria-label?: string",
+          "className?: string",
+          "value?: string",
+          "defaultValue?: string = ",
+          "onValueChange?: (value: string) => void"
+        ],
+        "PropertySelect": [
+          "ref?: Ref<HTMLElement>",
+          "placeholder?: ReactNode",
+          "readOnly?: boolean",
+          "state?: default|inputted|hover|editing",
+          "aria-label?: string",
+          "className?: string",
+          "options: PropertyFieldOption[]",
+          "value?: string|null",
+          "defaultValue?: string|null = null",
+          "onValueChange?: (value: string) => void",
+          "popoverLabel?: ReactNode"
+        ],
+        "PropertyStatus": [
+          "ref?: Ref<HTMLElement>",
+          "placeholder?: ReactNode",
+          "readOnly?: boolean",
+          "state?: default|inputted|hover|editing",
+          "aria-label?: string",
+          "className?: string",
+          "value?: BadgeStatusValue|null",
+          "defaultValue?: BadgeStatusValue|null = null",
+          "onValueChange?: (value: BadgeStatusValue) => void",
+          "labels?: Partial<Record<BadgeStatusValue, ReactNode>>",
+          "progress?: number",
+          "popoverLabel?: ReactNode"
+        ],
+        "PropertyDate": [
+          "ref?: Ref<HTMLElement>",
+          "placeholder?: ReactNode",
+          "readOnly?: boolean",
+          "state?: default|inputted|hover|editing",
+          "aria-label?: string",
+          "className?: string",
+          "value?: PropertyDateValue|null",
+          "defaultValue?: PropertyDateValue|null = null",
+          "onValueChange?: (value: Date|null) => void",
+          "format?: Intl.DateTimeFormatOptions = { dateStyle: long }",
+          "minDate?: Date",
+          "maxDate?: Date"
+        ],
+        "PropertyPeople": [
+          "ref?: Ref<HTMLElement>",
+          "placeholder?: ReactNode",
+          "readOnly?: boolean",
+          "state?: default|inputted|hover|editing",
+          "aria-label?: string",
+          "className?: string",
+          "options: PropertyFieldOption[]",
+          "value?: string[]",
+          "defaultValue?: string[]",
+          "onValueChange?: (value: string[]) => void",
+          "addLabel?: string",
+          "popoverLabel?: ReactNode",
+          "single?: boolean"
+        ],
+        "PropertyTags": [
+          "ref?: Ref<HTMLElement>",
+          "placeholder?: ReactNode",
+          "readOnly?: boolean",
+          "state?: default|inputted|hover|editing",
+          "aria-label?: string",
+          "className?: string",
+          "options: PropertyFieldOption[]",
+          "value?: string[]",
+          "defaultValue?: string[]",
+          "onValueChange?: (value: string[]) => void",
+          "addLabel?: string",
+          "popoverLabel?: ReactNode",
+          "onCreate?: (label: string) => void"
+        ]
+      },
+      "do": [
+        "Always render a visible label; use aria-label only when the context already labels the field (e.g. a Share link row).",
+        "Validate on blur or submit, then show error text that says how to fix it.",
+        "Use Read-only for values the user may see but not change.",
+        "Read-only fields stay focusable (to read, select and copy) and show the Focused 3px ring around the dashed Read-Only border, whose dashes take Color/Focus/Neutral/Solid while focused.",
+        "Use Disabled for a field that is unavailable until something else changes (a toggle, a plan, a permission), and say why in the help text.",
+        "Use helpTheme=\\"warning\\" for a soft caution and \\"positive\\" to confirm a check passed; reserve Negative for \`error\`.",
+        "Make a labelled Leading/Trailing slot a picker (options) for units, country codes or account types, or an action (onClick) such as show password; set interactive={false} when it is purely informative.",
+        "Escape closes only an open SelectField list, DateField calendar, Leading/Trailing picker or AutocompleteField list and returns focus to its trigger; a Dialog, ModalForm or Side Panel around the field stays open. On a closed field, Escape goes to that overlay.",
+        "DateField opens its calendar when a person tabs to or clicks the field, never on a script's focus (a blocked submit's focusFirstInvalidField, a Dialog's or BottomSheet's first focus), so an error focus never covers the form with the calendar.",
+        "A typed date outside minDate / maxDate stays in the DateField, reaches onValueChange and marks the input aria-invalid (Form and ModalForm count it and focus it after a blocked submit), but the field shows no message of its own: validate it and pass \`error\` that names the allowed range (\\"Pick a date from 1 October\\").",
+        "AutocompleteField: with onCreate, Create appears only for a value that is not an option yet; typing an option that is already a Tag lists it as selected (disabled) instead.",
+        "Clamp NumberField with min/max; steppers disable at the bounds.",
+        "Keep help text to one line; move long guidance to InputConditions or docs.",
+        "Show requirement rules (passwords, handles) as InputConditions under the field: Default before typing, then Success/Wrong live as the value changes.",
+        "RichTextField: read content through onValueChange(html, text), store the HTML and render it through your sanitizer.",
+        "RichTextField: keep the Control-Bar (editorBar) unless the surface is tiny.",
+        "RichTextField keeps its own undo history: Undo / Redo (⌘Z, ⇧⌘Z, Ctrl+Y) step through this field's edits only and are disabled while there is nothing to undo or redo; replacing \`value\` from outside (clearing after Post) starts a new history.",
+        "HeadingField: set multiline when a title can run past one line, so it wraps instead of scrolling out of view.",
+        "PropertyField: one value cell per row (harness: property-field/one-value), one label column for the whole list, two columns Spacing/Gap/XLarge apart; an empty value says the locale's \\"Empty\\"; give a select option's icon a tone by meaning (Urgent Negative, High Warning, Normal Info, Low Neutral).",
+        "PropertyField: pass readOnly for people who may not change the record, so nothing looks clickable."
+      ],
+      "dont": [
+        "Don't disable a field whose value people need to read or copy; use Read-only (disabled text is faint, skipped by Tab and not submitted).",
+        "Don't use Disabled on AutocompleteField or RichTextField: Figma gives them Read-only only (harness: input/no-disabled).",
+        "Don't use placeholder text as the label.",
+        "Don't show an error before the user has interacted with the field.",
+        "Don't make an icon-only Leading/Trailing slot clickable without an aria-label; decorative slots pass clicks to the field.",
+        "Don't open a Date/Select popover on a read-only or disabled field.",
+        "Don't repeat the label as placeholder; show an example or the format (harness: input/placeholder-not-label).",
+        "Don't use RichTextField for plain notes (→ TextAreaField) or single-line input (→ InputField).",
+        "Don't wire onChange on RichTextField; it reports content through onValueChange (harness: richtext/value-not-onchange).",
+        "Don't put a bordered InputField or SelectField in a PropertyField: the borderless value cell is the field."
+      ],
+      "rules": [
+        "input/no-disabled",
+        "input/needs-label",
+        "input/placeholder-not-label",
+        "richtext/value-not-onchange",
+        "priority/palette",
+        "popover/people-have-avatars",
+        "property-field/one-value",
+        "color-picker/hex-value",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler",
+        "focus/state-parity"
+      ]
+    },
+    {
+      "slug": "search",
+      "title": "Search",
+      "file": "docs/guidelines/search.md",
+      "apiFile": "docs/api/search.json",
+      "figma": "Search (page 846:37480)",
+      "import": "import { Search } from \\"@zen-ds/react\\";",
+      "purpose": "Find or filter content by typing.",
+      "use": [
+        "Filtering a visible list or table as the user types.",
+        "Global/entity search with results below."
+      ],
+      "avoid": [
+        "Collecting a form value → InputField.",
+        "Picking from a known short list → SelectField or a Chip filter."
+      ],
+      "props": {
+        "Search": [
+          "variant?: default|popover = default",
+          "size?: sm|md|small|medium = md",
+          "shape?: default|rounded",
+          "label?: ReactNode",
+          "theme?: default|filter-icon|filter-dropdown = default",
+          "state?: default|hover|focused|typing|inputted",
+          "iconSearch?: boolean = true",
+          "leading?: IconName|ReactNode",
+          "trailing?: IconName|ReactNode",
+          "clearable?: boolean = true",
+          "onValueChange?: (value: string) => void",
+          "placeholder?: string",
+          "filterLabel?: ReactNode",
+          "filterInteractive?: boolean = true",
+          "onFilterClick?: (event: MouseEvent<HTMLButtonElement>) => void",
+          "filterHasPopup?: ButtonHTMLAttributes<HTMLButtonElement>[aria-haspopup]",
+          "filterExpanded?: boolean",
+          "filterOptions?: InputLeadingTrailingOption[]",
+          "filterValue?: string",
+          "onFilterChange?: (value: string, option: InputLeadingTrailingOption) => void",
+          "filterActionLabel?: string",
+          "disabled?: boolean = false",
+          "shortcut?: string",
+          "onClear?: () => void",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLInputElement>"
+        ]
+      },
+      "do": [
+        "Describe the scope in the placeholder (\\"Search components\\").",
+        "On phone screens prefer shape=\\"rounded\\" (a pill, Figma Shape=Rounded); a Search in a TopNavigation control bar, a BottomSheet or an AppShell on a phone is rounded by default (set shape=\\"default\\" to keep the square field). Desktop toolbars keep the default shape.",
+        "Filter live and show an empty state that echoes the query.",
+        "Let Enter open the first result; the clear button resets to recent items.",
+        "Pair Search with Chip filters in table toolbars. Search fills its container, so cap it in a toolbar row at 240px (the user's rule, 2026-10-24): <Box width=\\"fill\\" maxWidth={240}> around it beside the chips and buttons, or a Grid column: columns={{ mobile: 1, desktop: \\"minmax(0, 240px) 1fr\\" }} with the chips in the second cell (harness: search/toolbar-width). On a phone it fills its row.",
+        "Debounce remote search (~250ms) and keep the query when results refresh.",
+        "Show the result count in an aria-live region (\\"12 results\\").",
+        "When the filter opens a Bottom Sheet, panel or Popover, pass filterHasPopup (\\"dialog\\", \\"menu\\", \\"listbox\\") and filterExpanded={open}; aria-expanded on Search itself lands on the input.",
+        "When nothing matches, show an EmptyState that echoes the query and offers “Clear search” (size=\\"sm\\" in narrow panels such as sidebars and pickers)."
+      ],
+      "dont": [
+        "Don't hide search behind an icon on desktop when search is a primary task.",
+        "Don't clear the query when results update.",
+        "Don't disable Search because there is nothing to find yet; keep it with an empty state, or hide it where search never applies. Disable it only while something blocks searching (a bulk edit, a sync), and say why.",
+        "Don't trigger search only on Enter for small, local lists; filter as the user types.",
+        "Don't use a vague placeholder (\\"Type here…\\").",
+        "Don't let a toolbar Search stretch across the row or grow past 240px beside filters and buttons (harness: search/toolbar-width)."
+      ],
+      "rules": [
+        "search/needs-name",
+        "search/toolbar-width",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "segmented",
+      "title": "Segmented",
+      "file": "docs/guidelines/segmented.md",
+      "apiFile": "docs/api/segmented.json",
+      "figma": "Segmented + Primitives/Segmented/Item (page 1070:17807)",
+      "import": "import { Segmented, SegmentedItem } from \\"@zen-ds/react\\";",
+      "purpose": "Switch between 2–5 mutually exclusive views or sections of the same content.",
+      "use": [
+        "View switchers (grid ↔ list).",
+        "Section switchers with counters (Inbox · Mentions)."
+      ],
+      "avoid": [
+        "Filtering data → Chip (variant=\\"advanced\\").",
+        "More than 5 options or long labels → Tabs or SelectField.",
+        "Form answers → RadioButton group."
+      ],
+      "props": {
+        "Segmented": [
+          "ref?: Ref<HTMLDivElement>",
+          "options?: SegmentedOption[]",
+          "value?: string",
+          "defaultValue?: string",
+          "onValueChange?: (value: string) => void",
+          "onChange?: (value: string) => void (deprecated)",
+          "level?: primary|secondary|black-overlay|white-overlay|overlay = secondary",
+          "size?: sm|md|small|medium = md",
+          "children?: ReactNode",
+          "className?: string",
+          "disabled?: boolean = false",
+          "fullWidth?: boolean = false",
+          "aria-label?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Use size medium (the default) on desktop and on phones; small only inside a genuinely narrow component space (a dense card header or table toolbar), never just to save room on a page.",
+        "Keep the default level (Secondary), the most common case; set level=\\"primary\\" only when the switch needs extra emphasis (e.g. a billing-period toggle).",
+        "On a colour band, a Solid hue card or a photo, set an overlay level: black-overlay by default (level=\\"overlay\\"), white-overlay on a solid colour. Secondary and Primary take mode tokens that flip in dark mode, and their Accent focus ring vanishes on the band.",
+        "Name the control with aria-label.",
+        "Keep labels to one or two words; icon-only items still need a label for assistive tech.",
+        "Use badges for counts and hide them at zero.",
+        "Keep the selected segment static: no hover and a default cursor, because one option is always selected and re-clicking it does nothing.",
+        "Keep 2–5 options (harness: segmented/option-count; options computed at run time are counted on the rendered page by the platform audit, kind counts). Past five, pick with a SelectField.",
+        "Name icon-only segments with \\"aria-label\\" on the option and mark the icon decorative (harness: segmented/icon-only-needs-name).",
+        "On mobile, stretch a Segmented to its container (fullWidth) in a Top Navigation control bar, a Bottom Sheet or a narrow panel, so the items share the width equally (harness: segmented/control-bar-full-width).",
+        "On a phone, use a Segmented only when every label fits its equal share (fullWidth). When the options are wider than the screen (four periods, long labels), a single-choice row of Normal Chips (Medium, the pressed one Primary) that scrolls sideways takes its place: a Segmented with \`options\` switches to it by itself there (and back when it fits); one drawn from children, with icon-only segments or with counters does not, so pick the Chip row yourself (audit: segmented-fit)."
+      ],
+      "dont": [
+        "Don't use Segmented as a filter.",
+        "Don't use an overlay level on a page surface (Canvas, Surface, a Pale card), and don't put white-overlay on a dark colour or photo: its dark labels need a bright, saturated colour under it (black-overlay goes on dark colours and photos).",
+        "Don't abbreviate labels or shrink the text to squeeze a Segmented onto a phone, and don't let it slide sideways there; use a Chip row instead (or Tabs / SelectField past 5 options).",
+        "Don't mix icon-only and labelled items in one control.",
+        "Don't add a hover or pressed state to the selected segment; it suggests the choice can be undone by clicking it again."
+      ],
+      "rules": [
+        "segmented/needs-label",
+        "segmented/option-count",
+        "segmented/control-bar-full-width",
+        "segmented/icon-only-needs-name",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "toggle",
+      "title": "Toggle",
+      "file": "docs/guidelines/toggle.md",
+      "apiFile": "docs/api/toggle.json",
+      "figma": "Toggle, Toggle/Button (page 1307:27442)",
+      "import": "import { Toggle, ToggleButton } from \\"@zen-ds/react\\";",
+      "purpose": "Turn a setting on or off with immediate effect.",
+      "use": [
+        "Settings that apply instantly (notifications, dark preview)."
+      ],
+      "avoid": [
+        "Choices that need a Save/Submit → Checkbox.",
+        "Mutually exclusive options → RadioButton or Segmented."
+      ],
+      "props": {
+        "Toggle": [
+          "checked?: boolean",
+          "defaultChecked?: boolean",
+          "onCheckedChange?: (checked: boolean) => void",
+          "selected?: boolean (deprecated)",
+          "defaultSelected?: boolean (deprecated)",
+          "size?: sm|md|lg|xl|small|medium|large|xlarge = sm",
+          "icon?: IconName|ReactNode",
+          "state?: default|hover|disabled = default",
+          "onSelectedChange?: (selected: boolean, event: ChangeEvent<HTMLInputElement>) => void (deprecated)",
+          "ref?: Ref<HTMLSpanElement>",
+          "label: ReactNode",
+          "caption?: ReactNode",
+          "bold?: boolean = false",
+          "theme?: text-first|toggle-first = text-first"
+        ]
+      },
+      "do": [
+        "Apply the change immediately; no confirm button.",
+        "On phones use size large: components keep their full size on mobile, the smaller sizes are for dense desktop rows, tables and panels (harness: mobile/full-size-controls).",
+        "Use size xlarge for the one setting that leads a screen (Do not disturb, Location sharing), with an icon that names the setting; a list of settings stays large.",
+        "Use a master toggle to disable dependent toggles, and explain in its caption.",
+        "Label the setting, not the state (\\"Email notifications\\", not \\"On\\")."
+      ],
+      "dont": [
+        "Don't use a Toggle inside a form that is submitted later.",
+        "Don't add a forced hover state; real hover is built in.",
+        "Don't label a toggle with its state (\\"On\\", \\"Enabled\\") (harness: toggle/label-names-setting).",
+        "Don't use a Toggle for a one-off action (\\"Export now\\") → Button."
+      ],
+      "rules": [
+        "choice/needs-label",
+        "toggle/label-names-setting",
+        "api/deprecated-prop",
+        "mobile/full-size-controls",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "checkbox",
+      "title": "Checkbox",
+      "file": "docs/guidelines/checkbox.md",
+      "apiFile": "docs/api/checkbox.json",
+      "figma": "Checkbox/Text, Checkbox/Mark (page 308:46604)",
+      "import": "import { Checkbox, CheckboxMarkIndicator } from \\"@zen-ds/react\\";",
+      "purpose": "Select zero, one or many independent options, or confirm a single statement.",
+      "use": [
+        "Multi-select lists, select-all with indeterminate parent.",
+        "Consent that gates a primary action."
+      ],
+      "avoid": [
+        "Instant settings → Toggle.",
+        "One-of-many → RadioButton."
+      ],
+      "props": {
+        "Checkbox": [
+          "checked?: boolean",
+          "defaultChecked?: boolean = false",
+          "indeterminate?: boolean = false",
+          "onCheckedChange?: (checked: boolean) => void",
+          "onChange?: (checked: boolean, event: ChangeEvent<HTMLInputElement>) => void (deprecated)",
+          "label?: ReactNode",
+          "aria-label?: string",
+          "caption?: ReactNode",
+          "bold?: boolean = false",
+          "checkSide?: left|right = left",
+          "state?: default|hover|focus|disabled = default",
+          "disabled?: boolean = false",
+          "name?: string",
+          "value?: string",
+          "className?: string",
+          "ref?: Ref<HTMLInputElement>"
+        ]
+      },
+      "do": [
+        "Always give a label; clicking the label toggles.",
+        "Use indeterminate only for a parent whose children are partially selected; clicking resolves it.",
+        "Explain disabled options in the caption (\\"Unavailable on the Free plan\\")."
+      ],
+      "dont": [
+        "Don't use a checkbox for an action that happens immediately.",
+        "Don't pre-check consent boxes for marketing.",
+        "Don't use a Checkbox group for mutually exclusive options → RadioButton.",
+        "Don't word labels negatively (\\"Don't send emails\\"); checked should mean \\"yes\\"."
+      ],
+      "rules": [
+        "choice/needs-label",
+        "api/deprecated-prop",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "radio-button",
+      "title": "Radio Button",
+      "file": "docs/guidelines/radio-button.md",
+      "apiFile": "docs/api/radio-button.json",
+      "figma": "Radio-Button/Radio-Button, Radio-Mark (page 373:96221)",
+      "import": "import { RadioButton } from \\"@zen-ds/react\\";",
+      "purpose": "Pick exactly one option from a small visible set.",
+      "use": [
+        "2–6 options that benefit from being compared side by side (plans, density)."
+      ],
+      "avoid": [
+        "Long lists → SelectField.",
+        "View switching → Segmented."
+      ],
+      "props": {
+        "RadioButton": [
+          "checked?: boolean",
+          "defaultChecked?: boolean = false",
+          "onCheckedChange?: (checked: boolean) => void",
+          "onChange?: (checked: boolean, event: ChangeEvent<HTMLInputElement>) => void (deprecated)",
+          "label?: ReactNode",
+          "aria-label?: string",
+          "caption?: ReactNode",
+          "bold?: boolean = false",
+          "radioSide?: left|right = left",
+          "state?: default|hover|focus|disabled = default",
+          "disabled?: boolean = false",
+          "name?: string",
+          "value?: string",
+          "className?: string",
+          "ref?: Ref<HTMLInputElement>"
+        ]
+      },
+      "do": [
+        "Wrap radios in role=radiogroup with an aria-label, and share one name.",
+        "Pre-select the recommended option when there is a safe default.",
+        "Use captions for price or consequence."
+      ],
+      "dont": [
+        "Don't render a lone radio; it cannot be unselected.",
+        "Don't use radios for independent choices.",
+        "Don't use more than ~7 radios; switch to a SelectField.",
+        "Don't trigger navigation or an action on selection; radios only choose."
+      ],
+      "rules": [
+        "choice/needs-label",
+        "radio/needs-name",
+        "api/deprecated-prop",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "badge",
+      "title": "Badge, Badge-Counter & Badge-Status",
+      "file": "docs/guidelines/badge.md",
+      "apiFile": "docs/api/badge.json",
+      "figma": "Badge, Badge-Counter, Badge-Status + .Primitives/Badge/Progress-Icon (page 239:18960)",
+      "import": "import { Badge, BadgeCounter, BadgeStatus } from \\"@zen-ds/react\\";",
+      "purpose": "Non-interactive status, category or count labels; BadgeStatus for the steps of a task or project workflow.",
+      "use": [
+        "Status in lists (Live, Failed).",
+        "Unread/notification counts (BadgeCounter).",
+        "Removable labels on an item (remove + onRemove).",
+        "A task's or project's workflow step — To Do, In Progress, In Review, Done, Blocked, Cancelled — in tables, boards, detail views and status pickers (BadgeStatus)."
+      ],
+      "avoid": [
+        "Selectable filters → Chip.",
+        "Values inside an input → Tag.",
+        "A percentage people read as a number → ProgressBar / ProgressCircle."
+      ],
+      "props": {
+        "Badge": [
+          "ref?: Ref<HTMLSpanElement>",
+          "children?: ReactNode",
+          "size?: xs|sm|md|xsmall|small|medium = md",
+          "theme?: accent|neutral|yellow|orange|red|crimson|pink|plum|purple|violet|indigo|blue|cyan|teal|green|brown|inverse|on-color|sky|mint|bronze|golden",
+          "color?: accent|neutral|yellow|orange|red|crimson|pink|plum|purple|violet|indigo|blue|cyan|teal|green|brown|inverse|on-color|sky|mint|bronze|golden (deprecated)",
+          "background?: solid|subtle = solid",
+          "leading?: IconName|ReactNode",
+          "leadingIcon?: boolean = true",
+          "remove?: boolean = false",
+          "onRemove?: () => void",
+          "removeLabel?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "BadgeCounter": [
+          "value?: ReactNode"
+        ],
+        "BadgeStatus": [
+          "ref?: Ref<HTMLSpanElement>",
+          "status?: to-do|in-progress|in-review|done|blocked|cancelled = to-do",
+          "size?: sm|md|small|medium = md",
+          "progress?: number",
+          "children?: ReactNode",
+          "className?: string"
+        ]
+      },
+      "do": [
+        "Space badges side by side Gap/2XSmall (4px), as tags: a row Stack of Badges or BadgeStatus takes gap=\\"2xs\\" (the user 2026-10-26; harness: badge/row-gap, runtime audit item-row-gap).",
+        "Map status to semantic themes consistently (green = success, red = failure, yellow = attention).",
+        "Use Subtle backgrounds in dense tables and Solid for emphasis.",
+        "Cap counters at \\"99+\\" and hide them at zero.",
+        "Show counts (unread, items, filters applied, a section's or folder's item count) with BadgeCounter (Figma Badge-Counter) — a round pill whose min width equals its height — never a Badge holding a number nor bare text beside a label; keep Badge for words and statuses (harness: badge/count-uses-counter, badge/count-text-uses-counter; component-usage-rules §18).",
+        "Make counts agree with their noun — \\"1 file\\" / \\"3 files\\" — with a plural helper; never print {list.length} straight before a noun (harness: copy/plural-count).",
+        "Show a workflow step with BadgeStatus, never a Badge themed by hand: the step sets the colour and the ring, so every screen reads one workflow the same way (harness: badge/workflow-status-uses-badge-status).",
+        "Keep one workflow per product, in order: To Do → In Progress → In Review → Done; Blocked and Cancelled sit outside it. Rename a step only by its label (children), never by repainting another step.",
+        "Pass progress only when you know the exact share of the work done (a project at 60%); otherwise the step's own ring says enough.",
+        "Lead a priority badge (Urgent, High, Medium, Low) with the solid flag, leading=\\"icon-flag-03-solid\\" (Figma .Task/Priority), in the one priority palette: Urgent and High red, Medium yellow, Low neutral — the same everywhere, PropertySelect tones negative / warning / neutral (harness: priority/palette); keep a status badge's leading icon (the dot, or an icon per state) — the user 2026-10-24 (harness: badge/status-priority-icon)."
+      ],
+      "dont": [
+        "Don't space badges side by side Gap/XSmall (8px) or more: that is the Chip spacing.",
+        "Don't make a badge clickable (use Chip).",
+        "Don't make a BadgeStatus removable or clickable: a status changes in its picker (a Popover of BadgeStatus items, Input/Property-Field Type=Status).",
+        "Don't rely on colour alone; keep the text.",
+        "Don't hide the icon of a status or priority badge (leadingIcon={false}), and don't leave a Table's status or priority badge column without one (harness: badge/status-priority-icon, table/badge-column-icon).",
+        "Don't use more than two badges on one row item; summarise the rest.",
+        "Don't show counters at zero."
+      ],
+      "rules": [
+        "removable/needs-handler",
+        "badge-counter/cap",
+        "flag/no-emoji-flag",
+        "theme/on-solid-content",
+        "badge/row-gap",
+        "badge/count-uses-counter",
+        "badge/workflow-status-uses-badge-status",
+        "badge/status-priority-icon",
+        "priority/palette",
+        "badge/count-text-uses-counter",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "copy/plural-count",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "tag",
+      "title": "Tag",
+      "file": "docs/guidelines/tag.md",
+      "apiFile": "docs/api/tag.json",
+      "figma": "Tag (page 260:5187)",
+      "import": "import { Tag } from \\"@zen-ds/react\\";",
+      "purpose": "A chosen value inside a field (keywords, recipients), usually removable.",
+      "use": [
+        "Autocomplete selections, keyword inputs."
+      ],
+      "avoid": [
+        "Statuses → Badge.",
+        "Filters → Chip."
+      ],
+      "props": {
+        "Tag": [
+          "children: ReactNode",
+          "leading?: IconName|ReactNode",
+          "photoSrc?: string",
+          "state?: default|hover|focused|error|disabled",
+          "error?: boolean = false",
+          "disabled?: boolean = false",
+          "remove?: boolean = false",
+          "onRemove?: () => void",
+          "removeLabel?: string",
+          "ref?: Ref<HTMLSpanElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Space tags side by side Gap/2XSmall (4px): a row Stack of Tags (or of list items holding one Tag each) takes gap=\\"2xs\\", across and down a wrap (the user 2026-10-24; harness: tag/row-gap, runtime audit item-row-gap).",
+        "Let Backspace in an empty field remove the last tag.",
+        "Flag invalid values with error and explain in the field's error text.",
+        "Keep tag labels short (≤ 24 characters) and truncate with a tooltip beyond that."
+      ],
+      "dont": [
+        "Don't use a Tag as a generic action button (Save, Delete) — onClick is only for acting on the value itself (filter by it, open it).",
+        "Don't use Tags for statuses (→ Badge) or filters (→ Chip).",
+        "Don't let users add duplicate values; merge them silently."
+      ],
+      "rules": [
+        "removable/needs-handler",
+        "flag/no-emoji-flag",
+        "tag/row-gap",
+        "api/overrides-studio-only",
+        "copy/plural-count",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "avatar",
+      "title": "Avatar & Avatar Stack",
+      "file": "docs/guidelines/avatar.md",
+      "apiFile": "docs/api/avatar.json",
+      "figma": "Avatar/Single, Avatar/Stack, .Primitives/Avatar/Status 217:7418 (page 211:19487)",
+      "import": "import { Avatar, AvatarStack, AvatarStatus } from \\"@zen-ds/react\\";",
+      "purpose": "Represent a person or workspace with a photo or initials.",
+      "use": [
+        "People lists, assignees, account switchers, shared-with stacks (max 5)."
+      ],
+      "avoid": [
+        "Decorative illustrations.",
+        "Brand logos → Icon/Dock Icon."
+      ],
+      "props": {
+        "Avatar": [
+          "size?: 2xs|xs|sm|md|lg|xl|2xl|3xl|2xsmall|xsmall|small|medium|large|xlarge|2xlarge|3xlarge = md",
+          "theme?: photo|accent|blue|brown|crimson|cyan|green|indigo|neutral|orange|pink|plum|purple|red|teal|violet|yellow|sky|mint|bronze|golden = neutral",
+          "background?: solid|subtle = solid",
+          "shape?: circle|square = circle",
+          "status?: boolean|AvatarStatusValue = false",
+          "focus?: boolean = false",
+          "src?: string",
+          "alt?: string = ",
+          "children?: ReactNode",
+          "className?: string",
+          "ref?: Ref<HTMLSpanElement>"
+        ],
+        "AvatarStack": [
+          "items: Array<Pick<AvatarProps, src|alt|children|theme>>",
+          "max?: number = 5",
+          "showMore?: boolean = false",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "AvatarStatus": [
+          "status?: active|disabled|pending|inactive = active",
+          "size?: xs|sm|md|lg|xsmall|small|medium|large = sm",
+          "label?: string",
+          "decorative?: boolean = false",
+          "className?: string",
+          "ref?: Ref<HTMLSpanElement>"
+        ]
+      },
+      "do": [
+        "Set alt to the person's name; use alt=\\"\\" only when the name is shown next to the avatar.",
+        "Use 2 initials (1 on xsmall/2xsmall).",
+        "Use square avatars for workspaces and organisations.",
+        "Popover items (Theme=Avatar Small) use Avatar Size=Small (32px); Avatar Big uses Medium (40px) — PopoverItem sizes them for you.",
+        "A status beside a name without an avatar (a compact row, a list of people) is <AvatarStatus size=\\"xs\\"> or \\"sm\\" before the text; the Avatar's own dot follows its size."
+      ],
+      "dont": [
+        "Don't show more than 5 avatars in a stack; summarise the rest in text.",
+        "Don't use status without a text equivalent nearby (\\"Online\\").",
+        "Don't put initials on a Solid golden, teal, cyan or orange avatar: the white initials measure 2.6–3.0:1. Use background=\\"subtle\\" or a theme such as indigo, violet or purple; photos are fine (harness: avatar/solid-initials-contrast)."
+      ],
+      "rules": [
+        "avatar/needs-alt",
+        "avatar/solid-initials-contrast",
+        "flag/no-emoji-flag",
+        "table/first-column-avatar-solid",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "popover",
+      "title": "Popover",
+      "file": "docs/guidelines/popover.md",
+      "apiFile": "docs/api/popover.json",
+      "figma": "Popover/Default, Primitives/Popover/Item, Item/Content (page 815:6432)",
+      "import": "import { Popover, PopoverItem, PopoverSearch, PopoverBunkAction, PopoverBunkActionGroup, PopoverBunkActionDivider, PopoverManualAddNew } from \\"@zen-ds/react\\";",
+      "purpose": "The shared floating list used by Chip, Select, Autocomplete and Leading/Trailing pickers.",
+      "use": [
+        "Option lists (single or multiple), sort menus, assignee pickers with search."
+      ],
+      "avoid": [
+        "A list of actions for an object (row ⋯, Edit, New) → Menu.",
+        "Rich interactive content or forms → Dialog.",
+        "Short hints → Tooltip."
+      ],
+      "props": {
+        "Popover": [
+          "open?: boolean = false",
+          "label?: ReactNode",
+          "aria-label?: string",
+          "aria-labelledby?: string",
+          "search?: boolean = false",
+          "searchValue?: string = ",
+          "searchPlaceholder?: string",
+          "onSearchChange?: (value: string) => void",
+          "scrollBar?: boolean = true",
+          "items?: PopoverItemData[]",
+          "onSelect?: (item: PopoverItemData) => void",
+          "children?: ReactNode",
+          "emptyState?: ReactNode",
+          "autoFocus?: boolean = false",
+          "onOpenChange?: (open: boolean) => void",
+          "anchorRef?: RefObject<HTMLElement|null>",
+          "searchClearable?: boolean = true",
+          "align?: start|end = start",
+          "placement?: adjacent|cover = adjacent",
+          "multiple?: boolean = false",
+          "width?: fill|hug|number",
+          "maxWidth?: number",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Pass \`open\`: a Popover is closed by default. Controlled \`open={isOpen}\` goes with \`onOpenChange\` (harness: popover/explicit-open, popover/controlled-close).",
+        "Pass images via photoSrc; the item renders the Figma size for its theme.",
+        "Show the person in a popover that picks people (an assignee, an owner, reviewers): each item takes photoSrc (theme avatar-small), or an initials <Avatar> as leading when there is no photo; PropertyPeople and AutocompleteField options for people too (the user 2026-10-24: \\"popover để chọn nếu là người thì nên có avatar\\"; harness: popover/people-have-avatars).",
+        "Avatar items are 32px (Avatar Small) or 40px (Avatar Big); long labels and captions stay on one line and end in \\"…\\".",
+        "Give it anchorRef + onOpenChange so outside-click and Escape close it and focus returns.",
+        "Keep one popover open at a time: opening a popover for another object closes the open one. Popover (with onOpenChange), Chip, Select and DatePicker do this for you; a custom popup joins with useExclusivePopover(open, close, rootRef). A popover opened from inside another popover is nested and keeps its parent open.",
+        "Keep single-select popovers closing on select; keep multi-select open.",
+        "Size the list from what it opens under: suggestions under a long search bar take \`width=\\"fill\\"\` (as wide as the bar); long values such as domains or file paths take \`width=\\"hug\\"\` (SelectField \`popoverWidth=\\"hug\\"\`), so each stays whole instead of ending in \\"…\\". Keep the default 240 for short options under a chip or a button.",
+        "Offer Manual-Add-New (onPopoverCreate / onCreate) when users may need a value that isn't listed, e.g. labels, tags or keywords. The Create row appears only for a new value, and Enter creates it.",
+        "Use Popover/Bulk-Action (PopoverBulkAction) for quick actions on a selection — text, a canvas element or selected rows: name it with aria-label, group actions with PopoverBulkActionGroup and 40px dividers, Button/Icon-Flat Medium only, 6 actions at most (harness: popover/bulk-action-limit). For list selections, say how many items each action affects."
+      ],
+      "dont": [
+        "Don't pass your own sized <Avatar>/<img> as leading for avatar/photo themes.",
+        "Don't show popovers for two different objects side by side (e.g. two filter chips' menus, or a row menu next to a Select list); an uncontrolled Popover without onOpenChange cannot be closed by the next one (harness: popover/controlled-close).",
+        "Don't put buttons or inputs (other than the Search row) inside items.",
+        "Don't dead-end a searchable list with \\"No results\\" when creating the value is allowed; use Manual-Add-New.",
+        "Don't offer Create for closed sets (statuses, roles, countries).",
+        "Don't use Bulk-Action for page-level or navigation actions — that is a Toolbar or Sidebar."
+      ],
+      "rules": [
+        "popover/controlled-close",
+        "popover/explicit-open",
+        "popover/bulk-action-limit",
+        "popover/people-have-avatars",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler",
+        "focus/selected-fill-only"
+      ]
+    },
+    {
+      "slug": "sidebar",
+      "title": "Sidebar",
+      "file": "docs/guidelines/sidebar.md",
+      "apiFile": "docs/api/sidebar.json",
+      "figma": "Patterns/Sidebar (page 1536:27287)",
+      "import": "import { Sidebar, SidebarMenuItem, SidebarMenuSection, SidebarSubHeader, SidebarSubMenu } from \\"@zen-ds/react\\";",
+      "purpose": "Primary app navigation with sections, nested items and a collapsible rail.",
+      "use": [
+        "App shells with 5+ destinations."
+      ],
+      "avoid": [
+        "In-page section switching → Tabs.",
+        "Actions → Buttons in the page header."
+      ],
+      "props": {
+        "Sidebar": [
+          "variant?: basic|workspace|small-density",
+          "density?: medium|small",
+          "collapsed?: boolean",
+          "onCollapsedChange?: (collapsed: boolean) => void",
+          "brand?: ReactNode",
+          "logo?: ReactNode",
+          "logoCollapsed?: ReactNode",
+          "productName?: ReactNode",
+          "aria-label?: string",
+          "sections?: SidebarSection[] = []",
+          "selectedId?: string",
+          "linkAs?: ElementType",
+          "children?: ReactNode",
+          "footer?: ReactNode",
+          "search?: ReactNode",
+          "searchCollapsed?: ReactNode",
+          "onItemClick?: (item: SidebarItem) => void",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "background?: default|alt|flat|inverse = default",
+          "divider?: boolean = false",
+          "shadow?: boolean = true",
+          "theme?: default|border|borderless|carved|carved-floating",
+          "subHeader?: ReactNode",
+          "workspaceBrand?: ReactNode",
+          "workspaceItems?: SidebarItem[] = []",
+          "workspaceFooter?: ReactNode",
+          "workspaceAction?: ReactNode",
+          "headerAction?: ReactNode",
+          "workspaceBar?: boolean = true",
+          "railBackground?: default|flat|inverse = default",
+          "subMenu?: ReactNode",
+          "subMenuLabel?: string",
+          "onSubMenuClose?: (event: KeyboardEvent|globalThis.PointerEvent) => void",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "SidebarMenuItem": [
+          "children?: ReactNode|SidebarItem[]",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>",
+          "id: string",
+          "label: string",
+          "icon?: IconName|ReactNode",
+          "active?: boolean",
+          "selected?: boolean",
+          "disabled?: boolean",
+          "state?: default|hover|focus|disabled",
+          "theme?: neutral|accent",
+          "dropdown?: boolean",
+          "indent?: boolean (deprecated)",
+          "counter?: ReactNode",
+          "notificationDot?: boolean",
+          "trailingAction?: ReactNode",
+          "href?: string"
+        ],
+        "SidebarMenuSection": [
+          "label?: string",
+          "action?: ReactNode",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "SidebarSubHeader": [
+          "title: ReactNode",
+          "onBack?: () => void",
+          "backLabel?: string",
+          "headingLevel?: (typeof headingLevels)[number] = 2",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "One elevation per screen, set by the Sidebar: Canvas default (grey) + the default Sidebar (Surface + shadow) + Shadow cards with no border; Canvas alt (white) + a Sidebar on the canvas (background default with shadow={false}: Surface/Default is the white canvas's own colour; add divider for a full-height line inside it) + bordered cards; Canvas flat + a Flat Sidebar + Flat-Border cards. Never a shadowed Sidebar on a white Canvas (harness theme/mixed-elevation, theme/navigation-surface).",
+        "Give destinations an href so rows are real links (open in a new tab, copy the address), and pass the current route's id as selectedId instead of remapping selected in sections.",
+        "Put footer destinations (Settings, Help) in footer as <SidebarMenuItem> rows, as Figma's Footer-Content holds Menu-Items: the same row, selection and rail tooltip as the body.",
+        "Move selection with onItemClick; exactly one selected item.",
+        "Group items under short section titles.",
+        "Use counters for actionable counts; notification dots for \\"something new\\".",
+        "Keep labels to one or two words; icons are required on the top level so the collapsed rail still works.",
+        "Remember the collapsed state per user.",
+        "With a custom brand (workspace logo + name), pass its logo as logoCollapsed too: the collapsed rail shows that mark centred over the items, at the same rail width as a Sidebar that starts collapsed. Without it the rail keeps the brand's first element, centred, and hides the rest visually.",
+        "Put account, settings and help in the footer, not between destinations.",
+        "Write each footer action as <button><Icon /><span>Label</span></button>; the collapsed rail hides the span visually, names the button from it and adds the 1s tooltip, so no extra aria-label or Tooltip is needed.",
+        "Show the Workspace variant only when users belong to more than one workspace; mark exactly one workspace item selected so its Focus-Ring shows which one is active.",
+        "Fill a SidebarSubMenu flyout with a \`<Search variant=\\"popover\\">\` and Master items.",
+        "Wire onSubMenuClose so Escape and an outside press close the flyout, and give it a subMenuLabel.",
+        "Match background to the page Canvas, as Figma's theme pairing does (harness theme/navigation-surface): Canvas/Default → default (the Surface panel) or alt (Surface/Alt, seamless with the grey canvas), Canvas/Alt (white page) → default with shadow={false} (Surface/Default is the canvas's own colour), Canvas/Flat → flat, so the navigation and page read as one surface in light and dark.",
+        "Give a section title at most one action, as a Button/Icon-Flat Small (IconButton appearance=\\"flat\\" level=\\"primary\\" size=\\"sm\\" with aria-label). Don't resize it — the sidebar centres it in a 16px wrapper so the title row keeps its height."
+      ],
+      "dont": [
+        "Don't force hover/focus states in examples; use real interaction.",
+        "Don't nest more than one level.",
+        "Don't put primary actions (\\"New project\\") as nav items; use a Button in the page header.",
+        "Don't mix navigation and filters in the Sidebar.",
+        "Don't hide the only route to a destination inside a collapsed group.",
+        "Don't open a second flyout from a flyout.",
+        "Don't give one item both an inline tree (children) and a flyout."
+      ],
+      "rules": [
+        "sidebar/submenu-close",
+        "theme/mixed-elevation",
+        "theme/navigation-surface",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "date-picker",
+      "title": "Date Picker",
+      "file": "docs/guidelines/date-picker.md",
+      "apiFile": "docs/api/date-picker.json",
+      "figma": "Date-Picker/Single-Calendar (page 453:32817)",
+      "import": "import { DatePicker, DateField, DatePickerSheet, DatePickerItem, DatePickerHeader, DatePickerAction, DatePickerMonthYear, DatePickerTimePicker } from \\"@zen-ds/react\\";",
+      "purpose": "Pick a date or a date range. DatePicker is the calendar panel itself and is visible by default (open defaults to true), like an inline calendar; DateField is the input that opens it in a popover (a Bottom Sheet on a phone); DatePickerSheet is the phone picker of Figma Date-Picker/Mobile.",
+      "use": [
+        "DateField in forms (the field owns the popover); inline DatePicker for booking-style range selection.",
+        "A DatePicker anchored to your own trigger: pass open, onClose and anchorRef.",
+        "DatePickerSheet on a phone, from your own trigger (a Dates row): selectionMode=\\"single\\" is one month with Cancel / OK; \\"range\\" stacks the months (calendar=\\"stacked\\") with your \`summary\` (the price for the nights) beside OK.",
+        "Inline (no onClose / onOpenChange / anchorRef) the calendar has no surface of its own (no popover fill, border, padding or shadow, as Figma's in-place calendar): place it in a Card or panel."
+      ],
+      "avoid": [
+        "Known far-past dates (birthdays) → typed DateField without calendar-first UX."
+      ],
+      "props": {
+        "DatePicker": [
+          "open?: boolean = true",
+          "value?: Date|null",
+          "defaultValue?: Date|null = null",
+          "range?: DatePickerRange|null",
+          "defaultRange?: DatePickerRange|null = null",
+          "month?: Date",
+          "onValueChange?: (date: Date|null) => void",
+          "onChange?: (date: Date|null) => void (deprecated)",
+          "onRangeChange?: (range: DatePickerRange) => void",
+          "onMonthChange?: (month: Date) => void",
+          "onApply?: (value: Date|null, range: DatePickerRange|null, time?: DatePickerTime) => void",
+          "onCancel?: () => void",
+          "onClose?: () => void",
+          "onOpenChange?: (open: boolean) => void",
+          "anchorRef?: RefObject<HTMLElement|null>",
+          "showActions?: boolean = false",
+          "action?: single|dual = dual",
+          "selectionMode?: single|range = single",
+          "calendar?: single|dual|stacked = single",
+          "monthCount?: number = 12",
+          "device?: desktop|mobile",
+          "timePicker?: boolean = false",
+          "time?: DatePickerTime",
+          "defaultTime?: DatePickerTime = { from: null, to: null, fromAllDay: false, toAllDay: false }",
+          "onTimeChange?: (time: DatePickerTime) => void",
+          "minDate?: Date",
+          "maxDate?: Date",
+          "events?: ReadonlyArray<Date|DatePickerEvent>",
+          "today?: Date",
+          "aria-label?: string",
+          "aria-labelledby?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "DateField": [
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "labelOptional?: boolean",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive",
+          "helpIcon?: boolean",
+          "characterLimit?: ReactNode|true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "size?: sm|md|lg|xl|small|medium|large|xlarge",
+          "state?: default|hover|focused|typing|inputted|read-only|disabled|inputted-error|blank-error|error",
+          "leading?: IconName|ReactNode",
+          "trailing?: IconName|ReactNode",
+          "layout?: stacked|inline",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "onValueChange?: (value: string) => void",
+          "ref?: Ref<HTMLInputElement>",
+          "datePicker?: boolean = true",
+          "datePickerActions?: boolean = false",
+          "onDateChange?: (date: Date|null) => void",
+          "minDate?: Date",
+          "maxDate?: Date",
+          "today?: Date"
+        ],
+        "DatePickerSheet": [
+          "open?: boolean",
+          "isOpen?: boolean (deprecated)",
+          "onOpenChange?: (open: boolean) => void",
+          "onClose?: () => void",
+          "title?: ReactNode",
+          "header?: bar|selection = bar",
+          "onEdit?: () => void",
+          "onClear?: () => void",
+          "selectionMode?: single|range = single",
+          "value?: Date|null",
+          "defaultValue?: Date|null = null",
+          "range?: DatePickerRange|null",
+          "defaultRange?: DatePickerRange|null = null",
+          "onApply?: (value: Date|null, range: DatePickerRange|null) => void",
+          "onValueChange?: (date: Date|null) => void",
+          "onRangeChange?: (range: DatePickerRange) => void",
+          "onCancel?: () => void",
+          "minDate?: Date",
+          "maxDate?: Date",
+          "events?: DatePickerProps[events]",
+          "today?: Date",
+          "monthCount?: number = 12",
+          "summary?: ReactNode",
+          "applyLabel?: ReactNode",
+          "cancelLabel?: ReactNode",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "On a phone, let DateField open its sheet (it does at the mobile breakpoint), or open DatePickerSheet from your own row; for a range, update \`summary\` from onRangeChange so the price follows the picks.",
+        "On a phone, put an inline calendar in the screen or a Bottom Sheet: at the mobile breakpoint it takes the Figma mobile primitives by itself and fills the width; pass device=\\"mobile\\" only to force them (a popover, a narrow preview).",
+        "Disable impossible dates (past check-in) with minDate / maxDate (earlier or later days disabled); in a DateField a typed date outside them is kept and marked aria-invalid, so pair the range with an \`error\` message.",
+        "Pass \`today\` (your app's date: a server, business or demo date) when it is not the device's; the Today ring and the month the calendar opens on follow it. DateField forwards \`today\`, \`minDate\` and \`maxDate\` to its calendar.",
+        "Show the chosen range and its consequence (nights, price) next to the calendar. In a sheet, header=\\"selection\\" puts the picked dates on top; with a range, reset the \`summary\` in onClear.",
+        "Let users type the date in the DateField; the calendar is a shortcut, not the only input.",
+        "Use calendar=\\"dual\\" for ranges longer than a few days; single for one date.",
+        "Use the month-year picker for dates far from today (billing periods, expiries).",
+        "Close the popover after a single date is picked (no actions) and return focus to the field.",
+        "With showActions, commit in onApply(value, range): picks are a draft, Submit applies it and Cancel (or Escape) returns to the applied value. Inline, both stay disabled until there is a change, and Submit waits for a range's end date (harness: date-picker/actions-need-apply)."
+      ],
+      "dont": [
+        "Don't open the calendar for read-only DateFields.",
+        "Don't make users click back through years for birthdays; type the date or use the month-year picker.",
+        "Don't show Apply/Cancel for a single-date pick that can commit immediately.",
+        "Don't allow a range end before its start; the second click after an earlier date restarts the range.",
+        "Don't pass \`month\` without \`onMonthChange\`: Previous / Next and the month-year wheel stop working. To open on another month, keep it in state: \`month={month} onMonthChange={setMonth}\` (harness: interaction/controlled-needs-handler)."
+      ],
+      "rules": [
+        "input/needs-label",
+        "input/placeholder-not-label",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler",
+        "date-picker/actions-need-apply"
+      ]
+    },
+    {
+      "slug": "calendar",
+      "title": "Calendar",
+      "file": "docs/guidelines/calendar.md",
+      "apiFile": "docs/api/calendar.json",
+      "figma": "Calendar/Toolbar, Week-Strip, Month, Time-Grid, Agenda and .Primitives/Calendar/* (page ❖ Calendar 16121:3)",
+      "import": "import { CalendarMonth, CalendarToolbar, CalendarTimeGrid, CalendarAgenda, CalendarWeekStrip, CalendarEvent, CalendarEventBlock, CalendarDate, CalendarNowLine, CalendarDayCell, CalendarAgendaItem, CalendarDayTile } from \\"@zen-ds/react\\";",
+      "purpose": "Show events over time: a month of days, a week or day of hours, or an agenda list, with the Toolbar that moves the period and switches the view. The views take the events as data (id, title, start, end, allDay, color, meta, attendees) and draw the Figma primitives (Event chips, Event-Blocks, Agenda-Items, Day-Cells).",
+      "use": [
+        "A team or personal calendar page: CalendarToolbar over CalendarMonth, CalendarTimeGrid (week / day) or CalendarAgenda.",
+        "On a phone: CalendarMonth device mobile with the picked day's CalendarAgenda under it, or CalendarWeekStrip over a Day CalendarTimeGrid.",
+        "A day planner or side panel: CalendarWeekStrip variant tile over a one-day CalendarAgenda."
+      ],
+      "avoid": [
+        "Picking a date in a form → DatePicker / DateField.",
+        "An activity history (who did what) → a List or Timeline, not CalendarAgenda.",
+        "Resources side by side (people, rooms) → Schedule (not in code yet), not one Time-Grid per person."
+      ],
+      "props": {
+        "CalendarMonth": [
+          "month?: Date|string",
+          "value?: CalendarDateInput|null",
+          "defaultValue?: CalendarDateInput|null = null",
+          "onValueChange?: (date: Date) => void",
+          "events?: CalendarEventData[] = []",
+          "onEventClick?: (event: CalendarEventData, target: HTMLElement) => void",
+          "selectedEventId?: string|null = null",
+          "onMoreClick?: (date: Date) => void",
+          "device?: desktop|mobile",
+          "today?: Date|string",
+          "aria-label?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "CalendarToolbar": [
+          "title?: ReactNode",
+          "date?: Date|string",
+          "today?: Date|string",
+          "titleLevel?: 2|3|4 = 2",
+          "view?: month|week|day|3-day|agenda = month",
+          "views?: CalendarView[] = [month, week, day, agenda]",
+          "onViewChange?: (view: CalendarView) => void",
+          "onToday?: () => void",
+          "onPrevious?: () => void",
+          "onNext?: () => void",
+          "device?: desktop|mobile",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "CalendarTimeGrid": [
+          "view?: week|day|3-day",
+          "date?: Date|string",
+          "events?: CalendarEventData[] = []",
+          "startHour?: number = 8",
+          "endHour?: number = 18",
+          "now?: Date|string",
+          "today?: Date|string",
+          "onEventClick?: (event: CalendarEventData, target: HTMLElement) => void",
+          "selectedEventId?: string|null = null",
+          "onSlotPress?: (start: Date) => void",
+          "device?: desktop|mobile",
+          "aria-label?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "CalendarAgenda": [
+          "events?: CalendarEventData[] = []",
+          "from?: Date|string",
+          "days?: number = 7",
+          "onEventClick?: (event: CalendarEventData, target: HTMLElement) => void",
+          "device?: desktop|mobile",
+          "today?: Date|string",
+          "empty?: ReactNode",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "CalendarWeekStrip": [
+          "week?: Date|string",
+          "value?: CalendarDateInput|null",
+          "defaultValue?: CalendarDateInput|null",
+          "onValueChange?: (date: Date) => void",
+          "events?: CalendarEventData[] = []",
+          "variant?: dot|tile = dot",
+          "device?: desktop|mobile",
+          "today?: Date|string",
+          "aria-label?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "CalendarEvent": [
+          "title: ReactNode",
+          "time?: ReactNode",
+          "kind?: timed|all-day = timed",
+          "color?: brand|blue|violet|teal|green|orange|pink = brand",
+          "selected?: boolean = false",
+          "onClick?: MouseEventHandler<HTMLButtonElement>",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "CalendarEventBlock": [
+          "title: ReactNode",
+          "time?: ReactNode",
+          "showTime?: boolean = true",
+          "titleLines?: 1|2 = 2",
+          "color?: brand|blue|violet|teal|green|orange|pink = brand",
+          "selected?: boolean = false",
+          "onClick?: MouseEventHandler<HTMLButtonElement>",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "CalendarDate": [
+          "day: ReactNode",
+          "size?: md|lg|medium|large = md",
+          "state?: default|today|muted = default",
+          "ref?: Ref<HTMLSpanElement>"
+        ],
+        "CalendarNowLine": [
+          "orientation?: horizontal|vertical = horizontal",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "CalendarDayCell": [
+          "day: ReactNode",
+          "label?: string",
+          "state?: default|today|selected|outside = default",
+          "today?: boolean = false",
+          "children?: ReactNode",
+          "more?: number = 0",
+          "onMoreClick?: () => void",
+          "onSelect?: () => void",
+          "focusable?: boolean = true",
+          "dateProps?: ButtonHTMLAttributes<HTMLButtonElement> & { ref?: Ref<HTMLButtonElement> } & Record<\`data-\${string}\`, string|number|undefined>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "CalendarAgendaItem": [
+          "start: ReactNode",
+          "end?: ReactNode",
+          "title: ReactNode",
+          "meta?: ReactNode",
+          "color?: brand|blue|violet|teal|green|orange|pink = brand",
+          "attendees?: Array<{ src?: string; alt?: string }>",
+          "device?: desktop|mobile = desktop",
+          "onClick?: MouseEventHandler<HTMLButtonElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "CalendarDayTile": [
+          "weekday: ReactNode",
+          "day: ReactNode",
+          "selected?: boolean = false",
+          "today?: boolean = false",
+          "label?: string",
+          "ref?: Ref<HTMLButtonElement>"
+        ]
+      },
+      "do": [
+        "Put CalendarToolbar above the view and move the period with shiftPeriod(date, view, ±1); Today returns to today's period.",
+        "Give every calendar a colour and keep it: Brand for the main calendar, the other hues only to tell calendars apart.",
+        "Pass \`today\` (and \`now\` for the Time-Grid) when your app's date is not the device clock, so Today and the now line agree with your data.",
+        "Open an event's details from onEventClick and set selectedEventId while they are open (State=Selected).",
+        "Give the Time-Grid a height (or max-height) so the hours scroll under the fixed day header."
+      ],
+      "dont": [
+        "Don't put the page's main action (New event) in the Toolbar: it belongs to the page header; the Toolbar has only Tertiary buttons.",
+        "Don't use buttons for the view switch: the Toolbar's switch is a Segmented.",
+        "Don't put filters (which calendars) in the Toolbar: they are Chip advanced in the page's Control-Bar.",
+        "Don't colour events with Accent: Today and the now line are the only Accent on a grid.",
+        "Don't draw a week CalendarTimeGrid on a phone: it shows the 3-Day grid there."
+      ],
+      "rules": [
+        "interaction/no-noop-handler",
+        "calendar/toolbar-navigation",
+        "calendar/week-on-phone",
+        "calendar/selected-needs-handler"
+      ]
+    },
+    {
+      "slug": "schedule",
+      "title": "Schedule",
+      "file": "docs/guidelines/schedule.md",
+      "apiFile": "docs/api/schedule.json",
+      "figma": "Schedule/Resource-Grid, Itinerary, Slot-Picker, Day-Planner and .Primitives/Schedule/* (page ❖ Schedule 16121:6)",
+      "import": "import { ScheduleResourceGrid, ScheduleItinerary, ScheduleSlotPicker, ScheduleDayPlanner, ScheduleResource, ScheduleSlot, ScheduleItineraryItem, ScheduleHourLabel, ScheduleEventCard } from \\"@zen-ds/react\\";",
+      "purpose": "Plan time around people, rooms and stops: who is booked when (Resource-Grid), a day's programme (Itinerary), bookable times (Slot-Picker) and one person's day as cards (Day-Planner). Built on the Calendar parts (Event-Block bars, the now line, the week strip); dates are Dates or local ISO strings.",
+      "use": [
+        "Shift planning, room and equipment booking, team leave: ScheduleResourceGrid (scale hours for a day, days for a week).",
+        "Event programmes, a delivery route, a day of visits: ScheduleItinerary.",
+        "Booking a meeting or an appointment: ScheduleSlotPicker, with the confirm action in the page or sheet footer.",
+        "A person's day on a phone or in a side panel: ScheduleDayPlanner."
+      ],
+      "avoid": [
+        "One person's week of hours → CalendarTimeGrid.",
+        "Unrelated events in date order → CalendarAgenda.",
+        "Any time of day in a form → DatePicker with timePicker.",
+        "Tasks across weeks → a Gantt (Timeline, not in code yet)."
+      ],
+      "props": {
+        "ScheduleResourceGrid": [
+          "resources: ScheduleResourceData[]",
+          "bookings?: ScheduleBookingData[] = []",
+          "scale?: hours|days = hours",
+          "date?: Date|string",
+          "startHour?: number = 9",
+          "endHour?: number = 17",
+          "now?: Date|string",
+          "today?: Date|string",
+          "resourcesLabel?: ReactNode",
+          "onBookingClick?: (booking: ScheduleBookingData, target: HTMLElement) => void",
+          "selectedBookingId?: string|null = null",
+          "device?: desktop|mobile",
+          "aria-label?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ScheduleItinerary": [
+          "stops: ScheduleStopData[]",
+          "title?: ReactNode",
+          "now?: Date|string",
+          "device?: desktop|mobile",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ScheduleSlotPicker": [
+          "slots: ScheduleSlotData[]",
+          "days?: CalendarDateInput[]",
+          "value?: string|null",
+          "defaultValue?: string|null = null",
+          "onValueChange?: (id: string, slot: ScheduleSlotData) => void",
+          "day?: Date|string",
+          "onDayChange?: (day: Date) => void",
+          "today?: Date|string",
+          "device?: desktop|mobile",
+          "aria-label?: string",
+          "name?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ScheduleDayPlanner": [
+          "events?: ScheduleCardData[] = []",
+          "value?: CalendarDateInput|null",
+          "defaultValue?: CalendarDateInput|null",
+          "onValueChange?: (day: Date) => void",
+          "title?: ReactNode",
+          "titleLevel?: 2|3|4 = 2",
+          "onMonthClick?: () => void",
+          "onCardMenu?: (card: ScheduleCardData, target: HTMLElement) => void",
+          "startHour?: number = 9",
+          "endHour?: number = 18",
+          "now?: Date|string",
+          "today?: Date|string",
+          "device?: desktop|mobile",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ScheduleResource": [
+          "name: ReactNode",
+          "meta?: ReactNode",
+          "type?: person|room = person",
+          "avatarSrc?: string",
+          "avatarTheme?: Exclude<AvatarTheme, photo> = violet",
+          "icon?: IconName = icon-building-02-line",
+          "device?: desktop|mobile = desktop",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ScheduleSlot": [
+          "time: ReactNode",
+          "size?: md|sm|medium|small = md",
+          "checked?: boolean",
+          "disabled?: boolean",
+          "ref?: Ref<HTMLInputElement>"
+        ],
+        "ScheduleItineraryItem": [
+          "start: ReactNode",
+          "duration?: ReactNode",
+          "title: ReactNode",
+          "meta?: ReactNode",
+          "status?: past|now|upcoming = upcoming",
+          "connector?: boolean = true",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ScheduleHourLabel": [
+          "hour: ReactNode",
+          "now?: boolean = false",
+          "ref?: Ref<HTMLSpanElement>"
+        ],
+        "ScheduleEventCard": [
+          "title: ReactNode",
+          "status?: ReactNode",
+          "time?: ReactNode",
+          "color?: CalendarColor|neutral = brand",
+          "attendees?: Array<{ src?: string; alt?: string }>",
+          "note?: ReactNode",
+          "onMenuClick?: MouseEventHandler<HTMLButtonElement>",
+          "menuLabel?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "Keep the confirm action (\\"Book 10:00\\") in the page or sheet footer, enabled once a time is chosen.",
+        "Keep taken or past times in place (disabled, struck through) so the day keeps its rhythm.",
+        "Pass \`now\` (and \`today\`) when your app's clock is not the device's, so Past / Now and the now line agree with your data.",
+        "Give bars real start and end dates: a bar past the visible range scrolls with the track."
+      ],
+      "dont": [
+        "Don't hide taken slots: people then cannot tell a full day from an empty one.",
+        "Don't use a Slot-Picker for filters or scopes: that is Chip advanced.",
+        "Don't put several Now stops in an itinerary: one stop runs at a time.",
+        "Don't stack many overlapping events in a Day-Planner: use CalendarTimeGrid, which splits the column."
+      ],
+      "rules": [
+        "interaction/no-noop-handler",
+        "schedule/slot-picker-confirm",
+        "schedule/selected-needs-handler"
+      ]
+    },
+    {
+      "slug": "timeline",
+      "title": "Timeline",
+      "file": "docs/guidelines/timeline.md",
+      "apiFile": "docs/api/timeline.json",
+      "figma": "Timeline/Item, Activity, Milestones, Gantt and .Primitives/Timeline/* (page ❖ Timeline 16121:9)",
+      "import": "import { TimelineActivity, TimelineItem, TimelineMilestones, TimelineGantt, TimelineMarker, TimelineMilestone, TimelineGanttBar, TimelineGanttLabel } from \\"@zen-ds/react\\";",
+      "purpose": "Show what happened and what is planned: an activity history (TimelineActivity of TimelineItem rows), dated project milestones (TimelineMilestones) and a roadmap of grouped tasks across weeks (TimelineGantt). Dates are Dates or local ISO strings.",
+      "use": [
+        "A record's Activity tab, a side-panel history, notifications grouped by day: TimelineActivity.",
+        "Project phases on an overview page, a release plan: TimelineMilestones.",
+        "Project plans, roadmaps, campaign schedules that span weeks: TimelineGantt."
+      ],
+      "avoid": [
+        "Steps the user moves through in a form → Stepper.",
+        "A timed plan of one day → ScheduleItinerary.",
+        "Hours of one day → CalendarTimeGrid or ScheduleResourceGrid.",
+        "A chat thread → Chat."
+      ],
+      "props": {
+        "TimelineActivity": [
+          "entries: TimelineEntryData[]",
+          "today?: Date|string",
+          "size?: md|sm|medium|small = md",
+          "device?: desktop|mobile",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "TimelineItem": [
+          "actor?: ReactNode",
+          "title: ReactNode",
+          "time?: ReactNode",
+          "description?: ReactNode",
+          "attachment?: ReactNode",
+          "connector?: boolean = true",
+          "size?: md|sm|medium|small = md",
+          "marker?: TimelineMarkerData",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "TimelineMilestones": [
+          "milestones: TimelineMilestoneData[]",
+          "today?: Date|string",
+          "currentId?: string",
+          "device?: desktop|mobile",
+          "ref?: Ref<HTMLOListElement>"
+        ],
+        "TimelineGantt": [
+          "groups: TimelineGroupData[]",
+          "start?: Date|string",
+          "weeks?: number = 9",
+          "today?: Date|string",
+          "onTaskClick?: (task: TimelineTaskData, target: HTMLElement) => void",
+          "defaultCollapsed?: string[] = []",
+          "device?: desktop|mobile",
+          "aria-label?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "TimelineMarker": [
+          "type?: dot|icon|avatar = dot",
+          "tone?: neutral|accent|positive|warning|negative = neutral",
+          "icon?: IconName",
+          "avatarName?: string = ",
+          "avatarSrc?: string",
+          "avatarTheme?: Exclude<AvatarTheme, photo> = teal",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLSpanElement>"
+        ],
+        "TimelineMilestone": [
+          "date: ReactNode",
+          "title: ReactNode",
+          "description?: ReactNode",
+          "status?: done|current|upcoming = upcoming",
+          "orientation?: horizontal|vertical = horizontal",
+          "connector?: boolean = true",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "TimelineGanttBar": [
+          "title: ReactNode",
+          "kind?: task|summary|milestone = task",
+          "color?: brand|blue|violet|teal|green|orange|pink = brand",
+          "hideTitle?: boolean = false",
+          "onClick?: MouseEventHandler<HTMLButtonElement>",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "TimelineGanttLabel": [
+          "name: ReactNode",
+          "level?: group|task = task",
+          "assignee?: { src?: string; alt?: string }",
+          "expanded?: boolean = true",
+          "onToggle?: () => void",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Use an Avatar marker when a person acted, an Icon when the system did, a Dot in compact logs.",
+        "Let the tone carry status: Positive approved, Negative rejected, Warning waiting, Accent the newest or current.",
+        "Name the Gantt after the plan (aria-label) so its table reads as more than \\"Tasks\\".",
+        "Keep bars on their real dates: the track scrolls; never squeeze a bar to fit."
+      ],
+      "dont": [
+        "Don't colour markers for decoration: tone is status.",
+        "Don't use Milestones or the Gantt for a form the user steps through: use Stepper.",
+        "Don't mark more than one milestone Current."
+      ],
+      "rules": [
+        "interaction/no-noop-handler",
+        "timeline/gantt-names-plan"
+      ]
+    },
+    {
+      "slug": "tooltip",
+      "title": "Tooltip",
+      "file": "docs/guidelines/tooltip.md",
+      "apiFile": "docs/api/tooltip.json",
+      "figma": "Tooltip (page 1595:2169)",
+      "import": "import { Tooltip, TooltipSurface } from \\"@zen-ds/react\\";",
+      "purpose": "Name or briefly describe a control on hover and keyboard focus.",
+      "use": [
+        "Icon-only buttons, truncated text, keyboard shortcuts."
+      ],
+      "avoid": [
+        "Essential information or anything interactive → Popover or inline help.",
+        "Touch-only surfaces (no hover)."
+      ],
+      "props": {
+        "Tooltip": [
+          "content: ReactNode",
+          "children: ReactElement",
+          "color?: default|accent|white-overlay|black-overlay = default",
+          "size?: md|sm|medium|small = md",
+          "placement?: top|bottom|left|right = top",
+          "delay?: number = 1000",
+          "open?: boolean",
+          "defaultOpen?: boolean = false",
+          "onOpenChange?: (open: boolean) => void",
+          "closable?: boolean = false",
+          "disabled?: boolean = false",
+          "className?: string"
+        ]
+      },
+      "do": [
+        "On a phone, where a tooltip never opens on touch, show a tip for a new action open from the start with its close X: <Tooltip closable open onOpenChange>.",
+        "Wrap a focusable trigger (Button, IconButton, link).",
+        "Keep text under ~80 characters, no punctuation for single phrases.",
+        "Use Accent briefly for confirmations (\\"Copied!\\").",
+        "Explain disabled controls in visible text; a disabled control can't be focused to reveal a tooltip.",
+        "Use a 1s hover delay (TOOLTIP_HOVER_DELAY, the default) and show at once on keyboard focus; moving to a neighbouring control within 600ms opens its tooltip without waiting.",
+        "Icon-only controls get their name tooltip for free (IconButton, Top/Bottom Navigation actions, close and remove buttons); add an explicit <Tooltip> only for a longer hint — the built-in one then stays silent."
+      ],
+      "dont": [
+        "Don't put links or buttons inside a tooltip (its own close X, closable, is the one exception).",
+        "Don't repeat the visible label word for word.",
+        "Don't wrap a disabled control (harness: tooltip/disabled-trigger).",
+        "Don't rely on a hover tooltip on touch-first surfaces (use a closable one open from the start), and never for error messages."
+      ],
+      "rules": [
+        "tooltip/focusable-trigger",
+        "tooltip/short",
+        "tooltip/no-interactive-content",
+        "tooltip/disabled-trigger",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "tabs",
+      "title": "Tabs",
+      "file": "docs/guidelines/tabs.md",
+      "apiFile": "docs/api/tabs.json",
+      "figma": "Tab-Bar, Primitives/Tab-Item (page 1573:3394)",
+      "import": "import { Tabs, TabItem, TabPanel } from \\"@zen-ds/react\\";",
+      "purpose": "Switch between related panels of content at the same level.",
+      "use": [
+        "Settings pages, detail views with sections (Indicator).",
+        "Compact switches inside cards (Subtle; still medium unless the card is genuinely narrow).",
+        "The desktop top-navigation bar (size large, Indicator): the 64px items fill the bar and the indicator sits on its bottom border."
+      ],
+      "avoid": [
+        "Filtering → Chip.",
+        "Sequential steps → Stepper.",
+        "App navigation → Sidebar."
+      ],
+      "props": {
+        "Tabs": [
+          "ref?: Ref<HTMLDivElement>",
+          "items?: TabOption[]",
+          "children?: ReactNode",
+          "value?: string",
+          "defaultValue?: string",
+          "onValueChange?: (id: string) => void",
+          "onChange?: (id: string) => void (deprecated)",
+          "size?: md|sm|lg|medium|small|large = md",
+          "variant?: indicator|subtle = indicator",
+          "fullWidth?: boolean = false",
+          "aria-label?: string",
+          "idPrefix?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "TabItem": [
+          "ref?: Ref<HTMLButtonElement>",
+          "value?: string",
+          "label?: ReactNode",
+          "icon?: IconName|ReactNode",
+          "badge?: number|string",
+          "selected?: boolean = false",
+          "size?: md|sm|lg|medium|small|large = md",
+          "variant?: indicator|subtle = indicator",
+          "state?: default|hover|disabled = default"
+        ]
+      },
+      "do": [
+        "Use size medium (the default) on desktop and on phones; small only inside a genuinely narrow component space (a dense card header or table toolbar), never just to save room on a page; large only as the desktop top-navigation bar (64px, Indicator), never inside page content.",
+        "Give the tablist an aria-label and pair each tab with a TabPanel.",
+        "Keep 2–7 tabs with short labels.",
+        "Show counts with badges; hide at zero.",
+        "Keep the selected tab when the page reloads (URL or state).",
+        "Use fullWidth for 2–4 tabs that should split the width evenly (mobile headers); keep hugging tabs for longer sets."
+      ],
+      "dont": [
+        "Don't use tabs to submit or navigate away.",
+        "Don't mix icon-only and labelled tabs.",
+        "Don't use more than 7 tabs or a single tab (harness: tabs/item-count).",
+        "Don't nest tab bars inside tab panels; use Segmented for the inner switch."
+      ],
+      "rules": [
+        "tabs/needs-label",
+        "tabs/item-count",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "breadcrumbs",
+      "title": "Breadcrumbs",
+      "file": "docs/guidelines/breadcrumbs.md",
+      "apiFile": "docs/api/breadcrumbs.json",
+      "figma": "Breadcrumbs (4031:20161), Primitives/Breadcrumbs/Item/Slot (4031:20158), .Primitives/Breadcrumbs/Item (292:43787)",
+      "import": "import { Breadcrumbs, BreadcrumbItem } from \\"@zen-ds/react\\";",
+      "purpose": "Show where the current page sits in a hierarchy and let users go up.",
+      "use": [
+        "Pages 3+ levels deep; file browsers."
+      ],
+      "avoid": [
+        "Flat apps or step flows."
+      ],
+      "props": {
+        "Breadcrumbs": [
+          "items?: BreadcrumbItemData[]",
+          "children?: ReactNode",
+          "emphasis?: default|medium = default",
+          "master?: boolean = true",
+          "maxItems?: number",
+          "onNavigate?: (item: BreadcrumbItemData, event: MouseEvent) => void",
+          "aria-label?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "BreadcrumbItem": [
+          "item: { id: string; label: ReactNode; href?: string; /** Leading icon — an icon name (\`icon-home-03-line\`, the default) or a node; Figma shows it on the Master level. */ icon?: IconName|ReactNode; /** Figma Item › Level: Ma…",
+          "level?: master|sub",
+          "emphasis?: default|medium",
+          "current?: boolean = false",
+          "state?: default|hover",
+          "onNavigate?: (item: BreadcrumbItemData, event: MouseEvent) => void"
+        ]
+      },
+      "do": [
+        "On a phone (under 744) the trail gives way by itself in AppShellHeader and PageHeader: a Back to the parent crumb on a child page, nothing on a root (component-usage-rules §17). Keep passing the full trail; don't hide it yourself.",
+        "Make the last item the current page (not a link).",
+        "Collapse long paths with maxItems.",
+        "Use the same labels as page titles.",
+        "Start with the root (Home or the workspace) and use the master item's icon only there."
+      ],
+      "dont": [
+        "Don't use breadcrumbs as the only navigation.",
+        "Don't highlight the master icon on its own on hover: the whole item takes Neutral/Flat/Hover and the icon stays Neutral/Strongest.",
+        "Don't include the current page as a link.",
+        "Don't show breadcrumbs on top-level pages (only one item)."
+      ],
+      "rules": [
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "progress",
+      "title": "Progress",
+      "file": "docs/guidelines/progress.md",
+      "apiFile": "docs/api/progress.json",
+      "figma": "Progress-Bar, Progress-Circle (page 1531:13314)",
+      "import": "import { ProgressBar, ProgressCircle } from \\"@zen-ds/react\\";",
+      "purpose": "Show determinate progress of a task or a step.",
+      "use": [
+        "Uploads, setup checklists, quotas (Status theme)."
+      ],
+      "avoid": [
+        "Unknown duration → Skeleton or a spinner.",
+        "Ratings or scores → Rating/Metric."
+      ],
+      "props": {
+        "ProgressBar": [
+          "value: number",
+          "theme?: neutral|accent|status = neutral",
+          "layout?: inline|stacked = inline",
+          "label?: ReactNode|true",
+          "valueLabel?: ReactNode",
+          "aria-label?: string",
+          "scale?: completion|quota = completion",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ProgressCircle": [
+          "value: number",
+          "theme?: neutral|accent|red|orange|yellow|green|blue = accent",
+          "label?: ReactNode|true",
+          "aria-label?: string",
+          "decorative?: boolean = false",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Label every progress (visible label or aria-label).",
+        "Use Status only when low values are a problem (quotas, health).",
+        "Switch to Status/green or Done when complete.",
+        "Keep the value a percentage from 0 to 100 (harness: progress/value-range).",
+        "Pair the percentage with the unit that matters (\\"12 / 48 MB\\", \\"3 of 5 steps\\").",
+        "Use layout=\\"stacked\\" when the bar needs a name: label names it and valueLabel carries the unit (\\"Storage\\" · \\"68 GB of 100 GB\\"), on one row above the track.",
+        "Use scale=\\"quota\\" for storage, seats or credits measured against a limit, so a nearly full quota turns Warning/Negative instead of green (harness: progress/quota-scale)."
+      ],
+      "dont": [
+        "Don't animate backwards.",
+        "Don't use colour alone to convey state.",
+        "Don't use a progress bar for unknown durations → Skeleton or a spinner.",
+        "Don't stop at 99% without explaining what's left.",
+        "Don't build your own name + value row above an inline bar → layout=\\"stacked\\" with label and valueLabel."
+      ],
+      "rules": [
+        "progress/value-range",
+        "progress/needs-label",
+        "progress/quota-scale",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "dialog",
+      "title": "Modal & Dialog",
+      "file": "docs/guidelines/dialog.md",
+      "apiFile": "docs/api/dialog.json",
+      "figma": "Modal/Dialog, .Primitives/Modal/Actions (page 694:9166)",
+      "import": "import { Dialog, ModalForm, ModalActions } from \\"@zen-ds/react\\";",
+      "purpose": "Interrupt to confirm a decision or deliver critical information.",
+      "use": [
+        "Destructive confirmations, unsaved-changes guards, blocking success/failure."
+      ],
+      "avoid": [
+        "Non-blocking feedback → Toast.",
+        "A data-entry form (two or more fields) → ModalForm on desktop and tablet, BottomSheet on a phone; a long form → a page.",
+        "Hints → Tooltip/Popover."
+      ],
+      "props": {
+        "Dialog": [
+          "open?: boolean",
+          "isOpen?: boolean (deprecated)",
+          "onOpenChange?: (open: boolean) => void",
+          "onClose?: () => void",
+          "title: ReactNode",
+          "headingLevel?: 1|2|3 = 2",
+          "description?: ReactNode",
+          "theme?: default|info|positive|warning|negative = default",
+          "icon?: boolean|IconName|ReactNode = true",
+          "primaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "secondaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "tertiaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "actionsDirection?: horizontal|vertical = horizontal",
+          "children?: ReactNode",
+          "dismissible?: boolean = true",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ModalForm": [
+          "open?: boolean",
+          "isOpen?: boolean (deprecated)",
+          "onOpenChange?: (open: boolean) => void",
+          "onClose?: () => void",
+          "title?: ReactNode",
+          "headingLevel?: 1|2|3 = 2",
+          "description?: ReactNode",
+          "layout?: basic|1-3|half-half|3-4|big = basic",
+          "side?: ReactNode",
+          "top?: ReactNode",
+          "header?: boolean = true",
+          "aria-label?: string",
+          "aria-labelledby?: string",
+          "closeButton?: boolean = true",
+          "closeLabel?: string",
+          "children?: ReactNode",
+          "primaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "secondaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "tertiaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "actionsDirection?: horizontal|vertical = horizontal",
+          "onSubmit?: (event: FormEvent<HTMLFormElement>) => unknown",
+          "noValidate?: boolean = true",
+          "invalidMessage?: (count: number) => string",
+          "dismissible?: boolean = true",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Use Dialog for a notice or a quick confirm, with one field at most (type the name to delete). A data-entry form, two or more fields, opens in a ModalForm on desktop and tablet (harness: dialog/form-uses-modal-form) and in a BottomSheet on a phone (harness: modal-form/not-on-phone).",
+        "Use actionsDirection=\\"vertical\\" on a Dialog when the choices deserve equal weight or labels are long; a ModalForm keeps its actions in a row (harness: modal-form/actions-horizontal).",
+        "Leave a ModalForm that does end up on a phone (a narrow window) as it is: one taller than the screen keeps its title and its actions in place while the fields scroll between them, so it needs no scroll area or sticky footer of its own.",
+        "Keep a ModalForm's side column (side) no taller than the form, a summary or an illustration, so the actions sit under the fields with no empty band; longer side content belongs in the form.",
+        "Phrase the title as the question (\\"Delete “Marketing site”?\\") and repeat the verb in the primary action.",
+        "Use theme negative + level danger for irreversible actions; give Cancel initial focus with \`secondaryAction={{ label: \\"Cancel\\", autoFocus: true }}\` (otherwise the primary action takes it).",
+        "Require typing the name for high-impact deletes.",
+        "Keep one primary action; a third (tertiary) action sits on the left.",
+        "Return focus to the element that opened the dialog.",
+        "Overlays portal through ZenPortal: when light/dark and the other modes are set on an inner element instead of <html>, wrap the app in <ZenPortalProvider container={el}> with an element inside that scope, so Modal, Dialog and Side Panel follow the mode. Inside a [data-zen-overlay-root] device frame the frame wins (as for Menu).",
+        "On a phone screen, put the unsaved-changes guard Dialog inside the PlatformPhone (any [data-zen-overlay-root] frame): it opens in the frame, with no ZenPortalProvider layer.",
+        "On a phone (viewport ≤ 480px or a phone frame) Dialog uses Device=Mobile (10153:7277): 350 of 390, with 20px side margins (Padding/Large), at the bottom of the screen above the home indicator, Heading/4 title and stacked full-width actions.",
+        "With onSubmit, ModalForm is a <form noValidate> like Form. Validate in onSubmit and set each field's \`error\`; \`required\` alone never blocks the submit. A blocked submit focuses the first invalid field and announces \\"N fields need attention\\" (invalidMessage overrides the text)."
+      ],
+      "dont": [
+        "Don't stack dialogs.",
+        "Don't use a dialog for information the user can ignore.",
+        "Don't hide the only way out (always Escape or a cancel action).",
+        "Don't open a dialog from a dialog (harness: dialog/no-nested).",
+        "Don't put a form in a Dialog, and don't open a ModalForm on a phone.",
+        "Don't open a dialog on page load without a user action.",
+        "Don't rely on the browser's required bubbles in a ModalForm. They are off by default; noValidate={false} only when you deliberately hand validation to the browser."
+      ],
+      "rules": [
+        "dialog/needs-title",
+        "dialog/negative-uses-danger",
+        "dialog/no-nested",
+        "dialog/form-uses-modal-form",
+        "modal-form/actions-horizontal",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "toast",
+      "title": "Toast Message",
+      "file": "docs/guidelines/toast.md",
+      "apiFile": "docs/api/toast.json",
+      "figma": "Toast-Message (page 1579:6872)",
+      "import": "import { Toast, ToastStack, ToastProvider } from \\"@zen-ds/react\\";",
+      "purpose": "Brief, non-blocking feedback about something the user just did or something the system just finished.",
+      "use": [
+        "Confirming a completed action (\\"Changes saved\\"), ideally with Undo.",
+        "Background results the user may want to act on (\\"Export ready\\" → View)."
+      ],
+      "avoid": [
+        "Decisions or destructive confirmations → Dialog.",
+        "Persistent, page-level conditions (trial ending, outage) → Alert Banner.",
+        "Field validation → inline error on the Input."
+      ],
+      "props": {
+        "Toast": [
+          "type?: neutral|subtle|info|positive|warning|negative",
+          "status?: success|error|warning|info (deprecated)",
+          "title?: ReactNode",
+          "children?: ReactNode",
+          "icon?: boolean|IconName|ReactNode = true",
+          "action?: { label: ReactNode; onClick?: () => void; keepOpen?: boolean }",
+          "onClose?: () => void",
+          "closeLabel?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "ToastStack": [
+          "toasts: ToastItem[]",
+          "onDismiss: (id: ToastItem[id]) => void",
+          "placement?: bottom-center|bottom-right|top-center|top-right = bottom-center",
+          "duration?: number = 5000",
+          "max?: number = 3",
+          "inline?: boolean = false",
+          "closeLabel?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ToastProvider": [
+          "placement?: bottom-center|bottom-right|top-center|top-right",
+          "duration?: number",
+          "max?: number",
+          "children?: ReactNode"
+        ]
+      },
+      "do": [
+        "Show toasts with \`const { toast } = useToast(); toast({ title: \\"Invite sent\\" })\`; ZenProvider hosts the stack, so no ToastStack state is needed.",
+        "Keep it to one short title and at most one line of description.",
+        "Offer a single action, and prefer Undo for actions that change data.",
+        "Let the action close its toast: Undo/View runs onClick and then dismisses it, so onClick needs no dismiss(id) (calling it anyway is harmless); set action.keepOpen only when the action updates the toast in place.",
+        "Use Neutral for everyday confirmations (sent, saved, copied); reserve colours for status that matters (Positive when success is the news, e.g. a payment went through).",
+        "Auto-dismiss informational toasts (about 5s, longer with an action) and pause on hover/focus.",
+        "Show one toast at a time for the same event; replace, don't stack duplicates.",
+        "Outside a ZenProvider (or for a second, custom host), render a ToastStack yourself: keep the list in state and remove items in onDismiss — it keeps timing, pause-on-hover and motion consistent."
+      ],
+      "dont": [
+        "Don't use a toast to ask a question or confirm a destructive action.",
+        "Don't put essential information only in a toast. It disappears.",
+        "Don't show more than one action, or links inside the text.",
+        "Don't use Negative for errors the user must fix in a form; show them inline.",
+        "Don't ask a question or exceed ~60 characters in the title (harness: toast/concise)."
+      ],
+      "rules": [
+        "toast/needs-title",
+        "toast/concise",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "alert-banner",
+      "title": "Alert Banner",
+      "file": "docs/guidelines/alert-banner.md",
+      "apiFile": "docs/api/alert-banner.json",
+      "figma": "Alert-Banner (page 234:32702)",
+      "import": "import { AlertBanner } from \\"@zen-ds/react\\";",
+      "purpose": "A full-width message about a persistent, page- or app-level condition.",
+      "use": [
+        "System status (maintenance, degraded service).",
+        "Account conditions (trial ending, payment failed) with one action."
+      ],
+      "avoid": [
+        "Feedback on a single action → Toast.",
+        "Errors inside a form → inline error text.",
+        "Blocking decisions → Dialog."
+      ],
+      "props": {
+        "AlertBanner": [
+          "children: ReactNode",
+          "theme?: default|info|positive|warning|negative",
+          "status?: success|error|warning|info (deprecated)",
+          "size?: md|sm|medium|small = md",
+          "leading?: boolean|IconName|ReactNode = true",
+          "action?: { label: ReactNode; onClick?: () => void }",
+          "onClose?: () => void",
+          "closeLabel?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Place it at the top of the page or region it describes, above the content.",
+        "Match the theme to severity (Warning for upcoming problems, Negative for broken state).",
+        "Give Medium banners one clear action (\\"Update payment\\").",
+        "Let users dismiss non-critical banners and remember that choice."
+      ],
+      "dont": [
+        "Don't stack several banners; merge them or show the most severe.",
+        "Don't give a Small banner an action (Figma Small has no Actions slot).",
+        "Don't use a banner for success after a single action; that's a Toast."
+      ],
+      "rules": [
+        "alert-banner/small-no-action",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "accordion",
+      "title": "Accordion",
+      "file": "docs/guidelines/accordion.md",
+      "apiFile": "docs/api/accordion.json",
+      "figma": "Accordion/Text + .Primitives/Accordion/Content (page 234:33035)",
+      "import": "import { Accordion } from \\"@zen-ds/react\\";",
+      "purpose": "Progressive disclosure of secondary content under short headings.",
+      "use": [
+        "FAQs and help content.",
+        "Long settings or details that users scan before opening one."
+      ],
+      "avoid": [
+        "Content everyone needs (prices, primary actions); show it.",
+        "Switching between peer views → Tabs.",
+        "Sequential steps → Stepper."
+      ],
+      "props": {
+        "Accordion": [
+          "ref?: Ref<HTMLDivElement>",
+          "title: ReactNode",
+          "headingLevel?: 2|3|4|5|6 = 3",
+          "children?: ReactNode",
+          "size?: sm|md|lg|xl|small|medium|large|xlarge = md",
+          "theme?: divider|box = divider",
+          "contentWidth?: title|full = title",
+          "expanded?: boolean",
+          "defaultExpanded?: boolean = false",
+          "onExpandedChange?: (expanded: boolean) => void",
+          "className?: string"
+        ]
+      },
+      "do": [
+        "Write titles users can scan, such as questions or clear topics.",
+        "Use one theme per list: Divider for long lists, Box for a few standalone items.",
+        "Open the item that matches the user's context (e.g. from a deep link).",
+        "Give rows with end-aligned values (a receipt, specs) contentWidth=\\"full\\", so the values line up with the box edge; text keeps the default column."
+      ],
+      "dont": [
+        "Don't hide critical or primary information inside a collapsed item.",
+        "Don't nest accordions inside accordions.",
+        "Don't put the only call to action inside a collapsed panel.",
+        "Don't nest (harness: accordion/no-nested).",
+        "Don't add a separate expand button or an onClick on the wrapper; the whole header row already toggles the section."
+      ],
+      "rules": [
+        "accordion/no-nested",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "pagination",
+      "title": "Pagination",
+      "file": "docs/guidelines/pagination.md",
+      "apiFile": "docs/api/pagination.json",
+      "figma": "Pagination + .Primitives/Pagination/Item (page 774:15997)",
+      "import": "import { Pagination, PaginationItem } from \\"@zen-ds/react\\";",
+      "purpose": "Move through a large, ordered result set one page at a time.",
+      "use": [
+        "Tables and result lists where position matters (\\"page 3 of 10\\").",
+        "Inline/Manually themes for data tables with a page-size choice: a Chip in Inline, a typed number in Manually."
+      ],
+      "avoid": [
+        "Short lists that fit on one screen; show everything.",
+        "Continuous feeds → load more / infinite scroll."
+      ],
+      "props": {
+        "Pagination": [
+          "page?: number",
+          "defaultPage?: number = 1",
+          "onValueChange?: (page: number) => void",
+          "onPageChange?: (page: number) => void",
+          "theme?: primary|secondary|inline|manually = primary",
+          "pageCount?: number",
+          "pageSize?: number",
+          "defaultPageSize?: number = 50",
+          "total?: number = 0",
+          "pageSizeOptions?: number[] = [10, 25, 50, 100]",
+          "onPageSizeChange?: (pageSize: number) => void",
+          "size?: xs|sm|xsmall|small = xs",
+          "aria-label?: string",
+          "className?: string",
+          "ref?: Ref<HTMLElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Keep the current page visible and marked (aria-current).",
+        "Show first and last pages with an ellipsis for long ranges.",
+        "In tables, pick the page size with the Inline theme's Chip.",
+        "Scroll back to the top of the list after a page change."
+      ],
+      "dont": [
+        "Don't paginate lists with only one or two pages.",
+        "Don't reset filters or sorting when the page changes.",
+        "Don't use numbered pages for unbounded feeds.",
+        "Don't paginate fewer than 3 pages (harness: pagination/worth-paging)."
+      ],
+      "rules": [
+        "pagination/worth-paging",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "skeleton",
+      "title": "Skeleton",
+      "file": "docs/guidelines/skeleton.md",
+      "apiFile": "docs/api/skeleton.json",
+      "figma": "Skeleton/Body-Text, Heading-Text, Shapes (page 1556:17503)",
+      "import": "import { SkeletonText, SkeletonHeading, SkeletonShape } from \\"@zen-ds/react\\";",
+      "purpose": "Placeholder that mirrors the layout of content while it loads.",
+      "use": [
+        "Initial loads of cards, lists and profiles whose layout is known."
+      ],
+      "avoid": [
+        "Actions in progress on a button → the button's busy label.",
+        "Measurable progress → Progress.",
+        "Instant loads (< ~300ms); show nothing."
+      ],
+      "props": {
+        "SkeletonText": [
+          "animated?: boolean = true",
+          "className?: string",
+          "style?: CSSProperties",
+          "ref?: Ref<HTMLSpanElement>",
+          "lines?: number = 3"
+        ],
+        "SkeletonHeading": [
+          "animated?: boolean = true",
+          "className?: string",
+          "style?: CSSProperties",
+          "ref?: Ref<HTMLSpanElement>",
+          "size?: sm|md|lg|small|medium|large = md"
+        ],
+        "SkeletonShape": [
+          "animated?: boolean = true",
+          "className?: string",
+          "style?: CSSProperties",
+          "ref?: Ref<HTMLSpanElement>",
+          "shape?: rectangle|pill|round|square = rectangle",
+          "size?: 2xs|xs|sm|md|lg|2xsmall|xsmall|small|medium|large = md"
+        ]
+      },
+      "do": [
+        "Match the final layout: avatar → round shape, title → heading, paragraph → text lines.",
+        "Wrap the loading region in aria-busy=true with a visually hidden “Loading…” status.",
+        "Swap to real content in one step.",
+        "Respect reduced motion: the pulse turns off (harness: motion/reduced-motion)."
+      ],
+      "dont": [
+        "Don't show skeletons for content that loads instantly.",
+        "Don't use one big block for everything; it hides the structure.",
+        "Don't keep a skeleton on screen indefinitely; show an error or empty state."
+      ],
+      "rules": [
+        "motion/reduced-motion",
+        "motion/token-only",
+        "motion/no-layout-animation",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "divider",
+      "title": "Divider",
+      "file": "docs/guidelines/divider.md",
+      "apiFile": "docs/api/divider.json",
+      "figma": "Divider (page 460:38357)",
+      "import": "import { Divider } from \\"@zen-ds/react\\";",
+      "purpose": "A 1px line that separates groups of content. Default (Pale) is the everyday rule; Medium and High add emphasis only when the design calls for it.",
+      "use": [
+        "Between groups of rows, settings sections or list blocks.",
+        "Between toolbar groups (vertical, decorative).",
+        "Under a total or summary line (High)."
+      ],
+      "avoid": [
+        "Framing a box → a container border (Subtle if actionable, Pale if static).",
+        "Separating every row of a table → row rules in the table itself.",
+        "Adding space → use spacing tokens, not an empty line."
+      ],
+      "props": {
+        "Divider": [
+          "color?: default|medium|high = default",
+          "orientation?: horizontal|vertical = horizontal",
+          "dashed?: boolean = false",
+          "decorative?: boolean = false",
+          "className?: string",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "Use the Default color unless the design explicitly needs more emphasis.",
+        "Reserve High for the one line that closes a calculation (receipt totals).",
+        "Mark toolbar and label separators decorative when the groups are already labelled.",
+        "Let spacing do most of the grouping; add a divider only where groups would otherwise blur."
+      ],
+      "dont": [
+        "Don't stack two dividers or put one at the very top/bottom of a card (harness: divider/no-double).",
+        "Don't use a divider as a container border.",
+        "Don't draw dashed dividers in Pale — dashed steps up to Subtle automatically."
+      ],
+      "rules": [
+        "divider/no-double",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "shape",
+      "title": "Shape",
+      "file": "docs/guidelines/shape.md",
+      "apiFile": "docs/api/shape.json",
+      "figma": "Figma's own shapes (RECTANGLE, ELLIPSE with arcData, LINE, REGULAR_POLYGON, STAR, VECTOR; no library set)",
+      "import": "import { Shape } from \\"@zen-ds/react\\";",
+      "purpose": "Figma's native shapes in code — Rectangle, Ellipse with its arc (pie, ring, ring segment), Line, Arrow, Polygon, Star and the Pen's Vector — for illustrations, marks and decoration drawn in Zen Studio, coloured with Zen tokens only.",
+      "use": [
+        "A decorative mark or illustration a designer drew in Zen Studio with R, O, L, ⇧L, Polygon or Star.",
+        "A free-form curve or outline drawn with the Pen (P) or Pencil (⇧P): type=\\"vector\\" with its path d in its viewBox.",
+        "A cut-out or combined mark (a ticket stub, a ring with a notch): a boolean group of shapes (⌥⇧U / ⌥⇧S / ⌥⇧I / ⌥⇧E in Zen Studio).",
+        "A ring or pie built from an ellipse's arc (Start, Sweep, Ratio) where no chart component fits.",
+        "A layer at Figma's X / Y in a free frame (a Box or Screen without auto layout): position=\\"absolute\\" with px insets.",
+        "A picture placed in Zen Studio (⇧⌘K, a dropped or pasted file): a Rectangle with an image fill, as Figma places it."
+      ],
+      "avoid": [
+        "Data charts → Chart components (DonutChart, RadialChart, ProgressBar…): they carry labels, legends and accessible values.",
+        "A divider line → Divider.",
+        "A surface or card background → Box surface or Card.",
+        "A status dot or badge on a component → that component's own prop (Avatar status, notification dot).",
+        "An icon → Icon (the icon set); a vector is drawn art, not a glyph."
+      ],
+      "props": {
+        "Shape": [
+          "width?: hug|fill|number",
+          "minWidth?: number",
+          "maxWidth?: number",
+          "alignSelf?: start|center|end|stretch",
+          "height?: hug|fill|number",
+          "minHeight?: number",
+          "maxHeight?: number",
+          "position?: static|absolute",
+          "constraintX?: left|right|left-right|center",
+          "constraintY?: top|bottom|top-bottom|center",
+          "insetTop?: ZenPadding|number",
+          "insetRight?: ZenPadding|number",
+          "insetBottom?: ZenPadding|number",
+          "insetLeft?: ZenPadding|number",
+          "sticky?: top|bottom",
+          "radiusTopLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusTopRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "cornerSmoothing?: number",
+          "image?: string",
+          "imageFit?: fill|fit|crop|tile",
+          "imageCrop?: { x: number; y: number; width: number; height: number }",
+          "imageScale?: number",
+          "gradient?: ZenGradient",
+          "type?: rectangle|ellipse|line|arrow|polygon|star|vector|boolean = rectangle",
+          "operation?: union|subtract|intersect|exclude",
+          "children?: ReactNode",
+          "d?: string",
+          "viewBox?: string",
+          "fillRule?: nonzero|evenodd",
+          "fill?: ShapeFill",
+          "stroke?: ShapeStroke",
+          "strokeWeight?: number = 1",
+          "strokeAlign?: inside|center|outside",
+          "radius?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "arcStart?: number",
+          "arcSweep?: number",
+          "arcRatio?: number",
+          "pointCount?: number",
+          "starRatio?: number",
+          "rotation?: number",
+          "flip?: horizontal|vertical|both",
+          "opacity?: number",
+          "blendMode?: pass-through|normal|darken|multiply|plus-darker|color-burn|lighten|screen|plus-lighter|color-dodge|overlay|soft-light|hard-light|difference|exclusion|hue|saturation|color|luminosity",
+          "label?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Colour shapes with tokens only: fill from Color/Background, stroke from Color/Border (no hex).",
+        "Give a shape that carries meaning a label (role=img); leave decoration unlabelled (hidden from assistive tech).",
+        "Use px insets only inside a free frame (a Box or Screen without auto layout); inside auto layout let the frame place it.",
+        "Keep a line's angle in rotation and its length in width, as Figma stores a LINE."
+      ],
+      "dont": [
+        "Don't draw charts, progress or ratings from shapes: use the components that carry values and labels.",
+        "Don't use a Shape as a card or section background: use Box surface or Card.",
+        "Don't pass hex or rgb colours: fill and stroke take Zen token paths only.",
+        "Don't use an image fill for a picture in the content (an article photo, a product shot): use Image (alt, ratio, caption).",
+        "Don't write a vector's d with relative commands, arcs or H / V: Zen Studio and Figma read absolute M / L / C / Q / Z."
+      ],
+      "rules": [
+        "layout/opacity-percent",
+        "shape/token-paint",
+        "shape/px-offset-in-auto-layout",
+        "shape/line-no-height",
+        "shape/vector-path",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "inline-message",
+      "title": "Inline Message",
+      "file": "docs/guidelines/inline-message.md",
+      "apiFile": "docs/api/inline-message.json",
+      "figma": "Inline-Message (page 595:54502)",
+      "import": "import { InlineMessage } from \\"@zen-ds/react\\";",
+      "purpose": "A Subtle-surface message placed inside the content it describes — contextual, persistent until resolved or dismissed.",
+      "use": [
+        "Context for a form or section (\\"You're editing production\\").",
+        "The result of an action next to where it happened (\\"Domain verified\\").",
+        "A summary of form errors above the fields.",
+        "Theme Custom with your own visual (avatar, logo, thumbnail) for product announcements."
+      ],
+      "avoid": [
+        "Page- or app-wide conditions → Alert Banner.",
+        "Transient feedback after an action → Toast.",
+        "A single field's validation → the field's error text.",
+        "Blocking decisions → Dialog."
+      ],
+      "props": {
+        "InlineMessage": [
+          "theme?: neutral|info|positive|warning|negative|custom",
+          "status?: success|error|warning|info (deprecated)",
+          "title?: ReactNode",
+          "children?: ReactNode",
+          "icon?: boolean|IconName|ReactNode = true",
+          "action?: { label: ReactNode; onClick?: () => void }",
+          "onClose?: () => void",
+          "closeLabel?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Place it directly above or beside the content it's about.",
+        "Lead with the impact in the title, then the fix in the caption.",
+        "Offer at most one action, phrased as a verb (\\"View plans\\").",
+        "Keep the text Strongest (title) and Base (caption) of the theme; the icon carries the Light highlight.",
+        "Use Custom only with a real visual (harness: inline-message/custom-needs-visual)."
+      ],
+      "dont": [
+        "Don't render an empty message (harness: inline-message/needs-content).",
+        "Don't stack several inline messages; merge them or show the most severe.",
+        "Don't use Negative for a single invalid field; put the error on the field.",
+        "Don't make essential information dismissible."
+      ],
+      "rules": [
+        "inline-message/needs-content",
+        "inline-message/custom-needs-visual",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "copy/plural-count",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "empty-state",
+      "title": "Empty State",
+      "file": "docs/guidelines/empty-state.md",
+      "apiFile": "docs/api/empty-state.json",
+      "figma": "Empty-State, Empty-State/Illustration/Placeholder, .Empty-State/CTAs (page 6062:27870)",
+      "import": "import { EmptyState, EmptyStateIllustration } from \\"@zen-ds/react\\";",
+      "purpose": "Explains why a screen or region has nothing to show and what the user can do next.",
+      "use": [
+        "First run (no data yet): one Primary action that creates the first item.",
+        "No results for a search or filter: echo the query and offer to clear it.",
+        "No permission: explain and offer to request access."
+      ],
+      "avoid": [
+        "Loading → Skeleton.",
+        "Errors that need a retry → Inline Message (negative) with an action.",
+        "Tiny regions with no room for the Small illustration (a table cell, a menu, a select list) → a short line of text."
+      ],
+      "props": {
+        "EmptyState": [
+          "ref?: Ref<HTMLElement>",
+          "title: ReactNode",
+          "headingLevel?: 2|3|4|5|6",
+          "compactTitle?: boolean = false",
+          "children?: ReactNode",
+          "size?: sm|md|small|medium",
+          "illustration?: boolean|ReactNode = true",
+          "icon?: IconName|ReactElement",
+          "primaryAction?: EmptyStateAction",
+          "secondaryAction?: EmptyStateAction",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Say what is empty in the title (\\"No projects yet\\", \\"No results for “tokns”\\").",
+        "Give the next step as a verb in primaryAction (Primary); a way out such as Clear filters or Clear search goes alone in secondaryAction (Tertiary) (harness: empty-state/way-out-tertiary).",
+        "Pick the size from where it sits: Medium (240) when the Empty State fills the page's main content — first run, a page with no results, no access; Small (200) when it fills one region of a page that still shows other content — a widget or Card, a table or list, a tab panel, a sidebar, side panel, sheet, popover or dialog (harness: empty-state/small-in-box; ChartCard sets Small for you).",
+        "Keep the illustration and swap its icon to match what is missing (icon=\\"icon-folder-line\\").",
+        "Keep the caption to one sentence."
+      ],
+      "dont": [
+        "Don't hide the illustration (illustration={false}): where space is short use size=\\"sm\\" (harness: empty-state/keep-illustration).",
+        "Don't put a Medium Empty State in a widget, card or panel, or a Small one on a page that is empty.",
+        "Don't show an Empty State while data is still loading.",
+        "Don't leave a first-run screen without an action.",
+        "Don't use vague action labels (harness: empty-state/action-label).",
+        "Don't use more than two actions."
+      ],
+      "rules": [
+        "empty-state/needs-title",
+        "empty-state/action-label",
+        "empty-state/way-out-tertiary",
+        "empty-state/keep-illustration",
+        "empty-state/small-in-box",
+        "api/overrides-studio-only",
+        "icon/unknown-name",
+        "copy/plural-count",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "stepper",
+      "title": "Stepper",
+      "file": "docs/guidelines/stepper.md",
+      "apiFile": "docs/api/stepper.json",
+      "figma": "Stepper-Bar/Horizontal, Stepper-Bar/Vertical, .Primitives/Stepper/* (page 1625:3394)",
+      "import": "import { Stepper, StepperItem } from \\"@zen-ds/react\\";",
+      "purpose": "Shows progress through a multi-step, sequential process and where the user is in it.",
+      "use": [
+        "Checkouts, onboarding, imports and setup wizards with 2–7 ordered steps.",
+        "Vertical beside the step content when steps have longer titles or captions.",
+        "Read-only status trackers (order shipped) with Style=Icon."
+      ],
+      "avoid": [
+        "Switching between peer views → Tabs or Segmented.",
+        "Showing a percentage → Progress.",
+        "A single step → no stepper."
+      ],
+      "props": {
+        "Stepper": [
+          "ref?: Ref<HTMLOListElement>",
+          "steps?: StepperStep[]",
+          "children?: ReactNode",
+          "current?: number",
+          "defaultCurrent?: number = 0",
+          "orientation?: horizontal|vertical = horizontal",
+          "onStepClick?: (step: StepperStep, index: number) => void",
+          "aria-label?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Name the process with aria-label (harness: stepper/needs-label).",
+        "Keep 2–7 steps with short noun titles (harness: stepper/step-count).",
+        "Let users click back to passed steps to edit; keep future steps inert.",
+        "Mark a failed step with error and explain the fix next to it (Inline Message)."
+      ],
+      "dont": [
+        "Don't let users skip ahead to unvisited steps unless every step is optional.",
+        "Don't use a stepper for navigation between unrelated pages.",
+        "Don't hide the current step's title on small screens; switch to vertical instead."
+      ],
+      "rules": [
+        "stepper/needs-label",
+        "stepper/step-count",
+        "api/overrides-studio-only",
+        "icon/unknown-name",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "slider",
+      "title": "Slider",
+      "file": "docs/guidelines/slider.md",
+      "apiFile": "docs/api/slider.json",
+      "figma": "Slider/Horizontal, .Primitives/Slider/Slide-Dot (page 1556:17601)",
+      "import": "import { Slider } from \\"@zen-ds/react\\";",
+      "purpose": "Pick a value from a continuous or stepped range by dragging, where the relative position matters more than the exact number.",
+      "use": [
+        "Volume, brightness, zoom, size — values users tune by feel.",
+        "Stepped quantities with visible limits (storage 10–500 GB).",
+        "White theme on imagery and media controls."
+      ],
+      "avoid": [
+        "Exact numbers users type → NumberField.",
+        "A number in a dense property panel, scrubbed or typed → SliderField.",
+        "A handful of discrete options → Segmented or RadioButton.",
+        "On/off → Toggle."
+      ],
+      "props": {
+        "Slider": [
+          "value?: number",
+          "defaultValue?: number = 50",
+          "onValueChange?: (value: number) => void",
+          "onChange?: (value: number) => void (deprecated)",
+          "min?: number = 0",
+          "max?: number = 100",
+          "step?: number = 1",
+          "theme?: neutral|accent|white = neutral",
+          "size?: sm|md|lg|small|medium|large = md",
+          "disabled?: boolean = false",
+          "icon?: IconName|ReactElement|false = icon-star-93-solid",
+          "showLimits?: boolean = false",
+          "valueText?: (value: number) => string",
+          "aria-label?: string",
+          "aria-labelledby?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Use a Solid icon for the leading Icon (it sits inside the filled track): icon-volume-max-solid, icon-sun-solid.",
+        "Always name it (harness: slider/needs-name) and give valueText for units (\\"40%\\", \\"120 gigabytes\\").",
+        "Show the current value next to the slider when the number matters.",
+        "Use step for quantities with natural increments.",
+        "Preview the effect live while dragging (volume, size)."
+      ],
+      "dont": [
+        "Don't use White at Small — it doesn't exist (harness: slider/white-no-small).",
+        "Don't use a slider for precise values without a way to type them.",
+        "Don't put two sliders controlling the same value on one screen."
+      ],
+      "rules": [
+        "slider/needs-name",
+        "slider/white-no-small",
+        "slider/solid-icon",
+        "api/deprecated-prop",
+        "icon/unknown-name",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "slider-field",
+      "title": "Slider Field",
+      "file": "docs/guidelines/slider-field.md",
+      "apiFile": "docs/api/slider-field.json",
+      "figma": "Slider/Field (page 1556:17601)",
+      "import": "import { SliderField } from \\"@zen-ds/react\\";",
+      "purpose": "A number that is also a slider: the whole field is the track, its fill shows the value inside min–max, the label sits left and the number right. Drag to scrub, click to type an exact number, arrows to step.",
+      "use": [
+        "Tuning values in dense property panels and inspectors: offsets, scales, opacity, duration, bounce.",
+        "Rows that sit with inline fields (InputField layout=\\"inline\\"): the same height, radius and label position."
+      ],
+      "avoid": [
+        "A value tuned by feel, with no number to read → Slider.",
+        "An exact quantity with steppers in a form → NumberField.",
+        "2–5 named options → Segmented."
+      ],
+      "props": {
+        "SliderField": [
+          "label: ReactNode",
+          "value?: number",
+          "defaultValue?: number",
+          "onValueChange?: (value: number) => void",
+          "min?: number = 0",
+          "max?: number = 100",
+          "step?: number = 1",
+          "formatValue?: (value: number) => string",
+          "theme?: neutral|accent = neutral",
+          "size?: sm|md|small|medium = md",
+          "disabled?: boolean = false",
+          "aria-label?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Label the number with what it changes (\\"Offset X\\", \\"Overlay Opacity\\") and show its unit through formatValue.",
+        "Pick min, max and step so the fill means something: the whole field is the range.",
+        "Stack rows of one group Spacing/Gap/XSmall apart, as inline fields."
+      ],
+      "dont": [
+        "Don't use it where the number does not matter; a Slider is calmer (harness: slider-field/value-in-range keeps the start value inside the range).",
+        "Don't make the range so wide that one pixel jumps many steps; people then type instead of scrubbing."
+      ],
+      "rules": [
+        "slider-field/value-in-range",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "curve-preview",
+      "title": "Curve Preview",
+      "file": "docs/guidelines/curve-preview.md",
+      "apiFile": "docs/api/curve-preview.json",
+      "figma": "Chart/Curve-Preview 15663:110887",
+      "import": "import { CurvePreview } from \\"@zen-ds/react\\";",
+      "purpose": "A picture of a motion curve: how a value moves from its start (bottom left) to its target (the dashed line) over time, left to right — a spring, a bounce or an easing curve.",
+      "use": [
+        "Above the motion settings it previews in a property panel (Type, Duration, Bounce), so people see the effect of a change at once.",
+        "Comparing easing choices side by side in documentation or a settings page."
+      ],
+      "avoid": [
+        "Data over time → LineChart.",
+        "A progress value → Progress.",
+        "Choosing the curve itself → Segmented or SelectField next to the preview; the preview is not a control."
+      ],
+      "props": {
+        "CurvePreview": [
+          "type?: spring|bounce|ease-out|ease-in-out = spring",
+          "bounce?: number",
+          "aria-label?: string",
+          "className?: string",
+          "style?: CSSProperties",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Put it right above the settings it previews and pass the same values (type, bounce), so the curve follows every change.",
+        "Let it take the panel's width: the height stays 176 and the curve stretches with the width.",
+        "Name it after the setting when the type alone is not enough (\\"Back photo transition: Spring, bounce 0.3\\")."
+      ],
+      "dont": [
+        "Don't use it as a chart of data; it has no axes or values to read.",
+        "Don't pass a bounce outside 0–1 or a bounce to an ease curve (harness: curve-preview/bounce-range)."
+      ],
+      "rules": [
+        "curve-preview/bounce-range",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "card",
+      "title": "Card",
+      "file": "docs/guidelines/card.md",
+      "apiFile": "docs/api/card.json",
+      "figma": "Card (page 6643:49849)",
+      "import": "import { Card } from \\"@zen-ds/react\\";",
+      "purpose": "A surface that groups related content about one subject — a project, a stat, a choice — and can be selected or opened as a whole.",
+      "use": [
+        "Grids of objects users scan and pick (projects, templates, plans).",
+        "KPI / stat tiles (theme=\\"default\\", the Surface alone, with nothing else deciding; Shadow beside a shadowed Sidebar).",
+        "A selectable option with rich content (Active marks the choice).",
+        "Framing a List or a group of settings (Border).",
+        "A dashboard widget in colour: Subtle on the grey Canvas/Default, Pale on a white page, in any of the nine hues; or the one widget of a row that stands out (Solid)."
+      ],
+      "avoid": [
+        "Page sections that are just spacing → layout, not a card.",
+        "A single line of content → Text in the layout (ListItem only for rows of repeated data inside a List).",
+        "Rows of comparable data → Table.",
+        "Messages → Inline Message.",
+        "Darkening one card with a mode switch (data-theme) → theme=\\"solid\\" color=\\"neutral\\"."
+      ],
+      "props": {
+        "Card": [
+          "width?: hug|fill|number",
+          "minWidth?: number",
+          "maxWidth?: number",
+          "alignSelf?: start|center|end|stretch",
+          "span?: Responsive<number|full>",
+          "rowSpan?: Responsive<number>",
+          "ref?: Ref<HTMLElement>",
+          "children?: ReactNode",
+          "theme?: shadow|default|pale|border|flat-border|on-container|solid|subtle|semi-pale = shadow",
+          "color?: neutral|brand|cyan|violet|green|yellow|orange|blue|purple|accent = neutral",
+          "spacing?: md|sm|xs|medium|small|xsmall = md",
+          "selected?: boolean",
+          "active?: boolean (deprecated)",
+          "surface?: default|alt",
+          "onClick?: (event: MouseEvent<HTMLElement>|KeyboardEvent<HTMLElement>) => void",
+          "aria-label?: string",
+          "subAction?: CardSubAction|ReactNode",
+          "as?: div|article|section|li = div",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "On a phone, count the cards in the group: three or more side by side (a row of stats, a grid of projects, a list of choices) take spacing=\\"small\\"; one or two cards, such as a single box around a list, keep Spacing=Medium, the default (harness card/spacing-by-count). A card around a Voice frame stays Small: the frame pads itself (Spacing/Padding/XLarge). Desktop cards keep Medium whatever their number.",
+        "Use one theme per grid. With nothing else deciding (examples, a page with no Sidebar), theme=\\"default\\" on Canvas/Default: no border, no shadow (usage rules §16). On a Canvas/Flat page, Flat-Border: Surface/Flat inside a Pale frame. Shadow when the screen's Sidebar casts one, Border on a white page, inside another surface or on a clickable card, On-Container inside a Dialog, ModalForm, SidePanel or BottomSheet (on their Container fill; harness card/on-container-in-overlay), Pale on imagery. No gradient box: theme=\\"semi-pale\\" is a deprecated alias of pale (harness theme/box-on-canvas).",
+        "Match the screen's elevation to its Sidebar: the default Sidebar (Surface + shadow) on the grey Canvas takes Shadow cards with no border; a white Canvas takes a Sidebar on the canvas (shadow={false}, optionally with divider) and Border cards. Never a shadowed Sidebar on a white Canvas, and on the grey Canvas every box casts the shadow or none does (harness theme/mixed-elevation).",
+        "Title a widget card with Heading/Subheading (heading level from the outline); page sections outside cards use Heading/4.",
+        "Make the whole card clickable when it opens one thing, and name it with aria-label when the content doesn't start with a title.",
+        "Use Active for the selected card in a single-choice grid, together with aria-pressed or a radio inside.",
+        "Put secondary card actions in the Sub-Action menu.",
+        "Card shadow = Box effectStyle=\\"Shadow/Bottom/Level-1\\": a static elevated panel may be a Box with that style; a clickable or selectable panel is a Card.",
+        "Pick surface from the page Canvas: default on Canvas/Default, surface=\\"alt\\" passed explicitly on a white Canvas/Alt page, theme=\\"flat-border\\" on a Canvas/Flat page. An explicit alt drops the Shadow theme's shadow; a page scope that sets an alt --zen-card-surface sets --zen-card-shadow: 0 0 transparent with it, so its Shadow cards drop it too.",
+        "Put colour on a box by the page's Canvas: theme=\\"subtle\\" and a color on the grey Canvas/Default (Pale fades into it), theme=\\"pale\\" on a white Canvas/Alt or Canvas/Flat page (any of the nine hues, content stays neutral), e.g. a card per project or client (harness card/pale-on-canvas-default).",
+        "Let at most one widget per row stand out with theme=\\"solid\\"; the dark widget is Solid Neutral, a hue (brand, cyan, yellow, orange) or accent suits one time-sensitive figure.",
+        "Write a Solid card's content as on any card: Text, Heading, Icon, charts, ProgressBar and the ⋮ read the fill's own family by themselves (content follows the fill, user 2026-10-17): Content/Inverse/* on Neutral, Content/On-Colors on Brand, Cyan and Orange, Content/On-Brights on Yellow, Content/On-Accent on Accent. MetricTrend and a MetricCard tile's Dock-Icon follow too (Inverse on Neutral, On-Color on the others). Pick Button appearance=\\"overlay\\" level=\\"inverse\\" on Solid Neutral, a Primary button on a Solid hue (Figma Metric-Card Hero), and a Badge or DockIcon theme=\\"inverse\\" on Solid Neutral, theme=\\"on-color\\" on Accent and the hues; keep text in a neutral tone (or the family's own), never a colour tone (harness theme/on-solid-content).",
+        "On Brand, Cyan, Orange and Accent the white On-Colors text measures about 3:1: keep what you write there short and large (the number, a title), and put long or small text on another card.",
+        "Pricing plans: Default cards in an auto-fit grid; Active marks the current plan, an Accent Badge marks the recommended one, and each card ends with one md CTA pinned to the bottom whose label says what happens (Upgrade to Pro · Switch · Manage plan)."
+      ],
+      "dont": [
+        "Don't put buttons, links or inputs inside a clickable card (harness: card/clickable-no-nested-controls).",
+        "Don't nest cards inside cards.",
+        "On a phone, don't leave three or more cards at Medium, or shrink a card on its own to Small.",
+        "Don't frame a static card with Subtle — Border uses Pale until the card is clickable (§6).",
+        "Don't put a Pale card on the grey Canvas/Default: it fades into the page; use theme=\\"subtle\\" (harness card/pale-on-canvas-default).",
+        "Don't use Active as decoration; it means selected.",
+        "Don't make a whole row Solid: one widget stands out, the rest share the row's theme.",
+        "Don't set data-theme or a dark mode on one card to darken it: one page is one mode, and theme=\\"solid\\" color=\\"neutral\\" re-points only its content tokens.",
+        "Don't put fields, Search or other Surface controls on a Solid card; they keep the page's Surface fill."
+      ],
+      "rules": [
+        "card/clickable-no-nested-controls",
+        "card/on-container-in-overlay",
+        "card/color-ignored",
+        "card/surface-ignored",
+        "card/solid-color",
+        "card/pale-on-canvas-default",
+        "theme/box-on-canvas",
+        "theme/mixed-elevation",
+        "theme/mixed-boxes",
+        "theme/on-solid-content",
+        "card/spacing-by-count",
+        "listbox/grouped-on-phone",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "dock-icon",
+      "title": "Dock Icon",
+      "file": "docs/guidelines/dock-icon.md",
+      "apiFile": "docs/api/dock-icon.json",
+      "figma": "Dock-Icon (page 298:45468)",
+      "import": "import { DockIcon } from \\"@zen-ds/react\\";",
+      "purpose": "A round, filled icon tile that identifies an app, category, file type or object.",
+      "use": [
+        "Leading visual of List-Items and Table media cells.",
+        "App launchers and integration grids.",
+        "Category marks (spending, file types) in Subtle.",
+        "Emoji reactions (Theme=Emoji)."
+      ],
+      "avoid": [
+        "People → Avatar.",
+        "Clickable icon controls → IconButton.",
+        "Status → Badge."
+      ],
+      "props": {
+        "DockIcon": [
+          "icon?: IconName = icon-star-93-solid",
+          "emoji?: ReactNode",
+          "size?: xs|sm|md|lg|xl|2xl|xsmall|small|medium|large|xlarge|2xlarge = md",
+          "theme?: DockIconTheme = neutral",
+          "background?: solid|subtle = solid",
+          "label?: string",
+          "className?: string",
+          "ref?: Ref<HTMLSpanElement>"
+        ]
+      },
+      "do": [
+        "Use Subtle in dense lists and tables; Solid for app tiles and hero marks.",
+        "Keep one size per list (Small in tables, Medium in lists).",
+        "Leave it decorative (no label) when the name is next to it.",
+        "Map colours consistently to categories across the product."
+      ],
+      "dont": [
+        "Don't make a Dock Icon a button on its own; wrap it in a labelled control.",
+        "Don't use Theme=Emoji without an emoji (harness: dock-icon/emoji-needs-glyph).",
+        "Don't use it for people — that's an Avatar."
+      ],
+      "rules": [
+        "flag/no-emoji-flag",
+        "theme/on-solid-content",
+        "dock-icon/emoji-needs-glyph",
+        "table/first-column-dock-icon-small",
+        "icon/unknown-name",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "voice",
+      "title": "Voice",
+      "file": "docs/guidelines/voice.md",
+      "apiFile": "docs/api/voice.json",
+      "figma": "Voice Recorder (15084:79711) + AI Voice Conversation (15084:79715) (page 15081:1294)",
+      "import": "import { VoiceRecorder, AiVoiceConversation } from \\"@zen-ds/react\\";",
+      "purpose": "Record a voice take, or talk with the assistant out loud: a waveform or voice signal, what the state means, and three voice actions around one main action.",
+      "use": [
+        "Voice notes on a task, a comment or a ticket (VoiceRecorder).",
+        "Recording a take before attaching or sending it.",
+        "Voice mode with the assistant: listening, answering, interrupting (AiVoiceConversation).",
+        "Full-screen voice on a phone."
+      ],
+      "avoid": [
+        "A voice message already sent in a chat → ChatVoice (Chat/Bubble/Voice).",
+        "Dictating into the prompt → AiChatField listening.",
+        "Audio playback of a file → a media player, not a recorder."
+      ],
+      "props": {
+        "VoiceRecorder": [
+          "state?: ready|recording|paused = ready",
+          "title?: ReactNode",
+          "elapsed?: string = 00:00.00",
+          "start?: string = 00:00",
+          "end?: string = 00:00",
+          "guidance?: ReactNode",
+          "input?: ReactNode",
+          "format?: ReactNode",
+          "onRecord?: () => void",
+          "onPause?: () => void",
+          "onResume?: () => void",
+          "onFinish?: () => void",
+          "onDiscard?: () => void",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "AiVoiceConversation": [
+          "state?: ready|listening|thinking|responding = ready",
+          "name?: ReactNode",
+          "heading?: ReactNode",
+          "headingLevel?: 2|3|4|5|6 = 3",
+          "guidance?: ReactNode",
+          "speaker?: ReactNode",
+          "transcript?: ReactNode",
+          "muted?: boolean = false",
+          "onMutedChange?: (muted: boolean) => void",
+          "onStart?: () => void",
+          "onDone?: () => void",
+          "onInterrupt?: () => void",
+          "onEnd?: () => void",
+          "note?: ReactNode",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Put them on a Card or a Surface: the frame itself is transparent (Figma).",
+        "Wire every action you show: a main action without its handler does nothing (harness: voice/actions-wired).",
+        "Let your audio code drive state, and give the time and levels from it: useVoiceLevels(stream) gives one recorder level every 1/7 s (oldest dropped), so a real take scrolls at the timeline's speed; leave levels unset in a prototype and the sample moves by itself.",
+        "Let a person take Discard back: an Undo in a toast, or a confirmation for a take longer than a few seconds — a take is never lost to one press.",
+        "Say when nothing is heard: after about 3 seconds of silence while recording or listening, set guidance to what to check (\\"No sound detected. Check that your microphone is on and not muted.\\").",
+        "End the person's turn on silence (end-of-speech detection) and let them interrupt by speaking, as voice modes do; Done speaking stays as the manual way.",
+        "Show Thinking between the person's last word and the assistant's first spoken word, so the answer's words never show before there is an answer.",
+        "When a turn is not heard or the connection drops, say what happened and what to do in heading and guidance (\\"I didn’t catch that\\" · \\"Say it again, a little closer to your microphone.\\"), and keep listening.",
+        "On a phone, use a white screen (canvas surface) so the Surface/Alt signal and card show."
+      ],
+      "dont": [
+        "Don't start recording or listening without a press: the microphone stays off until Record / Start talking.",
+        "Don't hide the state's meaning in colour alone: the Badge and the guidance line say it in words.",
+        "Don't use AiVoiceConversation for a recording to send: that is VoiceRecorder."
+      ],
+      "rules": [
+        "voice/actions-wired",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "list-item",
+      "title": "List Item",
+      "file": "docs/guidelines/list-item.md",
+      "apiFile": "docs/api/list-item.json",
+      "figma": "List-Item (4080:11700) + Component/List-Box (14922:75297) + .Primitives/List-Item/Mobile/* (page 4080:4632)",
+      "import": "import { List, ListItem, ListBox, ToggleListItem } from \\"@zen-ds/react\\";",
+      "purpose": "One row of a vertical list: a leading visual, a title with an optional caption, and a trailing slot for actions or a passive chevron / value.",
+      "use": [
+        "People, messages, files and settings lists.",
+        "Navigation lists that drill down (href / onClick with a passive chevron).",
+        "Rows with one or two quick actions (message, add, more) next to the row's own click target."
+      ],
+      "avoid": [
+        "Comparable data across several columns → Table.",
+        "Choices users toggle in a form → Checkbox / RadioButton / Toggle groups.",
+        "Menu options in a popover → Popover items.",
+        "Horizontal card grids → Card.",
+        "A one-off element (a profile header, a single action, one line in a Card or sheet) → Stack of Avatar + Text, Button, Link, Card or Metric: ListItem is for repeated list data only (harness: list-item/repeated-data-only)."
+      ],
+      "props": {
+        "List": [
+          "ref?: Ref<HTMLUListElement>",
+          "children: ReactNode",
+          "inset?: auto|comfortable|compact|none = auto (deprecated)",
+          "aria-label?: string",
+          "className?: string"
+        ],
+        "ListItem": [
+          "ref?: Ref<HTMLElement>",
+          "title: ReactNode",
+          "titleLines?: 1|2 = 1",
+          "caption?: ReactNode",
+          "leading?: IconName|ReactNode",
+          "value?: ReactNode",
+          "valueCaption?: ReactNode",
+          "valueTone?: ContentTone = strongest",
+          "trailing?: ReactNode",
+          "children?: ReactNode",
+          "selected?: boolean = false",
+          "onClick?: (event: MouseEvent<HTMLButtonElement|HTMLAnchorElement>) => void",
+          "href?: string",
+          "as?: li|div = li",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "ListBox": [
+          "width?: hug|fill|number",
+          "minWidth?: number",
+          "maxWidth?: number",
+          "alignSelf?: start|center|end|stretch",
+          "span?: Responsive<number|full>",
+          "rowSpan?: Responsive<number>",
+          "ref?: Ref<HTMLElement>",
+          "header?: ReactNode",
+          "children: ReactNode",
+          "footer?: ReactNode",
+          "theme?: default|shadow|pale|border|flat-border|on-container = default",
+          "color?: neutral|brand|cyan|violet|green|yellow|orange|blue|purple = neutral",
+          "surface?: default|alt = default",
+          "as?: div|section = div",
+          "className?: string"
+        ],
+        "ToggleListItem": [
+          "ref?: Ref<HTMLElement>",
+          "title: ReactNode",
+          "caption?: ReactNode",
+          "leading?: IconName|ReactNode",
+          "checked?: boolean",
+          "defaultChecked?: boolean",
+          "onCheckedChange?: (checked: boolean) => void",
+          "disabled?: boolean = false",
+          "toggleSize?: sm|md|lg|xl|small|medium|large|xlarge = md",
+          "name?: string",
+          "as?: li|div = li",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Give a ListBox footer action (\\"Open calendar\\", \\"Go to Inbox\\") as a Tertiary Button (the Button default), straight in the footer: it fills the box on desktop and tablet and hugs its label on mobile (harness: listbox/footer-action-tertiary).",
+        "Make a settings row that is one on/off switch a <ToggleListItem>, not a ListItem with a Toggle in its trailing slot.",
+        "Lead a row that needs an icon with a Dock Icon: leading={<DockIcon icon=\\"icon-calendar-line\\" size=\\"md\\" background=\\"subtle\\" />} (the user 2026-10-24: \\"các list item hạn chế dùng icon không. Thường nên dùng dock icon\\"; harness: list-item/leading-dock-icon).",
+        "Use ListItem only for repeated list data: rows inside a <List aria-label>, or mapped from data (the user 2026-12-08: \\"List Item chỉ dùng cho dữ liệu danh sách lặp lại\\"). Wrap rows in <List aria-label> so the group is named.",
+        "Put a box of List-Item rows in <ListBox> (header and footer optional) instead of a Box or Card you pad yourself: its Card-padding-medium and 2XLarge corners are right on every device. Content that is not rows (a DescriptionList, labelled Toggles, a form) goes in a Card.",
+        "Pick the ListBox theme by where it sits (usage rules §16): default on Canvas/Default and on a Surface-Alt phone screen; flat-border on a Canvas/Flat page; shadow beside a default Sidebar (elevation follows the Sidebar); border on a white page (Canvas/Alt, a white phone screen) or inside another Surface (a Card); on-container inside a Dialog, ModalForm, SidePanel or BottomSheet (their Container fill; harness listbox/on-container-in-overlay).",
+        "Make the whole row the target (onClick / href) when it opens one thing; for drill-down add a passive chevron.",
+        "Put quick actions in the trailing slot as Button/Icon-Flat Medium (IconButton appearance=\\"flat\\" size=\\"md\\") with an aria-label. They work on clickable rows too — Figma keeps the trailing action in Hover, Pressed and Selected — and stay separate targets that don't open the row.",
+        "Keep to one or two trailing actions; move the rest into a More (…) menu.",
+        "Make a See all / Show all at a section head (beside a ListBox header title or a kicker) underlined text, not a button (user, 2026-10-13: it takes no more room than its words): <Text as=\\"span\\" textStyle=\\"Body/Base/Medium\\"><Link tone=\\"inherit\\"> — href when it opens the full list, as=\\"button\\" with aria-expanded when it expands the list in place.",
+        "Give a row that ends in an amount or total value + valueCaption (a transaction: \\"+94,860,000 VND\\" over \\"3,600.00 USD\\") instead of a Text stack in trailing: it lines up with the title and caption and keeps its width. Keep the sign in the text (+ / −) when valueTone colours money in or out.",
+        "Use titleLines={2} when the title must be read in full (long task, document or file names in a narrow list); keep the default one line in dense lists where the caption carries the detail. Keep the caption short (it may wrap to a second line).",
+        "Mark the current row with selected (Active/Neutral/Subtle), not a custom fill.",
+        "Pick the Figma case by what the row does: Interactive (onClick or href) when the whole row opens, selects or navigates; static (neither) when it only shows information, even with trailing buttons. Both pad Padding/Small (12px) above and below and nothing at the sides; Interactive only adds the fill and its states.",
+        "Give every list its side inset from the container: a ListBox (Card-padding-medium), or the page margin on a full-bleed phone screen (Box paddingX=\\"lg\\" paddingY=\\"xs\\"). Leave at least 12px beside clickable rows so the fill is not clipped.",
+        "On a phone, make the list that closes the page (transactions, tasks, activity: nothing after it, not in a widget grid) an open section, as Figma's ◆ Finance Transactions: a title row (Heading/4 and its See all Link) over a <List> at the page margin, straight on the screen, no ListBox (usage rules §19, user rule 2026-10-21; harness: listbox/closing-list-on-phone). Lists in a widget grid, inside a box, and grouped settings lists (§15) keep their ListBox.",
+        "On a phone settings or profile screen, give each group of rows its own inset ListBox with its kicker (Body/Small/Bold, Light) above it, on a Surface-Alt screen: never several kicker groups in one block, nor bare Lists under kickers (usage rules §15; harness: listbox/grouped-on-phone).",
+        "Split long settings into groups: a visible group header per group and one List per group named after it (aria-label or aria-labelledby). The header is a Heading one level below the nearest heading above (h2 on a screen whose h1 is the title), Body/Small/Bold in tone \\"light\\" (Content/Neutral/Light, 3.7:1 — Apple's 3:1 for bold text): a kicker label, not a Strongest title.",
+        "Keep the row title in its Body/Base/Bold (Figma Info-Content Title) on read and unread rows alike. Mark unread with a dot or Badge plus a visually hidden \\"Unread\\" (WCAG 1.3.1); the caption may go Strongest.",
+        "A kicker above a ListBox lines up with the row text: Box paddingX=\\"xl\\" (24px) on desktop, paddingX=\\"lg\\" (20px) on a phone, xs (8px) above the box."
+      ],
+      "dont": [
+        "Don't write a footer action as plain text or a Link: it reads as a caption and has no button target. Don't wrap its Button in a <Stack align=\\"start\\">: it would hug on desktop and tablet too.",
+        "Don't make only the chevron or a trailing button the way to open the row — the whole row is the target.",
+        "Don't put a Toggle or Checkbox on a clickable row: the row click and the switch compete. Make the row flip the switch, or keep the row static (harness: list-item/clickable-row-toggle).",
+        "Don't use Small or text buttons in the trailing slot; trailing actions are Medium icon buttons (harness: list-item/trailing-button-medium).",
+        "Don't mix leading sizes in one list — row heights stop lining up.",
+        "Don't lead a row with a bare icon (leading=\\"icon-…\\" or an <Icon>): it floats beside the title without Figma's 40px leading box. Use a Dock Icon, an Avatar or a thumbnail (harness: list-item/leading-dock-icon).",
+        "Don't put a Main (bordered) Button for See all / Show all in a section head; it is underlined text (a Link).",
+        "Don't pad the rows — no padding on .zen-list-item, no <List inset> (deprecated); inset the List with its container (harness: list-item/inset-not-padding).",
+        "Don't put a list of clickable rows flush against an edge or a clipping scroller: its fill hangs 12px outside the content; leave Padding/Small (12px) or more around it.",
+        "Don't give a static row an onClick just to get hover, and don't mark a static row selected.",
+        "Don't use a list for data users compare across columns.",
+        "Don't hand-build rows (a div with a Text and a Badge or Button); use ListItem so padding, hit area and focus are consistent.",
+        "Don't reuse a ListItem as a single element (a profile header in a Card, a lone clickable line, the only line of a sheet): a lone row outside a List is not list data and renders an <li> with no list. Build it from what it is (harness: list-item/repeated-data-only).",
+        "Don't make a row title a heading, and don't signal unread by weight alone.",
+        "Don't make group labels inside a Menu, Popover, Select or Listbox headings; they are labels.",
+        "Don't box the list that closes a phone page in a ListBox (a Transactions or To-do list under the screen's widgets): it joins the page as an open section (§19).",
+        "Don't put content that is not List-Item rows (a DescriptionList, Toggles, a form) in a ListBox — use a Card. Don't frame a ListBox on Canvas/Default with border or shadow when no condition asks for it, and never give a ListBox on Surface-Alt or a Pale fill a drop shadow (§9).",
+        "Don't give a ListBox a color unless it is theme=\\"pale\\", or surface=\\"alt\\" unless it is default or border: Figma's List-Box has no such variant and the code ignores it (harness: listbox/color-ignored, listbox/surface-ignored)."
+      ],
+      "rules": [
+        "flag/no-emoji-flag",
+        "list-item/inset-not-padding",
+        "listbox/color-ignored",
+        "listbox/surface-ignored",
+        "theme/box-on-canvas",
+        "theme/mixed-elevation",
+        "listbox/on-container-in-overlay",
+        "listbox/footer-action-tertiary",
+        "listbox/grouped-on-phone",
+        "listbox/closing-list-on-phone",
+        "list-item/clickable-row-toggle",
+        "list-item/leading-dock-icon",
+        "list-item/switch-row",
+        "list-item/repeated-data-only",
+        "list-item/trailing-button-medium",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "copy/plural-count",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "table",
+      "title": "Table",
+      "file": "docs/guidelines/table.md",
+      "apiFile": "docs/api/table.json",
+      "figma": "Table/Cell/Header, Table/Cell/Default, Primitives/Table/* (page 1595:2631)",
+      "import": "import { Table, TableText, TableMedia, TableTrend, TableBadges, TableTags, TableActions } from \\"@zen-ds/react\\";",
+      "purpose": "Rows of structured records that users scan, compare, sort and act on.",
+      "use": [
+        "Data with several comparable attributes per record (members, invoices, files).",
+        "Bulk actions on selected rows.",
+        "Sorting by a column.",
+        "Quick corrections of a few fields (stock, owner, status, tags) without leaving the list → editable columns."
+      ],
+      "avoid": [
+        "One or two attributes per item → List Item.",
+        "Layout grids → CSS grid.",
+        "Key/value details of one record → a description list.",
+        "Editing many fields of one record, or edits that need review → a form or Side Panel (use onOpen to get there).",
+        "Long, multi-line cell content (props and their types, signatures, keyboard shortcuts, full descriptions) → SheetTable: a Table's rows stay one line at Table/Cell/Size."
+      ],
+      "props": {
+        "Table": [
+          "ref?: Ref<HTMLDivElement>",
+          "columns: TableColumn<T>[]",
+          "rows?: T[]",
+          "data?: T[] (deprecated)",
+          "getRowId?: (row: T) => string",
+          "aria-label?: string",
+          "caption?: ReactNode",
+          "selectable?: boolean = false",
+          "selectedIds?: string[]",
+          "defaultSelectedIds?: string[]",
+          "onSelectionChange?: (ids: string[]) => void",
+          "editable?: boolean = false",
+          "onCellCommit?: (row: T, columnId: string, value: string|string[]) => void",
+          "bulkActions?: TableBulkAction[]|((selectedIds: string[]) => TableBulkAction[])",
+          "sort?: TableSort|null",
+          "onSortChange?: (sort: TableSort|null) => void",
+          "empty?: ReactNode",
+          "onRowClick?: (row: T) => void",
+          "currentRowId?: string|null",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Give the first column, the row's name, a Solid Avatar, never Subtle: the Table's own avatar cells draw it so, and a cell you write drops background=\\"subtle\\" there; a photo Avatar stays Subtle (Figma has no Photo × Solid) (the user 2026-10-24; harness: table/first-column-avatar-solid).",
+        "Give the first column a Small Dock Icon (32px), with or without a caption: the Table's own dock-icon cells draw it so, and a cell you write takes size=\\"sm\\" there; later columns follow the caption (XSmall alone). An emoji Dock Icon (theme=\\"emoji\\") is Medium in any column: Figma has Emoji only at Medium and Large (the user 2026-10-25; harness: table/first-column-dock-icon-small, table/media-size-by-subtext). A helper component that draws the first column's Avatar or Dock Icon hides it from the harness: the runtime audit (table-lead) checks the rendered cells.",
+        "Name the table (aria-labelledby pointing at its section heading, a caption, or aria-label; harness: table/needs-name).",
+        "Title a table that is its own page section with a Heading/4 h2 right above it; a table inside a widget Card takes the widget title, Heading/Subheading, like every widget title (harness: table/title-heading-4). A table in a Card or ListBox always has that title, or the ListBox header (harness: table/titled-box).",
+        "Right-align numbers and amounts; keep text left.",
+        "Give each row one primary text (bold) and at most one caption.",
+        "A status or priority column of content \\"badge\\" draws its Badges with no icon: render the cell with <TableBadges><Badge leading=\\"icon-flag-03-solid\\"> for priority (a status: its state's icon, or BadgeStatus for a workflow step); on a Zen Studio page give each row's Badge leadingIcon and leading through overrides, \\"Row[id]/priority/Badge\\" (the user 2026-10-24; harness: table/badge-column-icon).",
+        "Put row actions in the last column as Button/Icon-Flat Medium: \`content: \\"actions\\"\` with the column's \`actions\` (no cell function), or TableActions with IconButton appearance=\\"flat\\" level=\\"primary\\" in a \`cell\`; a ⋯ Menu trigger for several (harness: table/actions-flat).",
+        "Give a selectable table its bulk actions through bulkActions: at most 5 actions (icon + label + onClick, grouped by \`group\`) whose labels say how many rows they touch (\\"Archive 3 projects\\"); the Table draws the buttons, adds Clear selection and the count, and moves what doesn't fit into a More menu.",
+        "Show an Empty State row when filters return nothing.",
+        "Make only the fields people routinely correct editable; keep IDs, computed and audit columns read-only.",
+        "Wire onCommit to save, and validate numbers and required text; the error stays in the cell until fixed (harness: table/editor-needs-commit, table/editor-number-validate).",
+        "Right-align number editors like the numbers they edit (harness: table/editor-number-right).",
+        "Use select for closed sets and tags for open sets; lock rows that can't change with edit.disabled.",
+        "Pick people by their faces: give a person column \`content: \\"avatar\\"\` and its mediaField, so its select shows each person's avatar; a custom select editor gives its people options[].photoSrc.",
+        "Give a status or priority column the project's own look with cells: one instance of the project's component set per value (its variant names the value), so cells, the select's options and a changed value all draw the same component — not one Badge override per row. In Zen Studio, put the instance in the cell's slot as in Figma (a Cell selected, then the component from Assets or ⇧I, or a drag onto the cell): the row takes that variant's value and the column takes the set.",
+        "When a cell is editable, its value kind decides the popover: a column of a set's instances (cells) lists that set's values, each drawn as its instance; a person column (content avatar + mediaField) lists people with their avatars (harness: table/person-edit-needs-media); badges list their Badges; ISO days open the DatePicker; lists edit as tags; numbers and text type in place.",
+        "Offer onOpen when the full record of an editable row needs a detail view; a read-only table that opens records uses onRowClick, so the whole row is the click target.",
+        "Let clickable content inside an editable cell (Tag onClick, links, buttons) keep its own action — clicking the cell around it edits. Leave room (padding, gaps) so the edit target stays easy to hit.",
+        "A table that is the page content or a section of it sits straight on the page: no Card, Box or other container and no Surface fill, and it spans the page width with no max: wrap that page in <Container maxWidth=\\"full\\"> (not the default lg 1280). Only a table that is a widget (a dashboard tile with its own title and a few rows beside other widgets) goes in a Card.",
+        "Inside a surface (Card, ChartCard, an Accordion panel, SidePanel, Dialog/ModalForm, BottomSheet, Popover, a Box with a surface or border) the last row has no bottom rule: the surface edge closes the table. The Table drops it by itself; in Figma set the last row's cells to a 0 bottom stroke weight (the colour stays bound). A page table on the canvas keeps its last rule.",
+        "A table that is its own section gets an h2 in Heading/4 directly above it (<Heading level={2} id>), and the Table points to it with aria-labelledby. Use \`caption\` (rendered in Heading/4) only to name a table that already sits under a section heading: a caption is not a heading and is missing from the headings list (harness: table/title-heading-4).",
+        "Build cells from the cell primitives at their Figma sizes: Badge Medium (not Small) in Badge/Trend cells, media sized by Subtext (Avatar XSmall → Small and Icon base → lg and Dock Icon XSmall → Small when a caption is on; the first column's Dock Icon is Small either way, an emoji one Medium) (harness: table/media-size-by-subtext), Avatar/Stack Small for groups."
+      ],
+      "dont": [
+        "Don't make selectable or sortable tables without handlers (harness: table/interaction-needs-handler).",
+        "Don't open a read-only row from a small icon or the hover Open button: use onRowClick (a passive chevron at the end may show that rows open).",
+        "Don't count on long text wrapping: rows stay one line and cut it with an ellipsis, so show the full value on the detail view (onRowClick or onOpen).",
+        "Don't use colour alone for status — use a Badge with text.",
+        "Don't make every cell editable — it turns the table into a spreadsheet and invites accidental edits.",
+        "Don't commit on every keystroke; the editor saves on Enter, Tab, Escape (valid values) or clicking another cell.",
+        "Don't hide the saved result: show the new value immediately and confirm or undo in a Toast when the change is significant.",
+        "Don't title a table with a Body/…/Bold label (it reads as a row label) or with a Text styled Heading/4 (a paragraph, not a heading); use a Heading level 2 in Heading/4."
+      ],
+      "rules": [
+        "table/actions-flat",
+        "table/title-heading-4",
+        "table/bulk-actions-max",
+        "table/first-column-avatar-solid",
+        "table/first-column-dock-icon-small",
+        "table/titled-box",
+        "table/needs-name",
+        "table/reference-in-sheet",
+        "table/interaction-needs-handler",
+        "table/badge-column-icon",
+        "table/media-size-by-subtext",
+        "table/editor-needs-commit",
+        "table/editor-number-right",
+        "table/editor-number-validate",
+        "table/person-edit-needs-media",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "sheet-table",
+      "title": "Sheet Table",
+      "file": "docs/guidelines/sheet-table.md",
+      "apiFile": "docs/api/sheet-table.json",
+      "figma": "Table/Sheet/Cell, .Primitives/Table/Sheet/Code, .Primitives/Table/Sheet/Key over Table/Cell/Header (page ❖ Table 1595:2631, doc frame 17100:7996)",
+      "import": "import { SheetTable, SheetCode, SheetKey, SheetKeys } from \\"@zen-ds/react\\";",
+      "purpose": "Reference rows whose text runs long, read in full: props and their types, API signatures, keyboard shortcuts, token values.",
+      "use": [
+        "A props or API reference: names, type unions and descriptions that wrap.",
+        "Keyboard shortcuts: SheetKeys chips beside what each one does.",
+        "Token or setting references whose values and notes run to several lines."
+      ],
+      "avoid": [
+        "Records people scan, sort, select or open → Table (one-line rows at Table/Cell/Size).",
+        "One or two attributes per item → List Item.",
+        "Key/value details of one record → Description List.",
+        "Paragraphs of prose → Text in the page; a sheet holds rows."
+      ],
+      "props": {
+        "SheetTable": [
+          "ref?: Ref<HTMLDivElement>",
+          "columns: SheetTableColumn<T>[]",
+          "getRowId?: (row: T, index: number) => string = (row, index) => rowIdOf(row, index)",
+          "aria-label?: string",
+          "caption?: ReactNode",
+          "minWidth?: string",
+          "empty?: ReactNode",
+          "className?: string"
+        ],
+        "SheetCode": [
+          "ref?: Ref<HTMLElement>",
+          "children: ReactNode"
+        ],
+        "SheetKey": [
+          "ref?: Ref<HTMLElement>",
+          "children: ReactNode"
+        ],
+        "SheetKeys": [
+          "ref?: Ref<HTMLSpanElement>",
+          "value: string"
+        ]
+      },
+      "do": [
+        "Name the sheet (aria-labelledby pointing at its section heading, a caption, or aria-label; harness: sheet-table/needs-name).",
+        "Write code values with SheetCode and shortcuts with SheetKeys, so a type or a key reads as code, not prose.",
+        "Give a sheet with several code columns a minWidth (about 680px for four), so a phone scrolls it sideways instead of breaking every word."
+      ],
+      "dont": [
+        "Don't use a SheetTable for data people act on: it has no sorting, selection or row clicks; that is a Table.",
+        "Don't cut long text in a reference with a Table's ellipsis: the reader needs the whole type or description.",
+        "Don't write keys as plain text (\\"Shift+Tab\\"): SheetKeys draws each key as a chip."
+      ],
+      "rules": [
+        "sheet-table/needs-name",
+        "table/reference-in-sheet",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "kanban",
+      "title": "Kanban",
+      "file": "docs/guidelines/kanban.md",
+      "apiFile": "docs/api/kanban.json",
+      "figma": "Kanban, Kanban-Column, Kanban-Card, .Primitives/Kanban/Priority (page ❖ Kanban 17822:19641)",
+      "import": "import { Kanban, KanbanColumn, KanbanCard } from \\"@zen-ds/react\\";",
+      "purpose": "Work as cards in columns, one column per step of a workflow, that people move from step to step.",
+      "use": [
+        "A team's task board: To Do, In Progress, In Review, Done (Blocked and Cancelled when the work can stop).",
+        "Any pipeline whose items move through a few fixed stages: hiring candidates, content from draft to published, support tickets.",
+        "A read-only snapshot of a board (KanbanColumn + KanbanCard without a Kanban)."
+      ],
+      "avoid": [
+        "Many items compared by their fields (dates, owners, numbers) → Table: a board shows where things are, not how they compare.",
+        "Steps of one task in order → Stepper.",
+        "Items on a timeline → Timeline (Gantt) or Calendar.",
+        "One item's status → BadgeStatus."
+      ],
+      "props": {
+        "Kanban": [
+          "ref?: Ref<HTMLDivElement>",
+          "onValueChange?: (cards: T[], move: KanbanMove<T>) => void",
+          "renderCard: (card: T, context: KanbanRenderContext) => ReactNode",
+          "getCardLabel?: (card: T) => string",
+          "onAdd?: (column: string) => void",
+          "addLabel?: string",
+          "emptyText?: ReactNode",
+          "headingLevel?: 2|3|4|5|6 = 3",
+          "aria-label?: string",
+          "className?: string"
+        ],
+        "KanbanColumn": [
+          "ref?: Ref<HTMLDivElement>",
+          "status?: to-do|in-progress|in-review|done|blocked|cancelled = to-do",
+          "title?: ReactNode",
+          "count?: number|false",
+          "headingLevel?: 2|3|4|5|6 = 3",
+          "onAdd?: () => void",
+          "addLabel?: string",
+          "emptyText?: ReactNode",
+          "dropTarget?: boolean = false",
+          "children?: ReactNode",
+          "className?: string"
+        ],
+        "KanbanCard": [
+          "ref?: Ref<HTMLDivElement>",
+          "title: ReactNode",
+          "labels?: ReactNode",
+          "project?: ReactNode",
+          "projectIcon?: IconName|ReactNode = icon-folder-line",
+          "priority?: urgent|high|medium|low",
+          "assignees?: AvatarStackProps[items]",
+          "assigneesMax?: number = 4",
+          "menu?: MenuEntry[]|ReactNode",
+          "menuLabel?: string",
+          "flat?: boolean = false",
+          "state?: default|dragging|placeholder",
+          "children?: ReactNode",
+          "className?: string"
+        ]
+      },
+      "do": [
+        "Name each column by its step and pick the status that matches it, so the colour and ring say how far the work is.",
+        "Give every card's menu the board's moveItems, so a card can move without dragging (harness: kanban/move-items).",
+        "Keep a card to what people scan: the title, two or three labels, then project, priority and assignees in the footer.",
+        "Give the board a name when a page holds more than one (aria-label: \\"Sprint 14 board\\")."
+      ],
+      "dont": [
+        "Don't colour columns for decoration: Done is green and Blocked red because of what they mean.",
+        "Don't put buttons or long descriptions in the card body: open the task in a Side Panel instead.",
+        "Don't let renderCard return anything but a KanbanCard: the board names, moves and announces cards through it."
+      ],
+      "rules": [
+        "kanban/move-items",
+        "kanban/controlled-needs-handler",
+        "kanban/render-card",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "rating",
+      "title": "Rating",
+      "file": "docs/guidelines/rating.md",
+      "apiFile": "docs/api/rating.json",
+      "figma": "Rating/Star, Rating-Display, Rating/Opinion-Scale, Rating/NPS-Scale (page 1536:355)",
+      "import": "import { Rating, RatingDisplay, OpinionScale, NpsScale } from \\"@zen-ds/react\\";",
+      "purpose": "Collect or show a quick quality judgement: stars, an emoji opinion, or an NPS score.",
+      "use": [
+        "Rating (input) for reviews and quick feedback on an item.",
+        "RatingDisplay for read-only averages (fractions allowed).",
+        "OpinionScale for a feeling about an experience (2, 3 or 5 emoji).",
+        "NpsScale for the standard 0–10 (or 0–5) recommendation question."
+      ],
+      "avoid": [
+        "Precise scores or percentages → a number field or Slider.",
+        "Binary choices → Toggle or two buttons.",
+        "Voting / liking → a toggle button."
+      ],
+      "props": {
+        "Rating": [
+          "value?: number",
+          "defaultValue?: number = 0",
+          "onValueChange?: (value: number) => void",
+          "onChange?: (value: number) => void (deprecated)",
+          "max?: number = 5",
+          "size?: xs|sm|md|lg|xl|xsmall|small|medium|large|xlarge = md",
+          "theme?: default|neutral|accent = default",
+          "aria-label?: string",
+          "name?: string",
+          "disabled?: boolean = false",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "RatingDisplay": [
+          "value: number",
+          "max?: number = 5",
+          "size?: xs|sm|md|lg|xl|xsmall|small|medium|large|xlarge = md",
+          "theme?: default|neutral|accent = default",
+          "label?: string",
+          "className?: string",
+          "ref?: Ref<HTMLSpanElement>"
+        ],
+        "OpinionScale": [
+          "scale?: 2|3|5 = 5",
+          "value?: OpinionEmotion|null",
+          "onValueChange?: (value: OpinionEmotion) => void",
+          "onChange?: (value: OpinionEmotion) => void (deprecated)",
+          "labels?: Partial<Record<OpinionEmotion, ReactNode>>",
+          "aria-label?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "NpsScale": [
+          "scale?: 5|10 = 10",
+          "value?: number|null",
+          "onValueChange?: (value: number) => void",
+          "onChange?: (value: number) => void (deprecated)",
+          "lowLabel?: ReactNode",
+          "highLabel?: ReactNode",
+          "aria-label?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Ask one clear question as the aria-label and visible heading (harness: rating/needs-name).",
+        "Show the meaning of the current star value in words (\\"Great\\").",
+        "Use RatingDisplay with the review count next to it; never show an average without its sample size.",
+        "Follow a low score with an optional \\"what went wrong?\\" field.",
+        "OpinionScale: keep custom labels to one or two short words. Longer text is clamped to two lines with an ellipsis, and the full text still names the radio.",
+        "NpsScale: keep scale={10} for NPS: the detractor/passive/promoter split needs all 11 points. Under 264px of width it wraps into two rows (0–5 over 6–10) with the low label above 0 and the high label under 10, so don't switch to scale={5} to save space."
+      ],
+      "dont": [
+        "Don't use the star input to display an average — use RatingDisplay.",
+        "Don't make a rating required before users can continue unless it's the task.",
+        "Don't mix scales on one screen (stars and NPS for the same question)."
+      ],
+      "rules": [
+        "rating/needs-name",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "color-selector",
+      "title": "Color Selector",
+      "file": "docs/guidelines/color-selector.md",
+      "apiFile": "docs/api/color-selector.json",
+      "figma": "Color-Selector (page 373:97188)",
+      "import": "import { ColorSelector } from \\"@zen-ds/react\\";",
+      "purpose": "Pick one colour from a small curated set of swatches.",
+      "use": [
+        "Labels, tags, calendar events and chart series colours.",
+        "Brand or theme accent choices in settings."
+      ],
+      "avoid": [
+        "Free colour input (any hex) → ColorField (it opens ColorPicker).",
+        "Status that must mean something → a semantic Badge theme, chosen by the system."
+      ],
+      "props": {
+        "ColorSelector": [
+          "colors: ColorOption[]",
+          "value?: string",
+          "onValueChange?: (value: string) => void",
+          "onChange?: (value: string) => void (deprecated)",
+          "aria-label?: string",
+          "name?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Name the group (harness: rating/needs-name) and give every swatch a colour name.",
+        "Use token colours so swatches follow light/dark mode.",
+        "Keep 5–12 swatches; order them by hue.",
+        "Preview the effect of the colour next to the selector."
+      ],
+      "dont": [
+        "Don't rely on colour alone to convey meaning; the name is announced and shown on hover.",
+        "Don't use a light swatch without contrast=\\"dark\\" — the white check disappears.",
+        "Don't pass raw hex/rgb swatch values; use var(--zen-color-background-support-<hue>-solid) and map the value back to your id (harness: color-selector/token-values)."
+      ],
+      "rules": [
+        "rating/needs-name",
+        "color-selector/token-values",
+        "api/deprecated-prop",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "color-picker",
+      "title": "Color Picker",
+      "file": "docs/guidelines/color-picker.md",
+      "apiFile": "docs/api/color-picker.json",
+      "figma": "Input/Color-Field, Color-Picker, .Primitives/Input/Color-Swatch (page 373:97258)",
+      "import": "import { ColorPicker, ColorField, ColorSwatch } from \\"@zen-ds/react\\";",
+      "purpose": "Pick or type any colour. ColorField is the Input field (a swatch and the hex) that opens ColorPicker under it; ColorPicker is the panel itself (the saturation × brightness area, the hue, a Format select with its channels, saved colours), inline by default; ColorSwatch is the colour chip that shows a value.",
+      "use": [
+        "Brand, theme, chart or shadow colours where any value is allowed (ColorField in a form or settings).",
+        "A property panel or inspector: ColorField layout=\\"inline\\" (the label inside the field, the swatch after the hex).",
+        "An always-open picker in a panel: an inline ColorPicker; under your own trigger pass open, onOpenChange and anchorRef.",
+        "Showing a colour value next to its name (a legend, a table cell): ColorSwatch with an aria-label."
+      ],
+      "avoid": [
+        "A small curated set (labels, tags, series) → ColorSelector.",
+        "A colour that must mean something (status) → a semantic Badge theme chosen by the system.",
+        "Picking a Zen token for a component → its theme or color prop, not a free colour."
+      ],
+      "props": {
+        "ColorPicker": [
+          "value?: string",
+          "defaultValue?: string = #000000",
+          "onValueChange?: (value: string) => void",
+          "format?: hex|rgb|hsl|hsb",
+          "defaultFormat?: hex|rgb|hsl|hsb = hex",
+          "onFormatChange?: (format: ColorFormat) => void",
+          "savedColors?: string[] = []",
+          "open?: boolean = true",
+          "onOpenChange?: (open: boolean) => void",
+          "onClose?: () => void",
+          "anchorRef?: RefObject<HTMLElement|null>",
+          "aria-label?: string",
+          "aria-labelledby?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ColorField": [
+          "value?: string",
+          "defaultValue?: string",
+          "onValueChange?: (value: string) => void",
+          "colorPicker?: boolean = true",
+          "pickerFormat?: hex|rgb|hsl|hsb",
+          "savedColors?: string[]",
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "labelOptional?: boolean",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "helpTheme?: neutral|negative|warning|positive",
+          "helpIcon?: boolean",
+          "characterLimit?: ReactNode|true",
+          "error?: ReactNode",
+          "errorMessage?: ReactNode (deprecated)",
+          "state?: default|hover|focused|typing|inputted|read-only|disabled|inputted-error|blank-error|error",
+          "trailing?: IconName|ReactNode",
+          "layout?: stacked|inline",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLInputElement>"
+        ],
+        "ColorSwatch": [
+          "color: string",
+          "size?: sm|md|lg|small|medium|large = md",
+          "aria-label?: string",
+          "ref?: Ref<HTMLSpanElement>"
+        ]
+      },
+      "do": [
+        "Give ColorField a label that names what the colour is for (\\"Brand colour\\"), not \\"Colour\\".",
+        "Keep the picker's saved colours to the palette people reuse (the brand, the last picks), 6 at most so they fit one row.",
+        "Pass hex values (\\"#1F6FEB\\") to value and savedColors; store the hex the field returns."
+      ],
+      "dont": [
+        "Don't use ColorField to pick a status or a Zen token: those come from the system (harness: color-picker/hex-value).",
+        "Don't pass a CSS colour name, rgb() or a token as ColorField or ColorPicker value: the field shows and returns a hex (harness: color-picker/hex-value).",
+        "Don't place a ColorSwatch as the only cue of meaning; name it or show the value beside it."
+      ],
+      "rules": [
+        "input/needs-label",
+        "input/placeholder-not-label",
+        "color-picker/hex-value",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "metric",
+      "title": "Metric Widget",
+      "file": "docs/guidelines/metric.md",
+      "apiFile": "docs/api/metric.json",
+      "figma": "Metric-Card (Type: KPI · Sparkline · Spark-Bars · Goal-Progress · Comparison · Category-Bar · Hero · Tile), Primitives/Metric/Metric-Inline/*, Primitives/Metric/Metric-Tile, .Primitives/Metrics/Metric-Trend (page 595:54968)",
+      "import": "import { Metric, MetricCard, MetricTrend } from \\"@zen-ds/react\\";",
+      "purpose": "Show one key number with its label, an identifying icon and how it changed; a MetricCard type adds the small picture behind it (a trend line, recent bars, a goal, a split or a comparison).",
+      "use": [
+        "Dashboard KPI tiles (MetricCard).",
+        "Summary rows above tables or charts (Metric Small/Medium inline).",
+        "A single highlighted figure in a card or panel.",
+        "A KPI and the shape of its last periods → MetricCard type=\\"sparkline\\" (a line) or \\"spark-bars\\" (bars, the current one highlighted).",
+        "A number toward its goal → MetricCard type=\\"goal-progress\\".",
+        "Two to four related numbers under one title (invoiced, collected, overdue) → MetricCard type=\\"comparison\\".",
+        "A total and its 2–7 parts → MetricCard type=\\"category-bar\\".",
+        "The one number a dashboard leads with → MetricCard type=\\"hero\\" (Brand Pale; theme=\\"solid\\" for the dark widget) with a footer button.",
+        "Phone stat tiles two-up (size medium) or three-up (size small) → MetricCard type=\\"tile\\": the title, number and trend over the Dock-Icon; on a Solid card its content follows the fill."
+      ],
+      "avoid": [
+        "A series people read point by point (axes, a value per period) → LineChart or BarChart in a ChartCard; a sparkline only shows the shape.",
+        "Many comparable numbers → Table.",
+        "Progress of a task, an upload or a quota → ProgressBar.",
+        "More than 7 parts of a total → DonutChart, BarList or a Table.",
+        "More than one hero in a row → one hero, the rest plain MetricCards."
+      ],
+      "props": {
+        "Metric": [
+          "label: ReactNode",
+          "value: ReactNode",
+          "trend?: MetricTrendValue",
+          "icon?: IconName|false = icon-home-02-solid",
+          "iconTheme?: DockIconTheme = neutral",
+          "iconBackground?: solid|subtle = subtle",
+          "iconEmoji?: ReactNode",
+          "size?: xs|sm|md|lg|xl|xsmall|small|medium|large|xlarge = xl",
+          "variant?: icon-highlight|title-highlight = icon-highlight",
+          "action?: ReactNode",
+          "iconSize?: md|lg|medium|large",
+          "custom?: ReactNode",
+          "metricColor?: boolean|string = false",
+          "counter?: ReactNode",
+          "labelIcon?: IconName|ReactNode",
+          "hint?: ReactNode",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "MetricCard": [
+          "variant?: icon-highlight|title-highlight = title-highlight",
+          "value?: ReactNode",
+          "theme?: shadow|default|pale|border|flat-border|on-container|solid|subtle|semi-pale",
+          "color?: neutral|brand|cyan|violet|green|yellow|orange|blue|purple|accent",
+          "surface?: default|alt",
+          "subAction?: CardSubAction|ReactNode",
+          "spacing?: md|sm|xs|medium|small|xsmall",
+          "ref?: Ref<HTMLDivElement>",
+          "type?: kpi|sparkline|spark-bars|goal-progress|comparison|category-bar|hero|tile = kpi",
+          "seriesLabel?: string",
+          "goal?: MetricGoal",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "footer?: ReactNode",
+          "headingLevel?: 2|3|4 = 3",
+          "animate?: boolean = true",
+          "span?: Responsive<number|full>",
+          "rowSpan?: Responsive<number>",
+          "label: ReactNode",
+          "trend?: MetricTrendValue",
+          "icon?: IconName|false",
+          "iconTheme?: DockIconTheme",
+          "iconBackground?: solid|subtle",
+          "iconEmoji?: ReactNode",
+          "size?: xs|sm|md|lg|xl|xsmall|small|medium|large|xlarge",
+          "action?: ReactNode",
+          "iconSize?: md|lg|medium|large",
+          "custom?: ReactNode",
+          "metricColor?: boolean|string",
+          "counter?: ReactNode",
+          "labelIcon?: IconName|ReactNode",
+          "hint?: ReactNode",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "MetricTrend": [
+          "trend?: positive|negative|normal = normal",
+          "content?: default|inverse|on-color",
+          "subLabel?: ReactNode",
+          "children: ReactNode",
+          "ref?: Ref<HTMLSpanElement>"
+        ]
+      },
+      "do": [
+        "Format the value with units and separators (harness: metric/formatted-value).",
+        "Give a status MetricCard a solid Dock Icon in the colour of what it counts: total accent, in progress blue, overdue red, done green (the user 2026-10-24). Generated screens do this; the designer may change it, and no harness rule checks it (the user 2026-10-25).",
+        "Give a typed MetricCard the data its type draws: series, goal, comparison or categories (harness: metric/type-data).",
+        "Pass categories largest first and keep them to 2–7 (harness: metric/category-count).",
+        "Pass format so the series summary, the goal's label and the category amounts read like the number (\\"$105.7K\\", \\"1,284 h\\").",
+        "Put only the change in trend.label (\\"9%\\"; a sign that agrees with the arrow is left out, one that disagrees stays) and what it is measured against in trend.subLabel (\\"vs. last month\\", \\"invoice\\").",
+        "Use the same size for metrics in one row; one hero metric at most.",
+        "Pair a worrying trend with guidance (Inline Message) or a link to details.",
+        "Colour-code metrics by category with the Dock-Icon theme (Revenue green, Users blue…) and keep that mapping across the product.",
+        "Use a Solid Dock-Icon only for the one metric that should lead (a goal, or an error that needs action)."
+      ],
+      "dont": [
+        "Don't colour the number itself to show good/bad — the trend badge carries it.",
+        "Don't write the comparison into the trend's label (\\"+12% vs. last month\\"): the badge holds the change, subLabel the words beside it (Figma Metric-Trend since 2026-10-26).",
+        "Don't leave a status card's Dock Icon (total, in progress, overdue, done) at the default Neutral Subtle.",
+        "Don't show more than ~4 KPI cards in a row; group or prioritise.",
+        "Don't round away meaningful precision in finance values.",
+        "Don't give every tile a different colour for decoration, or rely on the icon colour alone for good/bad; the trend badge carries the status."
+      ],
+      "rules": [
+        "card/color-ignored",
+        "card/solid-color",
+        "card/pale-on-canvas-default",
+        "theme/box-on-canvas",
+        "theme/mixed-elevation",
+        "card/spacing-by-count",
+        "metric/formatted-value",
+        "metric/type-data",
+        "metric/category-count",
+        "api/overrides-studio-only",
+        "icon/unknown-name",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "uploader",
+      "title": "Uploader",
+      "file": "docs/guidelines/uploader.md",
+      "apiFile": "docs/api/uploader.json",
+      "figma": "Uploader/File-Upload, Primitives/Uploader/DragDrop-Field, Primitives/Uploader/File-Item (page 1581:17515)",
+      "import": "import { FileUpload, UploaderFileItem } from \\"@zen-ds/react\\";",
+      "purpose": "Let users add files by dropping or browsing, then track each file's upload.",
+      "use": [
+        "Attachments, documents and media in forms (Drag & Drop).",
+        "A single avatar or logo (Browse Button + photo thumbnail, Replaceable)."
+      ],
+      "avoid": [
+        "Pasting a link → InputField.",
+        "Choosing from files already uploaded → a list or media picker."
+      ],
+      "props": {
+        "FileUpload": [
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "error?: ReactNode",
+          "type?: dropzone|button = dropzone",
+          "buttonSize?: 2xs|xs|sm|md|lg|xl|2xsmall|xsmall|small|medium|large|xlarge = sm",
+          "text?: ReactNode",
+          "caption?: ReactNode",
+          "accept?: string",
+          "multiple?: boolean = false",
+          "onFilesAdd?: (files: File[]) => void",
+          "files?: UploaderFile[] = []",
+          "thumbnail?: UploaderFileItemProps[thumbnail]",
+          "onRemove?: (file: UploaderFile) => void",
+          "onReplace?: (file: UploaderFile) => void",
+          "onRetry?: (file: UploaderFile) => void",
+          "buttonLabel?: ReactNode",
+          "extended?: boolean = true",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "UploaderFileItem": [
+          "file: UploaderFile",
+          "thumbnail?: none|file|photo",
+          "theme?: default|overlay = default",
+          "onRemove?: (file: UploaderFile) => void",
+          "onReplace?: (file: UploaderFile) => void",
+          "onRetry?: (file: UploaderFile) => void",
+          "ref?: Ref<HTMLLIElement>"
+        ]
+      },
+      "do": [
+        "State allowed types and the size limit before upload (harness: uploader/accept-caption).",
+        "Label the field (harness: uploader/needs-label).",
+        "Show progress and time left; let users cancel an upload.",
+        "Explain rejected files on the item and offer Retry.",
+        "Use Replaceable for single-file fields such as an avatar.",
+        "For a single file, let the File-Item take the field's place: omit onReplace to re-open the picker, or pass one that really replaces the file.",
+        "Use extended={false} (48px row) where vertical space is tight, e.g. inside a table row or a dense form."
+      ],
+      "dont": [
+        "Don't reject files silently.",
+        "Don't hide the browse option — the drop zone is also a button.",
+        "Don't upload before the user confirms when files are sensitive.",
+        "Don't pass a no-op onReplace (() => {}) — the Replace action would do nothing; omit it so Replace re-opens the picker (harness: uploader/no-noop-replace)."
+      ],
+      "rules": [
+        "uploader/needs-label",
+        "uploader/accept-caption",
+        "uploader/no-noop-replace",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "side-panel",
+      "title": "Side Panel",
+      "file": "docs/guidelines/side-panel.md",
+      "apiFile": "docs/api/side-panel.json",
+      "figma": "Side-Panel (page 1573:2884)",
+      "import": "import { SidePanel } from \\"@zen-ds/react\\";",
+      "purpose": "Show details, filters or an edit form next to the page without leaving it.",
+      "use": [
+        "Record details from a list or table row (Modal).",
+        "Many filters at once (Modal, Small).",
+        "A persistent inspector beside a canvas (Standard)."
+      ],
+      "avoid": [
+        "Destructive or blocking confirmations → Dialog.",
+        "Short messages → Toast / Inline Message.",
+        "Long multi-step flows → a page or ModalForm."
+      ],
+      "props": {
+        "SidePanel": [
+          "open?: boolean",
+          "isOpen?: boolean (deprecated)",
+          "onOpenChange?: (open: boolean) => void",
+          "onClose?: () => void",
+          "title: ReactNode",
+          "headingLevel?: 1|2|3 = 2",
+          "description?: ReactNode",
+          "headerContent?: ReactNode",
+          "top?: ReactNode",
+          "onBack?: () => void",
+          "backLabel?: string",
+          "type?: standard|modal = standard",
+          "size?: default|small = default",
+          "icon?: IconName|ReactElement (deprecated)",
+          "children?: ReactNode",
+          "primaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "secondaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "dismissible?: boolean = true",
+          "closeLabel?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "Open it from the thing it describes and return focus there on close.",
+        "Use Modal when the page behind must pause; Standard when users keep working alongside it.",
+        "Keep one primary action; put Cancel as the secondary.",
+        "Keep contents to one column of fields or a list.",
+        "Overlays portal through ZenPortal: when light/dark and the other modes are set on an inner element instead of <html>, wrap the app in <ZenPortalProvider container={el}> with an element inside that scope, so Modal, Dialog and Side Panel follow the mode."
+      ],
+      "dont": [
+        "Don't use a side panel for destructive confirmations (harness: side-panel/not-for-confirmations).",
+        "Don't stack side panels or open a Dialog from one unless it confirms a destructive step.",
+        "Don't hide the close control."
+      ],
+      "rules": [
+        "side-panel/not-for-confirmations",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "icon/unknown-name",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "borders",
+      "title": "Container borders (Subtle vs Pale)",
+      "file": "docs/guidelines/borders.md",
+      "figma": "Color/Border/Neutral — Subtle (actionable) · Pale (non-actionable)",
+      "import": "/* tokens */ var(--zen-color-border-neutral-subtle-default) · var(--zen-color-border-neutral-pale-default)",
+      "purpose": "Pick the border of a closed container (a stroke or ring enclosing a box on all sides) by whether the box can be acted on: Subtle for actionable, Pale for non-actionable. Dashed strokes are always at least Subtle.",
+      "use": [
+        "Subtle: closed boxes the user clicks, taps, focuses, types into, drags or selects — buttons, chips, tags, segmented items, checkbox/radio marks, every form field (Read-only included), clickable cards and rows, drop zones.",
+        "Pale: closed boxes that only group or frame content — static cards, panels, surfaces, callout frames, preview wells, non-clickable logo or info tiles.",
+        "Subtle for every dashed line or stroke — dashed dividers, dashed empty states and drop zones, the Read-only field's dash — even on a static box (a dash has less ink, so Pale is too faint)."
+      ],
+      "avoid": [
+        "Solid lines and single edges — toolbar separators, row rules, the Tab baseline, the Sidebar tree-line, a section border-top, the Accordion Divider rule: not covered by the container rule, follow Figma (Subtle or Pale). A Divider defaults to Pale; Medium (Subtle) and High (Solid) only when the design calls for more.",
+        "Strokes around media — avatars, photos, visuals, illustrations, graphics, thumbnails: not covered (Subtle allowed).",
+        "Component border tokens (Button-Tertiary, Chip-Secondary, Tag, Checkbox, Radio-Button, Segmented-Item) — use them instead of raw Neutral tokens."
+      ],
+      "do": [
+        "Decide in four questions: is it dashed? → Subtle. Is it a solid line, a single edge or a media stroke? → not covered (a divider defaults to Pale). Does the box itself handle click/change/focus/drag or is it a form control? → Subtle. Otherwise → Pale.",
+        "Keep a static box Pale even when it holds actionable children; the children bring their own Subtle borders.",
+        "Give actionable borders their hover/pressed steps (…-subtle-hover / -pressed)."
+      ],
+      "dont": [
+        "Don't frame a static box with Subtle — it falsely signals interactivity.",
+        "Don't frame a box the user can act on with Pale — it reads as disabled or static.",
+        "Don't give a Pale container border hover or pressed feedback.",
+        "Don't draw a dashed line or stroke with Pale or a raw colour.",
+        "Don't pick the token by how strong you want the line to look.",
+        "Don't hard-code a border colour in component CSS; use tokens (harness: color/token-only)."
+      ],
+      "rules": [
+        "border/subtle-static-box",
+        "border/pale-actionable-box",
+        "border/dashed-is-subtle",
+        "color/token-only"
+      ]
+    },
+    {
+      "slug": "background-layers",
+      "title": "Background layers (Canvas → Popover)",
+      "file": "docs/guidelines/background-layers.md",
+      "figma": "Color/Background — Canvas · Surface · Container · Popover",
+      "import": "/* tokens */ var(--zen-color-background-canvas-default|alt|flat) · var(--zen-color-background-surface-default|alt|flat) · var(--zen-color-background-container) · var(--zen-color-background-popover-default)",
+      "purpose": "Every background sits on one of five layers, bottom to top: 1 Canvas (the page) · 2 Surface (containers on the page) · 3 other colours (component fills: subtle, solid, support) · 4 Container (Modal and Bottom-Sheet) · 5 Popover (floating overlays). Pick the token by the layer the box lives on, never by how it looks.",
+      "use": [
+        "Canvas — always the bottom layer: the page colour of the design. canvas-default is the norm; canvas-alt is for designs that want a white page.",
+        "Surface — cards and containers placed on the Canvas. Choose surface-default or surface-alt to suit the style of the page (e.g. white cards on a canvas-default page; a softer surface-alt on a canvas-alt page). Canvas-alt and surface-default are the same colour, so a surface-default box on a canvas-alt page always gets a border (§11).",
+        "Canvas-flat + Surface-flat — for flat designs: top and bottom navigation containers on a canvas-flat page use surface-flat, so the bar and the page read as one seamless surface in both light and dark mode.",
+        "Other colours — component fills (Neutral/Subtle, Support/*, Solid, states) sit on Surface or Canvas.",
+        "Container — only Modal/Dialog, Modal/Forms and Bottom-Sheet panels.",
+        "Popover — the top layer: popovers, menus, dropdowns, tooltips, date pickers, flyouts, toasts."
+      ],
+      "avoid": [
+        "Painting a component with Canvas — Canvas is the page, components start at Surface.",
+        "Using Container for an in-page card, or Popover for an in-flow panel — both belong to floating layers."
+      ],
+      "do": [
+        "On a canvas-alt (white) page, frame every surface-default card or panel with a closed border — 0 0 0 1px Border/Neutral/Pale when static, Subtle when actionable — or switch it to surface-alt (§11).",
+        "Keep Subtle, Pale and Surface-Alt surfaces flat: separate them with a 0 0 0 1px ring or an inset effect, never a drop shadow (§9); guard component shadows with var(<background token>-shadow-off, <shadow>).",
+        "Start every page with Canvas; choose default (most designs) or alt (white page).",
+        "Place cards on the page with Surface; match default/alt to the page style.",
+        "When nothing picks the pairing (examples, a page with no Sidebar), use Canvas/Default with flat Surface/Default boxes — no border, no shadow (Card and MetricCard theme=\\"flat\\", ChartCard, ListBox); border or shadow only when a condition asks for it (usage rules §16).",
+        "On a canvas-flat page, give top and bottom navigation surface-flat so both modes stay seamless.",
+        "Only raise a box to Container or Popover when it actually floats above the page (modal, sheet, overlay).",
+        "Give an item with no fill at rest (Flat: list and tree rows, menu options, icon targets) the Flat state ramp: Background/<role>/Flat/Hover and Flat/Pressed; Active/Neutral/Subtle when selected, and Subtle/Hover only on a selected row."
+      ],
+      "dont": [
+        "Don't hover or press a Flat item with Subtle, Surface or Solid state fills: Neutral/Subtle/Hover is darker than the selected fill (Active/Neutral/Subtle), so the hovered row reads as the selected one (style-guard: color/flat-state).",
+        "Don't put a surface-default box on a canvas-alt page without a border — they are the same colour, and a shadow alone does not separate them (harness: layer/surface-on-canvas-alt-border).",
+        "Don't cast a drop shadow from a Subtle, Pale or Surface-Alt background, even where Figma pairs one with Shadow/Action/* (harness: surface/no-shadow-on-tinted).",
+        "Don't paint a card, panel or component with a Canvas token (harness: layer/canvas-is-page).",
+        "Don't give the page (:root/html/body) a Surface or other token (harness: layer/root-is-canvas).",
+        "Don't use surface-flat for cards; it is for navigation on a flat page (harness: layer/surface-flat-is-navigation).",
+        "Don't use Background/Container outside Modal and Bottom-Sheet (harness: layer/container-is-modal).",
+        "Don't use Background/Popover for in-flow content (harness: layer/popover-is-overlay)."
+      ],
+      "rules": [
+        "theme/mode-override",
+        "theme/navigation-surface",
+        "layer/root-is-canvas",
+        "layer/canvas-is-page",
+        "layer/surface-flat-is-navigation",
+        "surface/no-shadow-on-tinted",
+        "layer/surface-on-canvas-alt-border",
+        "layer/container-is-modal",
+        "layer/popover-is-overlay"
+      ]
+    },
+    {
+      "slug": "content-colors",
+      "title": "Content colours (text & icons)",
+      "file": "docs/guidelines/content-colors.md",
+      "figma": "Color/Content/* — Strongest · Base · Light",
+      "import": "/* tokens */ var(--zen-color-content-<family>-<strongest|base|light>)",
+      "purpose": "Text and icon colours share the Color/Content tokens, but the level depends on the family: neutral families map Strongest/Base/Light to the Primary/Secondary/Tertiary text roles; colour families use Strongest/Base for normal text on Subtle backgrounds and Light only for highlights; the Lights group (colours referencing Sky, Mint, Yellow or Zen) never uses Light for text.",
+      "use": [
+        "Neutral families — Neutral, Inverse, On-Black-Overlay, On-White-Overlay: Strongest = Primary (titles and headings, always; values and numbers; main content; primary icons); Base = Secondary, only for long paragraph text (body copy, a Dialog's or Side Panel's description) and secondary icons; Light = Tertiary (Caption text, a heading's Subtext, field / term / metric labels, meta lines, helper text, timestamps, kickers, quiet icons). The user 2026-10-26: \\"tiêu đề luôn là strong\\", \\"Subtext của heading cũng nên là light. Chỉ có paragraph chữ dài mới là base\\". Text in a Caption style is always its family's Light, and so is a metric's label (the user 2026-10-26; harness text/caption-light, runtime audit text-tone, Figma audit text/caption-light): Neutral/Light on a surface, Inverse or On-*-Overlay Light on dark or imagery, a colour's Light for an error; on a Solid or Subtle fill it follows the fill, the Lights group takes Base, and a Caption that is its item's main value, standing alone (a slot's time, an option's word, a name under its avatar), keeps its tone.",
+        "Colour families — Accent, Info, Positive, Negative, Warning and every Support/* colour: Strongest and Base are regular text, the Primary and Secondary levels, placed on that colour's Subtle background (subtle Badge, Tag, Alert, callout).",
+        "Colour Light, sparingly: short text or icons that must stand out — status icons, help or error text under a field, a condition (\\"Not delivered\\", \\"Expires in 5 days\\"), a positive or negative delta, a highlighted keyword. Only the Lights group never takes Light for text.",
+        "Lights group — every family whose tokens reference the Sky, Mint, Yellow or Zen scales (similar low contrast); today Accent (Zen), Warning (Yellow) and Support/Yellow: text is Base at most (Strongest or Base); Light is only for icons. The harness derives the group from tokens.css."
+      ],
+      "avoid": [
+        "Text on a Solid colour background → Content/On-Colors (or On-Brights on Lights-group solids), not a Content/<colour> level.",
+        "Text and icons on Background/White/Solid (a white that stays white in Dark mode: the white Tooltip, white overlay Buttons and Nav-Actions, On-Color Badge and Dock-Icon) → Content/On-White-Overlay/* (harness: content/on-white-solid; Figma audit: theme/on-white-solid), never Neutral or Inverse (they turn light in Dark mode) and never a raw black.",
+        "Disabled and placeholder text → Content/Disabled and Content/Placeholder (or the overlay/inverse equivalents).",
+        "Links → Content/Hyperlink/*."
+      ],
+      "do": [
+        "Pick the family first (neutral vs colour), then the level by role: Primary → Strongest, Secondary → Base, Tertiary (neutral only) → Light.",
+        "Keep titles and headings at Strongest, always (a colour family's Strongest for a coloured title, Negative/Strongest for an error step); a kicker — a list group header in Body/Small/Bold, an All-Caps table column title — takes Light (harness text/title-strongest, content/title-is-strongest).",
+        "Set a heading's Subtext (subtitle, subheading, capline, a PageHeader description) in Light; keep Base for long paragraphs only (harness text/subtext-light).",
+        "On a colour's Subtle background, set the text to Strongest (title) or Base (body) of the same colour and the icon to Light.",
+        "Use colour Light sparingly for the one thing that must pop (status icon, delta, inline hint).",
+        "In Lights-group components (Warning Badge/Alert, Accent text), keep the text at Base or Strongest and put the Light level on the icon only."
+      ],
+      "dont": [
+        "Don't use Light for Lights-group text (Accent/Zen, Warning, Yellow, and any Sky/Mint-based colour) — it fails contrast; Base is the maximum.",
+        "Don't use colour Light for body copy or long text; it is a highlight level.",
+        "Don't use neutral Light for titles or primary values.",
+        "Don't set Caption text (Caption/Regular, Medium, Bold) or a metric's label in Strongest or Base: it is always its family's Light (Base in the Lights group); only text on a Solid or Subtle fill follows the fill, and a main value standing alone keeps its tone (harness: text/caption-light).",
+        "Don't treat colour families as a Primary/Secondary/Tertiary ramp — only neutral families have a Tertiary (Light) text role.",
+        "Don't hard-code text colours; always go through Color/Content tokens (harness: color/token-only)."
+      ],
+      "rules": [
+        "content/lights-no-light-text",
+        "content/title-is-strongest",
+        "text/subtext-light",
+        "content/on-white-solid",
+        "content/colour-light-is-highlight"
+      ]
+    },
+    {
+      "slug": "file-icon",
+      "title": "File Icon",
+      "file": "docs/guidelines/file-icon.md",
+      "apiFile": "docs/api/file-icon.json",
+      "figma": "icon-media-file (5727:22537, Iconography → Special Icons → File)",
+      "import": "import { FileIcon } from \\"@zen-ds/react\\";",
+      "purpose": "A coloured document mark that identifies a file's type (PDF, sheet, zip, video …) next to its name.",
+      "use": [
+        "Uploads (Uploader File-Item Thumbnail=File, 36px).",
+        "Attachments, file lists and table media cells.",
+        "Download lists and recent files."
+      ],
+      "avoid": [
+        "Actions (download, open, attach) → a system Icon (icon-*-line) in a Button.",
+        "App or category marks → DockIcon.",
+        "Image previews → the photo thumbnail itself."
+      ],
+      "props": {
+        "FileIcon": [
+          "size?: IconSize|number = base",
+          "title?: string",
+          "ref?: Ref<SVGSVGElement>"
+        ]
+      },
+      "do": [
+        "Put it next to the file name in uploads, attachments and lists.",
+        "Pick the format with fileIconFormatOf(file.name) instead of hard-coding.",
+        "Keep one size per list (36 in uploader items, 24–32 in dense lists)."
+      ],
+      "dont": [
+        "Don't use it as an action icon or inside a Button (harness: file-icon/not-an-action).",
+        "Don't show a generic doc when a specific format exists.",
+        "Don't recolour it; the base colour encodes the type."
+      ],
+      "rules": [
+        "file-icon/not-an-action",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "flag",
+      "title": "Flag",
+      "file": "docs/guidelines/flag.md",
+      "apiFile": "docs/api/flag.json",
+      "figma": "Flag (7063:63834, 🍑 Iconography)",
+      "import": "import { Flag } from \\"@zen-ds/react\\";",
+      "purpose": "A round country or region flag that helps people spot a country next to its name.",
+      "use": [
+        "Locale and language pickers.",
+        "Phone number country codes.",
+        "Country fields in addresses and shipping.",
+        "Country rows in tables and lists (holiday calendars, regional reports)."
+      ],
+      "avoid": [
+        "The only label of a country → always show the name or ISO code next to it.",
+        "Decoration or political symbolism without a function.",
+        "Languages that are not tied to one country → the language name alone."
+      ],
+      "props": {
+        "Flag": [
+          "name: FlagName",
+          "size?: sm|md|lg|small|medium|large = md",
+          "label?: string",
+          "ref?: Ref<SVGSVGElement>"
+        ]
+      },
+      "do": [
+        "Put the country name or code next to the flag (Figma: flags alone are inaccessible).",
+        "Use the Figma Name exactly (harness: flag/unknown-name).",
+        "Match the size of the other leading visuals in the list (Avatar Cell 24 in tables, 32 in list rows).",
+        "Keep the round shape; never stretch or crop it."
+      ],
+      "dont": [
+        "Don't use emoji flags — they differ per OS and Windows shows letters (harness: flag/no-emoji-flag).",
+        "Don't use a flag as the only label of a button or option.",
+        "Don't recolour or outline flags."
+      ],
+      "rules": [
+        "flag/unknown-name",
+        "flag/no-emoji-flag",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "icon",
+      "title": "Icon",
+      "file": "docs/guidelines/icon.md",
+      "apiFile": "docs/api/icon.json",
+      "figma": "Iconography (page 1340:4450)",
+      "import": "import { Icon } from \\"@zen-ds/react\\";",
+      "purpose": "Render a system icon from the generated set at a token size.",
+      "use": [
+        "Inside components' icon slots and next to text."
+      ],
+      "avoid": [
+        "Illustrations or brand logos at large sizes."
+      ],
+      "props": {
+        "Icon": [
+          "name: IconName",
+          "size?: IconSize|number|string",
+          "tone?: ContentTone",
+          "title?: string",
+          "decorative?: boolean"
+        ]
+      },
+      "do": [
+        "Use line icons by default and solid for selected/filled states and remove affordances (icon-x-circle-solid).",
+        "Mark icons decorative when a text label is present.",
+        "Pair a meaningful standalone icon with aria-label or title.",
+        "Match icon size to the text beside it (base 20px next to Body/Base)."
+      ],
+      "dont": [
+        "Don't use an icon alone as the only label of an action without aria-label.",
+        "Don't mix line and solid icons in one toolbar.",
+        "Don't recolour icons with raw values; use Content tokens (harness: color/token-only in component CSS).",
+        "Don't scale icons with CSS transforms; use the size prop.",
+        "Don't pass size names from other components (\\"small\\", \\"medium\\"); any other string reaches CSS and the SVG falls back to its intrinsic size (harness: icon/size-token)."
+      ],
+      "rules": [
+        "theme/on-solid-content",
+        "icon/unknown-name",
+        "icon/size-token",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "top-navigation",
+      "title": "Top Navigation",
+      "file": "docs/guidelines/top-navigation.md",
+      "apiFile": "docs/api/top-navigation.json",
+      "figma": "Top-Navigation/Mobile (page ❖ Top-Navigations, 12014:45167)",
+      "import": "import { TopNavigation, TopNavigationActionButton } from \\"@zen-ds/react\\";",
+      "purpose": "The mobile app bar: where you are (title), how to go back (leading) and up to three actions for this screen (trailing).",
+      "use": [
+        "The top of every mobile screen, with a large title on root screens and a compact title on detail screens.",
+        "A Search, Segmented or Tabs that filters the screen (controlBar).",
+        "Media screens (photo/video viewers) with an overlay type."
+      ],
+      "avoid": [
+        "Desktop app chrome → Sidebar + page header.",
+        "Switching between root sections → Bottom Navigation.",
+        "More than three trailing actions → move the rest into a ⋯ Bottom Sheet."
+      ],
+      "props": {
+        "TopNavigation": [
+          "type?: default|alt|default-blurring|alt-blurring|liquid-glass|default-overlay|liquid-overlay|compact|compact-alt|compact-overlay|transparent|transparent-on-color = default",
+          "margin?: comfortable|compact = comfortable",
+          "subtitle?: ReactNode",
+          "titleLeading?: ReactNode",
+          "onTitleClick?: () => void",
+          "titleMenu?: MenuEntry[]",
+          "titleDropdown?: boolean = false",
+          "titleLabel?: string",
+          "trailingGroup?: boolean = false (deprecated)",
+          "title?: ReactNode",
+          "largeTitle?: ReactNode",
+          "largeTitleCapline?: ReactNode",
+          "largeTitleSubheading?: ReactNode",
+          "largeTitleBadges?: ReactNode",
+          "headingLevel?: h1|h2|h3 = h1",
+          "leading?: TopNavigationAction|ReactNode",
+          "trailing?: (TopNavigationAction|ReactNode)[] = []",
+          "largeTitleAction?: TopNavigationAction|ReactNode|(TopNavigationAction|ReactNode)[]",
+          "topBar?: boolean",
+          "controlBar?: ReactNode",
+          "banner?: ReactNode",
+          "searchAction?: { onClick?: () => void; label?: string; icon?: IconName|ReactElement }",
+          "scrollRef?: RefObject<HTMLElement|null>|window",
+          "scrolledType?: default|alt|default-blurring|alt-blurring|liquid-glass|default-overlay|liquid-overlay|compact|compact-alt|compact-overlay|transparent|transparent-on-color",
+          "collapsed?: boolean",
+          "sticky?: boolean = false",
+          "aria-label?: string",
+          "className?: string",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "A bar title that switches what the screen shows (a mailbox, a project) is a Dropdown: give it titleMenu (Figma Heading-Text Dropdown, a chevron-down after the title). titleDropdown draws the chevron on an onTitleClick title that opens your own picker.",
+        "Over a hero photo, start on the photo and turn opaque as the page scrolls: type=\\"default-overlay\\" (its dark gradient keeps the white title readable) with scrolledType=\\"default\\" and scrollRef.",
+        "State badges for the screen (a plan, how many devices are on) go under the large title in largeTitleBadges (Figma's Badges row); a Badge beside the title goes in largeTitleAction.",
+        "Selection mode is a second TopNavigation, not a prop: Cancel as leading, the count as the title, the selection's actions (disabled until something is picked) as trailing — the Top Navigation page's Selection mode example.",
+        "An Avatar in the bar or beside the large title (the account, a profile photo) is drawn at the action size, Navigation-Action/Size 44, whatever Avatar size you pass (user 2026-10-19).",
+        "Give the bar the colour of the screen under it (user rule 2026-10-08): on Canvas/Default or Surface/Alt (the same colour in light and dark; a phone screen by default) use alt, compact-alt or alt-blurring; on a white Surface screen default, compact or default-blurring; an overlay type only on media.",
+        "Match the type to the page Canvas: Default on Surface, Alt on an Alt canvas, Compact on dense detail screens, an overlay type only on media.",
+        "Use a large title only on top-level screens (tab roots); a pushed screen with Back uses the bar title alone.",
+        "On a root, keep the default: the bar row folds into the large-title row (Figma Top-bar=false), so the actions sit at the right of the large title and stay put when it folds; pass topBar only for a stack that keeps the bar above the large title.",
+        "Put the line above a large title (a greeting, a brand) in largeTitleCapline and the line under it (a count, a room) in largeTitleSubheading, not in the title text: the title stays the heading's name and both fold away with it.",
+        "Pass a Badge or an Avatar straight in trailing (or largeTitleAction) as Figma's Trailing-Slot holds them, not inside an icon action; an account Avatar is size md or lg (Figma Medium 48 / Large 56 at Comfortable density). A visual is not a button: a tappable one needs its own labelled button.",
+        "Use topBar={false} without a large title only for a screen that starts with a brand band or a hero (Figma D2): keep title for screen readers, or leave it out when the content draws the h1.",
+        "Pin a status that must stay in view (offline, syncing, read-only) with banner, a Small AlertBanner: it sits under the bar and the control bar, edge to edge, and never scrolls away.",
+        "Let the large title follow the scroll with scrollRef instead of switching collapsed on a scrollTop threshold: it moves with the finger, never makes the content jump, and settles open or closed.",
+        "Let the title be the screen's h1 and start the content headings at h2: the large title (Heading/1) on a root screen, the compact bar title (Body/Extra/Bold) on a child screen and once the large title collapses. Don't add a second, hidden h1.",
+        "Set document.title to the screen title, then the app name, on every screen (WCAG 2.4.2).",
+        "Give every icon-only action a label; put a dot on the action (not the title) for unread states.",
+        "Keep at most three trailing actions, and three beside the large title, as Figma's Trailing-Slot takes (harness: top-navigation/max-three-trailing).",
+        "Draw Back with a left chevron (icon-chevron-left-line-medium, label \\"Back\\") on mobile and tablet (harness: navigation/back-chevron).",
+        "Keep the Figma rhythm: leading actions 16 apart, two flat trailing actions 20 apart; an H2 expand heading has 14px vertical padding.",
+        "Put a Segmented in the control bar with fullWidth; its items split the bar equally.",
+        "For a conversation header use the identity: Default type, compact margin, Tertiary back chevron, Avatar Large (or ChatAvatarGroup size=\\"large\\") as titleLeading, presence as subtitle (\\"Active now\\" / \\"Active 2h ago\\") and the calls as one grouped pill (trailingGroup).",
+        "When the control bar is a Search and the bar collapses on scroll, pass searchAction: the Search folds into a top-right Search action and comes back as a bar on scroll up. With scrollRef and no onClick it scrolls back up and focuses the field itself (harness: top-navigation/search-folds-to-action).",
+        "Put what does not fit the three trailing places in a ⋯ More action with menu: its entries open as an action Bottom Sheet on a phone (a popover menu elsewhere), each running its own onSelect; an account avatar in leading keeps its Menu the same way."
+      ],
+      "dont": [
+        "Don't mix action styles in one bar (a Tertiary back with Flat trailing actions).",
+        "Don't use an overlay type over plain surfaces; its white content needs imagery behind it.",
+        "Don't put primary form actions (Save) in the bar and again at the bottom of the screen.",
+        "Don't put a status banner in controlBar or let it scroll away with the content: it reports the whole screen, so it belongs in banner.",
+        "Don't use a left arrow (icon-arrow-left-*) for Back: on mobile and tablet the chevron is the platform back affordance, arrows mean moving content.",
+        "Don't keep three other trailing actions next to a searchAction; while collapsed the Search takes a slot (harness: top-navigation/max-three-trailing).",
+        "Don't remove the large title from the layout on scroll (collapsed from an onScroll threshold): the content jumps by the title's height and can flip the state back."
+      ],
+      "rules": [
+        "navigation/back-chevron",
+        "theme/navigation-surface",
+        "segmented/control-bar-full-width",
+        "top-navigation/max-three-trailing",
+        "top-navigation/search-folds-to-action",
+        "api/deprecated-prop",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "bottom-navigation",
+      "title": "Bottom Navigation",
+      "file": "docs/guidelines/bottom-navigation.md",
+      "apiFile": "docs/api/bottom-navigation.json",
+      "figma": "Bottom-Navigation/Mobile (page ❖ Bottom-Navigations, 7042:38507)",
+      "import": "import { BottomNavigation } from \\"@zen-ds/react\\";",
+      "purpose": "Root-level navigation on mobile: switch between three to five top destinations with one tap.",
+      "use": [
+        "Apps with 3–5 equally important top-level sections.",
+        "A persistent create action beside the destinations (action)."
+      ],
+      "avoid": [
+        "Two destinations → Segmented or Tabs.",
+        "More than five → a Sidebar / drawer or a More destination.",
+        "Actions inside a screen (share, delete) → Top Navigation or a Bottom Sheet."
+      ],
+      "props": {
+        "BottomNavigation": [
+          "items?: BottomNavigationItem[]",
+          "children?: ReactNode",
+          "value: string",
+          "onValueChange: (id: string) => void",
+          "type?: default|floating|floating-glass = default",
+          "theme?: neutral|accent = neutral",
+          "selection?: subtle|surface|solid",
+          "showLabels?: boolean = false",
+          "action?: BottomNavigationAction",
+          "fixed?: boolean = false",
+          "backdrop?: surface|none = surface",
+          "aria-label?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "Keep 3–5 destinations (harness: bottom-navigation/destinations). Past five, make the fifth tab More (id \\"more\\", icon-dots-horizontal-line; its value while the screen is one of the rest): its onValueChange opens a BottomSheet type=\\"action\\" listing the rest, each row navigating (component-usage-rules §17). The bar draws no sheet itself.",
+        "Use a solid glyph for the selected state (selectedIcon) and keep the label as the accessible name.",
+        "Use Floating Glass over imagery: idle icons are Neutral/Strongest and the selection defaults to Subtle; switch to Solid only for extra emphasis.",
+        "Tapping the current destination again scrolls its root screen back to the top (the large title opens again): onValueChange also fires for the current id, so compare and scroll.",
+        "Clear the dot as soon as the destination is opened.",
+        "Over photos or video, pass backdrop=\\"none\\" so the pill floats on the image; the Surface fade is for plain screens."
+      ],
+      "dont": [
+        "Don't navigate to a destination that is not a root screen, or open a modal from a destination.",
+        "Don't hide the bar while the keyboard is closed or change the order between screens.",
+        "Don't use the action slot for anything but the app's primary create action.",
+        "Don't leave the Surface fade under a floating bar on a media screen; it shows as a white strip across the image."
+      ],
+      "rules": [
+        "bottom-navigation/destinations",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "bottom-sheet",
+      "title": "Bottom Sheet",
+      "file": "docs/guidelines/bottom-sheet.md",
+      "apiFile": "docs/api/bottom-sheet.json",
+      "figma": "Bottom-Sheet (page ❖ Bottom Sheet, 4059:14161)",
+      "import": "import { BottomSheet } from \\"@zen-ds/react\\";",
+      "purpose": "A surface that slides up from the bottom for supplementary content, a short task or a list of actions, without leaving the screen.",
+      "use": [
+        "Contextual actions for the current screen or item (type=\\"action\\").",
+        "A short form or filters (Modal).",
+        "Picking one option from a list (Sort by, Deliver to): a List of ListItems in the sheet body."
+      ],
+      "avoid": [
+        "Destructive confirmations → Dialog.",
+        "Long flows or many fields → a new screen.",
+        "Desktop side details → Side Panel."
+      ],
+      "props": {
+        "BottomSheet": [
+          "open?: boolean",
+          "isOpen?: boolean (deprecated)",
+          "onOpenChange?: (open: boolean) => void",
+          "onClose?: () => void",
+          "title: ReactNode",
+          "header?: ReactNode",
+          "type?: modal|action = modal",
+          "size?: flex|max = flex",
+          "search?: ReactNode",
+          "items?: BottomSheetItem[] = []",
+          "selectedId?: string",
+          "onSelect?: (item: BottomSheetItem) => void",
+          "keepOpen?: boolean = false",
+          "children?: ReactNode",
+          "primaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "secondaryAction?: { label: ReactNode; onClick?: () => void; level?: ButtonLevel; disabled?: boolean; autoFocus?: boolean; /** \`submit\` makes the button submit a form, as ActionBar actions can: the \`form\` it names (a SidePanel's body fo…",
+          "actionsDirection?: horizontal|vertical = horizontal",
+          "footer?: ReactNode",
+          "onSubmit?: (event: FormEvent<HTMLFormElement>) => void",
+          "dismissible?: boolean = true",
+          "inline?: boolean = false",
+          "closeLabel?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Keep one task per sheet and one primary action.",
+        "On a phone, open a form in a BottomSheet (its title, the fields, the actions in its footer), never in a ModalForm (harness: modal-form/not-on-phone).",
+        "Let the user drag, tap the scrim or press Escape to dismiss.",
+        "For a single choice, fill the sheet with List + ListItem: the picked row is \`selected\` (Active/Neutral/Subtle) with a trailing check, and picking closes the sheet. The Action type's \`selectedId\` row (Accent/Subtle) is Figma's state, not the house pattern for choices (user, 2026-09-30).",
+        "Lists inside the sheet use List/ListItem (the sheet sets --zen-list-inset: 0).",
+        "For long reading content (terms, release notes) use size=\\"max\\" with vertical actions: the body scrolls under the fixed header and the footer stays reachable.",
+        "A sheet with fields is a form: pass onSubmit so Enter submits and the primary action is the submit button; close the sheet from the handler once the save succeeds.",
+        "Let a form sheet (onSubmit) start on its first field. Add data-autofocus only to start on a different control, never on the first field (redundant)."
+      ],
+      "dont": [
+        "Don't give an Action sheet no items (harness: bottom-sheet/action-needs-items).",
+        "Don't stack a sheet on a sheet; replace the content instead.",
+        "Don't put destructive actions first; mark them \`destructive\` and keep them last.",
+        "Don't nest a <Form> inside a BottomSheet that has onSubmit, and don't submit from primaryAction.onClick; pass form.handleSubmit to onSubmit instead."
+      ],
+      "rules": [
+        "modal-form/not-on-phone",
+        "segmented/control-bar-full-width",
+        "bottom-sheet/action-needs-items",
+        "bottom-sheet/choice-uses-list-item",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "mobile/full-size-controls",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "chat",
+      "title": "Chat",
+      "file": "docs/guidelines/chat.md",
+      "apiFile": "docs/api/chat.json",
+      "figma": "❖ Chat (7042:23220)",
+      "import": "import { ChatMessage, ChatComposer, ChatThread, ChatConversationItem, ChatComposerReply, ChatReplyQuote, ChatEmojiPicker, ChatReactorsPanel, ChatBubble, ChatFile, ChatCall, ChatVoice, ChatPhotos, ChatReactions, ChatReactionPicker, ChatReadList, ChatDateDivider, ChatAvatarGroup } from \\"@zen-ds/react\\";",
+      "purpose": "Person-to-person messaging: a thread of bubbles (text, files, calls, photos) with reactions and read receipts, a composer and a conversation list.",
+      "use": [
+        "Direct and group conversations, support chat (Business domain).",
+        "Conversation lists in an inbox (ChatConversationItem in a List)."
+      ],
+      "avoid": [
+        "Talking to an assistant → AI Chat.",
+        "Activity logs or comments on a record → List / a comment thread.",
+        "One-off system messages → Toast or Inline Message."
+      ],
+      "props": {
+        "ChatMessage": [
+          "side: you|others",
+          "domain?: social|business = social",
+          "author?: ChatPerson",
+          "showName?: boolean = false",
+          "continued?: boolean = false",
+          "time?: ReactNode",
+          "status?: ReactNode",
+          "failed?: boolean = false",
+          "onRetry?: () => void",
+          "reactions?: ChatReaction[]",
+          "seenBy?: ChatPerson[]",
+          "children: ReactNode",
+          "id?: string",
+          "replyTo?: ChatReplyTarget",
+          "onJumpToReply?: (id: string) => void",
+          "holdActions?: ChatHoldAction[]",
+          "onHoldAction?: (id: string) => void",
+          "reaction?: ChatQuickReaction|(string & {})",
+          "onReact?: (kind: ChatReactionKind|undefined) => void",
+          "onMoreReactions?: () => void",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ChatComposer": [
+          "onSend: (text: string) => void",
+          "placeholder?: string",
+          "label?: string",
+          "onEmoji?: () => void",
+          "actions?: { icon: IconName|ReactElement; label: string; onClick?: () => void }[]",
+          "quickAction?: { icon: IconName|ReactElement; label: string; onClick?: () => void }",
+          "device?: mobile|desktop = mobile",
+          "disabled?: boolean = false",
+          "replyTo?: ChatReplyTarget",
+          "onCancelReply?: () => void",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLFormElement>"
+        ],
+        "ChatThread": [
+          "children: ReactNode",
+          "device?: mobile|desktop = mobile",
+          "aria-label?: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ChatConversationItem": [
+          "person: ChatPerson",
+          "group?: ChatPerson[]",
+          "preview?: ReactNode",
+          "call?: missed-audio|missed-video|incoming|outgoing|ongoing",
+          "callLabel?: ReactNode",
+          "time: ReactNode",
+          "unread?: boolean = false",
+          "online?: boolean = false",
+          "selected?: boolean",
+          "onClick?: () => void",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "ChatComposerReply": [
+          "target: ChatReplyTarget",
+          "onCancel?: () => void",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ChatReplyQuote": [
+          "target: ChatReplyTarget",
+          "side: you|others",
+          "replier?: string",
+          "onJump?: (id: string) => void",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ChatEmojiPicker": [
+          "value?: string",
+          "onPick: (emoji: string) => void",
+          "onBack: () => void",
+          "label?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "ChatReactorsPanel": [
+          "reactions: ChatReaction[]",
+          "mine?: ChatQuickReaction|(string & {})",
+          "onRemoveMine?: () => void",
+          "glyph: (kind: ChatReactionKind) => string",
+          "device: mobile|desktop",
+          "side: you|others",
+          "open: boolean",
+          "onOpenChange: (open: boolean) => void",
+          "anchorRef: RefObject<HTMLElement|null>",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Show the avatar once per run of messages (on the last one) and the name only in groups.",
+        "Pass \`author\` for every message from others (harness: chat/others-need-author); for people without a photo pass \`author={{ name }}\`: message avatars show first + last name initials ('Nguyen Van Bao' → 'NB'), like the conversation list.",
+        "Match the device: in a phone use the Mobile pieces (ChatThread/ChatComposer device=\\"mobile\\", hold to react, TopNavigation header); in a desktop window use device=\\"desktop\\" (516px text, 400px photos, 40px Chat-Control, a Button/Icon-Flat thread header) where the hold layer is off and the Hover toolbar + right-click / Shift+F10 More menu take over (audit: device).",
+        "Put status (\\"Seen\\") under your last message only.",
+        "Use ChatFile for attachments so the file type colour and size are consistent.",
+        "Put Business conversations on Canvas/Default so the near-white Others bubble reads; Social threads sit on Surface.",
+        "Let ChatThread keep itself pinned to the latest message: it opens at the bottom and follows new messages, also after web fonts and photos settle, until the reader scrolls up. Don't add scroll-to-bottom effects or timers around it.",
+        "Keep a message that failed to send in the thread with failed + onRetry (Not delivered · Retry); Retry shows Sending… then the normal status.",
+        "Use call states in the conversation list (missed calls in Negative, ongoing in Positive) and a Bold title only for unread conversations.",
+        "On mobile, give every message hold-to-react: holdActions (chatHoldActions.others / .you / .call) and onReact; mark Delete destructive (harness: chat/hold-delete-destructive).",
+        "On desktop (ChatThread device=\\"desktop\\") pass holdActions and onReact: each message gets the Figma Hover toolbar beside the bubble — Text/File React · Reply · More, Photo Share · React · More, Call More (Button/Icon-Flat Small Secondary, 8px from the bubble, mirrored for your messages). It uses the same chatHoldActions as the mobile hold menu; More lists the ones not shown. On desktop the whole message row is the hover target, not just the bubble.",
+        "Call bubbles take no reactions: holding (mobile) or hovering (desktop) a call shows only its actions (chatHoldActions.call — Report · Delete).",
+        "Use ChatAvatarGroup for group conversations: Medium (40px, 28px avatars) in lists, Small (32px, 20px avatars) in compact rows.",
+        "Use one action list for both inputs: the same holdActions drive the mobile hold menu and the desktop hover toolbar (its More menu).",
+        "Pick hold/hover actions with chatHoldActionsFor(kind, side): text & photos by side, files get Reply · Forward · Pin · Delete (Figma Focused/File), calls Call back · (Report) · Delete.",
+        "Reply: the Reply action sets the composer's replyTo (“Replying to …” bar, × / Escape cancel via onCancelReply — harness: chat/reply-cancellable); attach it to the sent message as replyTo and give every message an id so the quote can jump back. A thread that loads older messages on demand passes onJumpToReply to load the original first: the default jump only finds messages already rendered, so a quote of an unloaded one would do nothing. The quote previews the original by kind — text (2 lines), photo(s) with a thumbnail, file, call, voice, or “Message unavailable”. The composer moves focus into its field when a reply is set or switched (not on mount), so apps add no focus code of their own.",
+        "Keep the Reaction-Bar \\"+\\": let it open the built-in emoji panel, or pass onMore only when you ship a fuller picker; never wire it to a placeholder.",
+        "Keep every interaction live wherever Chat is shown: each message can be held (mobile) / hovered (desktop) for its Figma action set and reactions, Reply fills the composer and the sent quote jumps back, cards open, calls call back, the composer's actions and send work — never a no-op handler (harness: chat/no-locked-interaction; platform examples use useChatDemo).",
+        "Make deleting a message undoable: remove it at once and show a Toast with Undo (title 'Message deleted'); don't ask first. Move focus to the next message, and on Undo back to the restored one. Platform examples get this from useChatDemo().",
+        "ChatFile and ChatCall keep Figma's 32px text box in the 20/16 (Dashboard) scale and hug their lines in the mobile (and Popular) type scale. Don't override their heights.",
+        "Pass \`by\` for every reaction so pressing the pill shows who reacted; the \\"You\\" row removes your own reaction (harness: chat/reactions-name-people)."
+      ],
+      "dont": [
+        "Don't colour your own bubble with anything but Bubble-Chat-You.",
+        "Don't show timestamps on every bubble in Social; group by time with a ChatDateDivider.",
+        "Don't hand-build conversation rows; use ChatConversationItem (a ListItem).",
+        "Don't pin the thread to the bottom with justify-content:flex-end — overflowing messages become unreachable; ChatThread uses margin-top:auto on its first child (harness: layout/scroll-anchor-flex-end).",
+        "Don't silently drop a message that failed to send.",
+        "Don't hide message actions behind a hover-only toolbar on mobile; a long press opens the reactions and menu, like the platform does.",
+        "Don't give the call card a Secondary button: Figma Chat/Bubble/Call uses Button/Overlay Inverse (Social: Call back · Call again) and Button/Flat Primary on missed calls only (Business: Call back · Send voice message)."
+      ],
+      "rules": [
+        "chat/reply-cancellable",
+        "chat/others-need-author",
+        "chat/no-locked-interaction",
+        "chat/reactions-name-people",
+        "chat/hold-delete-destructive",
+        "api/overrides-studio-only",
+        "layout/scroll-anchor-flex-end",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "ai-chat",
+      "title": "AI Chat",
+      "file": "docs/guidelines/ai-chat.md",
+      "apiFile": "docs/api/ai-chat.json",
+      "figma": "❖ AI-Chat (7032:2174): AI/Chat-Field 12074:16888, AI/Chat-Bubble 4218:1270",
+      "import": "import { AiChatBubble, AiChatField, AiChatBlock, AiChatThread } from \\"@zen-ds/react\\";",
+      "purpose": "Prompting and conversing with an assistant: a field to ask, answers to read and rate, and an empty state that suggests where to start.",
+      "use": [
+        "Assistant panels and full-page assistants.",
+        "The empty state of an assistant (AiChatBlock with suggestions)."
+      ],
+      "avoid": [
+        "Person-to-person messaging → Chat.",
+        "A single-shot generate button inside a form → Button + result area."
+      ],
+      "props": {
+        "AiChatBubble": [
+          "side: you|ai",
+          "children?: ReactNode",
+          "actions?: AiChatAction[] = []",
+          "version?: ReactNode",
+          "streaming?: boolean = false",
+          "thinking?: boolean = false",
+          "thinkingLabel?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "AiChatField": [
+          "onSubmit: (text: string) => void",
+          "placeholder?: string",
+          "fieldStyle?: default|surface|liquid-glass = default",
+          "model?: ReactNode",
+          "onModelClick?: () => void",
+          "onAttach?: () => void",
+          "onVoice?: () => void",
+          "onVoiceMode?: () => void",
+          "listening?: boolean = false",
+          "onStopListening?: () => void",
+          "busy?: boolean = false",
+          "onStop?: () => void",
+          "disabled?: boolean = false",
+          "value?: string",
+          "defaultValue?: string = ",
+          "onValueChange?: (text: string) => void",
+          "onAccept?: () => void",
+          "onClear?: () => void",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLFormElement>"
+        ],
+        "AiChatBlock": [
+          "greeting?: ReactNode",
+          "headingLevel?: 1|2|3 = 2",
+          "logo?: IconName|ReactNode",
+          "suggestions?: AiChatSuggestion[] = []",
+          "children: ReactNode",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "Show Stop while an answer streams and hide feedback actions until it finishes.",
+        "Offer 3–4 suggestions in the empty state that start real tasks.",
+        "Name every action (Copy, Regenerate, Good response); make thumbs toggle buttons (pressed).",
+        "Use the Surface field on a Surface-less canvas and Liquid Glass only over imagery.",
+        "When an answer fails, keep the question and show a Negative Inline Message in the thread with Try again; the retry streams like a normal answer.",
+        "Show the thinking dots (thinking, or streaming with no text yet) from the moment the prompt is sent until the first words arrive; never a static \\"Thinking…\\" text."
+      ],
+      "dont": [
+        "Don't show actions on a streaming answer (harness: ai-chat/no-actions-while-streaming).",
+        "Don't put the user's prompt in an AI-styled bubble or the answer in a You bubble.",
+        "Don't hide the model switch behind an icon without a label.",
+        "Don't use Buttons for prompt suggestions; they are Chip/Normal Medium Secondary with an icon, like Figma."
+      ],
+      "rules": [
+        "ai-chat/no-actions-while-streaming",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "chart",
+      "title": "Chart",
+      "file": "docs/guidelines/chart.md",
+      "apiFile": "docs/api/chart.json",
+      "figma": "❖ Chart (7032:8969): Chart/Line-Chart 6643:63324, Chart/Stack-Bar-Chart 6643:73471, Chart/Chart-Card 6643:63528, Chart/Bar-Chart 15321:84071, Chart/Multi-Line-Chart 15501:3054 (Sector 4 · 6 · 7 · 12), Chart/Donut-Chart 15324:80365, Chart/Radial-Chart 15325:1135, Chart/Heatmap-Chart 15326:1043, Chart/Bar-List 15487:2473, Chart/Bullet-Chart 15968:130554, Chart/Gauge-Chart 15968:130382, Chart/Funnel-Chart 15968:130460, Chart/Area-Chart 15484:2663 (Type Area · Stacked), Chart/Grouped-Bar-Chart 15485:2457, Chart/Combo-Chart 15485:2519; Color Primary · Secondary on Bar, Stack-Bar, Area, Grouped-Bar, Combo, Donut, Radial, Gauge, Funnel and Bullet ↔ palette (spec docs/research/chart-family-spec-2026-10-12.md; phase 2: docs/research/chart-phase2-spec-2026-10-14.md)",
+      "import": "import { LineChart, BarChart, StackBarChart, DonutChart, RadialChart, HeatmapChart, BarList, BulletChart, GaugeChart, FunnelChart, AreaChart, GroupedBarChart, ComboChart, ChartCard } from \\"@zen-ds/react\\";",
+      "purpose": "One chart family in one style: how a value changes over time (Line, Area), compares across periods or categories (Bar; 2–3 series side by side: Grouped bar), splits a total (Stack bar, Stacked area, Donut), reads two measures in different units over the same periods (Combo), measures against a maximum (Radial), ranks items (Bar list), tracks goals against their targets (Bullet), reads one measure against its maximum and target (Gauge), follows the drop-off between stages (Funnel) or spreads over two dimensions (Heatmap), framed by a Chart Card with a title, a figure and a range switch. Every chart draws itself in when it mounts and when its data changes.",
+      "use": [
+        "A trend over 4–12 periods → LineChart.",
+        "Against last year, the plan or a second measure over the same periods → LineChart compare (one dashed comparison line, with a legend).",
+        "Compare periods or categories → BarChart (vertical).",
+        "Long category names or a goal per bar → BarChart orientation=\\"horizontal\\" with target.",
+        "A forecast → projected bars.",
+        "Part-to-whole across periods → StackBarChart with a legend.",
+        "One measure over time where its volume matters as much as its trend (hours, sessions) → AreaChart.",
+        "2–4 parts of a total over time → AreaChart type=\\"stacked\\" (the top line is the total, the legend names the bands).",
+        "2–3 measures side by side per period or category (invoiced vs. collected, this year vs. last) → GroupedBarChart with its legend.",
+        "Parts of one total → StackBarChart.",
+        "Two measures in different units over the same periods (revenue and margin %, hours and utilisation) → ComboChart: bars on the start axis, a line on the end axis.",
+        "A share on a fixed 0 – 100% axis → lineMax={100}.",
+        "Shares of one total (2–7) → DonutChart.",
+        "1–4 measures against the same maximum (budget used, goals) → RadialChart.",
+        "A value per day × hour, or any row × column grid → HeatmapChart.",
+        "A ranking of 3–8 items with their values (top clients, pages, products) → BarList, ranked largest first: the names sit in the bars, the values line up at the end.",
+        "Many rows to sort, filter or export → Table.",
+        "1–4 goals against their targets, each in its own unit (revenue, new clients, utilisation) → BulletChart.",
+        "Shares of the same maximum as rings → RadialChart.",
+        "One progress value → ProgressBar.",
+        "One measure against its maximum, with or without a target (utilisation, hours this week) → GaugeChart (several measures on one maximum: RadialChart; a plain progress value: ProgressBar).",
+        "3–6 steps where each keeps part of the one before (leads to signed, applications to hires) → FunnelChart, first stage first (categories that aren't steps: BarList or BarChart).",
+        "Dashboard tiles → ChartCard (title, metricLabel, value; the chart's description in hint) next to Metric Cards.",
+        "A phone screen whose one main chart is the point → the chart straight on the screen, without a Chart Card (its padding costs the plot its width): a heading, a full-width Segmented, the chart.",
+        "A chart led by Neutral Deep marks with the brand colour as its highlight (a dark-first dashboard, a brand-coloured page band) → palette=\\"secondary\\" (Figma Color=Secondary) on Bar, Stack bar, Area, Grouped bar, Combo, Donut, Radial, Gauge, Funnel or Bullet."
+      ],
+      "avoid": [
+        "One number → Metric / MetricCard.",
+        "Exact values to compare or export → Table.",
+        "More than ~7 series or slices → split the chart or use a Table.",
+        "A donut for values over time → LineChart or BarChart.",
+        "One progress value with a label → ProgressBar / ProgressCircle, not a RadialChart.",
+        "Values over time, or more than 8 items, in a BarList → BarChart or a Table.",
+        "Values without a target in a BulletChart → BarList or BarChart.",
+        "A gauge for values over time or for several measures → LineChart, RadialChart or BulletChart.",
+        "A funnel for categories, or for stages that grow → BarList or BarChart.",
+        "More than 3 series in a GroupedBarChart, or stacked areas whose series aren't parts of one total → StackBarChart, LineChart or a Table.",
+        "A ComboChart for two measures in the same unit → GroupedBarChart or LineChart compare."
+      ],
+      "props": {
+        "LineChart": [
+          "data: ChartPoint[]",
+          "label?: string",
+          "compare?: ChartCompare",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "height?: number = 280",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "initialIndex?: number",
+          "curve?: smooth|linear = smooth",
+          "fill?: area|none|gradient = area",
+          "showLegend?: boolean = true",
+          "legendPosition?: top|bottom = bottom",
+          "animate?: boolean = true",
+          "showAverage?: boolean = false"
+        ],
+        "BarChart": [
+          "data: ChartPoint[]",
+          "orientation?: vertical|horizontal = vertical",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "height?: number = 280",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "initialIndex?: number",
+          "color?: string",
+          "activeColor?: string",
+          "palette?: primary|secondary = primary",
+          "animate?: boolean = true",
+          "showAverage?: boolean = false"
+        ],
+        "StackBarChart": [
+          "data: ChartDatum[]",
+          "series: ChartSeries[]",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "height?: number = 236",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "initialIndex?: number",
+          "showLegend?: boolean = true",
+          "legendPosition?: top|bottom = bottom",
+          "animate?: boolean = true",
+          "showAverage?: boolean = false",
+          "palette?: primary|secondary = primary"
+        ],
+        "DonutChart": [
+          "data: ChartSlice[]",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "size?: ChartRingSize|number = medium",
+          "aria-label: string",
+          "value?: ReactNode",
+          "label?: ReactNode",
+          "totalPosition?: centre|start = centre",
+          "showPercent?: boolean = true",
+          "showLegend?: boolean = true",
+          "legendPosition?: top|bottom|start|end = bottom",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "animate?: boolean = true",
+          "palette?: primary|secondary = primary"
+        ],
+        "RadialChart": [
+          "data: ChartSlice[]",
+          "max?: number = 100",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "size?: ChartRingSize|number = medium",
+          "aria-label: string",
+          "value?: ReactNode",
+          "label?: ReactNode",
+          "showLegend?: boolean = true",
+          "legendPosition?: top|bottom|start|end = bottom",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "animate?: boolean = true",
+          "palette?: primary|secondary = primary"
+        ],
+        "HeatmapChart": [
+          "rows: string[]",
+          "columns: string[]",
+          "values: number[][]",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "max?: number",
+          "aria-label: string",
+          "showLegend?: boolean = true",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "animate?: boolean = true"
+        ],
+        "BarList": [
+          "data: ChartPoint[]",
+          "headers?: { label: ReactNode; value: ReactNode }",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "initialIndex?: number = 0",
+          "animate?: boolean = true"
+        ],
+        "BulletChart": [
+          "data: ChartBullet[]",
+          "actualLabel?: string",
+          "targetLabel?: string",
+          "showLegend?: boolean = true",
+          "legendPosition?: Extract<ChartLegendPosition, top|bottom> = bottom",
+          "format?: ((value: number, row: ChartBullet) => string)|ChartFormatPreset",
+          "currency?: string",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "initialIndex?: number",
+          "animate?: boolean = true",
+          "palette?: primary|secondary = primary"
+        ],
+        "GaugeChart": [
+          "value: number",
+          "max?: number = 100",
+          "target?: number",
+          "actualLabel?: string",
+          "targetLabel?: string",
+          "caption?: ReactNode",
+          "size?: number = 240",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "showLegend?: boolean",
+          "legendPosition?: top|bottom|start|end = bottom",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "animate?: boolean = true",
+          "palette?: primary|secondary = primary"
+        ],
+        "FunnelChart": [
+          "data: ChartPoint[]",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "initialIndex?: number",
+          "animate?: boolean = true",
+          "palette?: primary|secondary = primary"
+        ],
+        "AreaChart": [
+          "data: ChartDatum[]",
+          "series: ChartSeries[]",
+          "type?: area|stacked = area",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "height?: number = 280",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "initialIndex?: number",
+          "showLegend?: boolean",
+          "legendPosition?: top|bottom = bottom",
+          "animate?: boolean = true",
+          "palette?: primary|secondary = primary"
+        ],
+        "GroupedBarChart": [
+          "data: ChartDatum[]",
+          "series: ChartSeries[]",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "height?: number = 280",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "initialIndex?: number",
+          "showLegend?: boolean = true",
+          "legendPosition?: top|bottom = bottom",
+          "animate?: boolean = true",
+          "palette?: primary|secondary = primary"
+        ],
+        "ComboChart": [
+          "data: ChartComboDatum[]",
+          "barLabel: string",
+          "lineLabel: string",
+          "format?: ((value: number) => string)|ChartFormatPreset",
+          "currency?: string",
+          "lineFormat?: ((value: number) => string)|ChartFormatPreset",
+          "lineMax?: number",
+          "height?: number = 280",
+          "aria-label: string",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "initialIndex?: number",
+          "showLegend?: boolean = true",
+          "legendPosition?: top|bottom = bottom",
+          "animate?: boolean = true",
+          "palette?: primary|secondary = primary"
+        ],
+        "ChartCard": [
+          "span?: Responsive<number|full>",
+          "rowSpan?: Responsive<number>",
+          "title: ReactNode",
+          "headingLevel?: 2|3|4 = 3",
+          "icon?: IconName|ReactNode",
+          "hint?: ReactNode",
+          "metricLabel?: ReactNode",
+          "description?: ReactNode (deprecated)",
+          "value?: ReactNode",
+          "onOpen?: () => void",
+          "openLabel?: string",
+          "ranges?: SegmentedOption[]",
+          "range?: string",
+          "onRangeChange?: (id: string) => void",
+          "rangesFullWidth?: boolean = true",
+          "theme?: shadow|default|pale|border|flat-border|on-container|solid|subtle|semi-pale = default",
+          "color?: neutral|brand|cyan|violet|green|yellow|orange|blue|purple|accent",
+          "surface?: default|alt",
+          "spacing?: md|sm|xs|medium|small|xsmall = medium",
+          "children: ReactNode",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ]
+      },
+      "do": [
+        "Keep a chart card to its title, the metric label over the value, and the chart; say what the chart counts, its source or how the figure is worked out in hint, the (i) after the title (Figma Show Hint), not in an extra line.",
+        "Let the tooltip and the active highlight follow the pointer: charts show none until a period is hovered or reached with the keyboard; set initialIndex only to call out one period in a static view.",
+        "Size a Donut or Radial by name, as Figma's Size: small 120 (a tile, several charts in a row; the centre shows the figure alone), medium 168 (a chart card, the default), large 240 (a wide card, the total beside the ring), xlarge 320 (a hero card) (harness: chart/ring-size-named). A stretched Chart Card grows the ring from there.",
+        "Always give the chart an aria-label that says what it shows and over which range (harness: chart/needs-name).",
+        "Format values for people (\`$23.4K\`, \`52 GB\`, \`1,990 h\`) with \`format\`.",
+        "Keep the legend whenever colour tells series, slices or rings apart (harness: chart/stack-needs-legend, chart/shares-need-legend, chart/series-need-legend) and the heatmap's Less → More scale (harness: chart/heatmap-needs-scale).",
+        "Mark a forecast \`projected\` so it reads as not earned yet; show a goal as a \`target\` track, not as another series.",
+        "Use the Segmented range switch in the card instead of separate charts per range, and key the chart by the range so it draws in again.",
+        "Turn on showAverage when the question is \\"above or below normal?\\"; leave it off when the trend itself is the point.",
+        "Rank a BarList yourself, largest first, and fold the tail into \\"Other\\" past 8 rows (harness: chart/bar-list-ranked, chart/bar-list-rows); keep a BulletChart to 1–4 goals (harness: chart/bullet-rows); pass a GaugeChart its \`max\` when the value isn't a percentage (harness: chart/gauge-in-range); give a FunnelChart 3–6 stages in order, each no larger than the one before (harness: chart/funnel-stages).",
+        "Give an AreaChart one series, or 2–4 with type=\\"stacked\\" (harness: chart/area-series-count); keep a GroupedBarChart to 2–3 series (harness: chart/grouped-series-count); name both measures of a ComboChart with barLabel and lineLabel (harness: chart/combo-needs-labels).",
+        "Lead the card with the figure the chart explains (\`value\`) and say what it is (\`description\`).",
+        "Write money as money: format=\\"currency\\" (currency=\\"EUR\\" for another currency) or a function on code pages; a Zen Studio page holds only text, so there the preset is the way to show \\"$128.4K\\".",
+        "Lead a chart with Sector/Secondary through palette=\\"secondary\\", never by passing the sector colours to color, activeColor or a series (harness: chart/palette-by-hand)."
+      ],
+      "dont": [
+        "Don't put an icon before a chart card's title (Figma Show Icon stays off): the title, the hint and the chart carry it.",
+        "Don't write the chart's description in metricLabel: it names the figure under it (\\"Invoiced so far in 2026\\"); the description belongs in hint.",
+        "Don't use a line for categories that aren't ordered in time.",
+        "Don't pick custom colours outside the chart palette unless a series has a fixed brand colour.",
+        "Don't put a chart where the user needs exact values; add a Table.",
+        "Don't start a bar's axis above zero or stretch a donut past ~7 slices.",
+        "Don't mix chart styles on one screen: every chart takes the shared grid, labels, Tooltip, legend and motion."
+      ],
+      "rules": [
+        "card/color-ignored",
+        "card/surface-ignored",
+        "card/solid-color",
+        "card/pale-on-canvas-default",
+        "theme/box-on-canvas",
+        "theme/mixed-elevation",
+        "chart/stack-needs-legend",
+        "chart/needs-name",
+        "chart/shares-need-legend",
+        "chart/ring-size-named",
+        "chart/heatmap-needs-scale",
+        "chart/bar-list-rows",
+        "chart/bar-list-ranked",
+        "chart/bullet-rows",
+        "chart/gauge-in-range",
+        "chart/funnel-stages",
+        "chart/series-need-legend",
+        "chart/area-series-count",
+        "chart/grouped-series-count",
+        "chart/combo-needs-labels",
+        "chart/palette-by-hand",
+        "api/deprecated-prop",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "layout",
+      "title": "Layout (Stack, Grid, Box, Container)",
+      "file": "docs/guidelines/layout.md",
+      "apiFile": "docs/api/layout.json",
+      "figma": "Auto layout + Spacing/Gap, Spacing/Padding, Corner-Radius variables",
+      "import": "import { Stack, Grid, Box, Container } from \\"@zen-ds/react\\";",
+      "purpose": "Token-based layout primitives: Stack (one direction), Grid (columns), Box (a frame without auto layout) and Container (page width and margin). Stack, Grid and Box are Figma's frames: each takes the fill (background layer), stroke, corner radius, effect style, opacity, rotation and flip, so an auto layout frame with a fill is one Stack. They replace hand-written flex/grid CSS so spacing always comes from the Figma scale.",
+      "use": [
+        "Stacking sections, fields or cards (Stack, gap md–lg).",
+        "Toolbars and button rows (Stack direction=\\"row\\", align center, justify between).",
+        "Card and tile grids that reflow (Grid minColumnWidth) or form columns (Grid columns={{ mobile: 1, desktop: 2 }}).",
+        "A dashboard's widgets in one grid: Grid columns={{ desktop: 12, tablet: 6 }} with span on each widget (KPIs 3, a hero chart 8 beside a companion 4).",
+        "Wells and plain panels (Box surface + padding).",
+        "A panel that lays out its content, Figma's auto layout frame with a fill: one Stack (or Grid) with surface, padding, gap and radius.",
+        "Page content width with the breakpoint margin (Container).",
+        "A structure that changes with the breakpoint: a row that stacks on phones (Stack direction={{ desktop: \\"row\\", mobile: \\"column\\" }}), a side panel that drops on phones (hideOn={[\\"mobile\\"]})."
+      ],
+      "avoid": [
+        "A clickable or selectable tile → Card.",
+        "Rows of data → List/ListItem or Table.",
+        "A modal or sheet surface → Dialog, SidePanel, BottomSheet.",
+        "Separating groups with lines → Divider."
+      ],
+      "props": {
+        "Stack": [
+          "width?: hug|fill|number",
+          "minWidth?: number",
+          "maxWidth?: number",
+          "alignSelf?: start|center|end|stretch",
+          "height?: hug|fill|number",
+          "minHeight?: number",
+          "maxHeight?: number",
+          "span?: Responsive<number|full>",
+          "rowSpan?: Responsive<number>",
+          "position?: static|absolute",
+          "constraintX?: left|right|left-right|center",
+          "constraintY?: top|bottom|top-bottom|center",
+          "insetTop?: ZenPadding|number",
+          "insetRight?: ZenPadding|number",
+          "insetBottom?: ZenPadding|number",
+          "insetLeft?: ZenPadding|number",
+          "sticky?: top|bottom",
+          "radiusTopLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusTopRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "cornerSmoothing?: number",
+          "image?: string",
+          "imageFit?: fill|fit|crop|tile",
+          "imageCrop?: { x: number; y: number; width: number; height: number }",
+          "imageScale?: number",
+          "gradient?: ZenGradient",
+          "surface?: BoxSurface|ShapeFill = none",
+          "border?: none|pale|subtle = none",
+          "borderWeight?: number",
+          "borderSides?: all|top|right|bottom|left",
+          "borderStyle?: solid|dashed",
+          "radius?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "opacity?: number",
+          "blendMode?: pass-through|normal|darken|multiply|plus-darker|color-burn|lighten|screen|plus-lighter|color-dodge|overlay|soft-light|hard-light|difference|exclusion|hue|saturation|color|luminosity",
+          "rotation?: number",
+          "flip?: horizontal|vertical|both",
+          "effectStyle?: Shadow/Bottom/Level-1|Shadow/Bottom/Level-2|Shadow/Bottom/Level-3|Shadow/Bottom/Level-4|Shadow/Top/Level-1|Shadow/Top/Level-2|Shadow/Top/Level-3|Shadow/Top/Level-4|Effect/Overlay",
+          "modes?: { theme?: light|dark; componentTheme?: ZenComponentTheme; density?: ZenDensity; radius?: ZenRadius; emphasis?: ZenEmphasis; breakpoint?: Exclude<ZenBreakpoint, auto>; typography?: ZenTypography; brand?: ZenBrand; }",
+          "hideOn?: ResponsiveBreakpoint[]",
+          "direction?: Responsive<column|row> = column",
+          "gap?: Responsive<none|ZenScaleInput|giant|xgiant|2xgiant> = md",
+          "align?: Responsive<start|center|end|stretch|baseline>",
+          "justify?: Responsive<start|center|end|between|around>",
+          "wrap?: Responsive<boolean> = false",
+          "clip?: boolean = false",
+          "scroll?: x|y",
+          "fillChildren?: boolean = false",
+          "padding?: Responsive<none|ZenScaleInput|4xl|ZenMargin>",
+          "paddingX?: Responsive<none|ZenScaleInput|4xl|ZenMargin>",
+          "paddingY?: Responsive<none|ZenScaleInput|4xl|ZenMargin>",
+          "as?: div|section|article|aside|header|footer|main|nav|form|fieldset|ul|ol|li = div",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "Grid": [
+          "width?: hug|fill|number",
+          "minWidth?: number",
+          "maxWidth?: number",
+          "alignSelf?: start|center|end|stretch",
+          "height?: hug|fill|number",
+          "minHeight?: number",
+          "maxHeight?: number",
+          "span?: Responsive<number|full>",
+          "rowSpan?: Responsive<number>",
+          "position?: static|absolute",
+          "constraintX?: left|right|left-right|center",
+          "constraintY?: top|bottom|top-bottom|center",
+          "insetTop?: ZenPadding|number",
+          "insetRight?: ZenPadding|number",
+          "insetBottom?: ZenPadding|number",
+          "insetLeft?: ZenPadding|number",
+          "sticky?: top|bottom",
+          "radiusTopLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusTopRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "cornerSmoothing?: number",
+          "image?: string",
+          "imageFit?: fill|fit|crop|tile",
+          "imageCrop?: { x: number; y: number; width: number; height: number }",
+          "imageScale?: number",
+          "gradient?: ZenGradient",
+          "surface?: BoxSurface|ShapeFill = none",
+          "border?: none|pale|subtle = none",
+          "borderWeight?: number",
+          "borderSides?: all|top|right|bottom|left",
+          "borderStyle?: solid|dashed",
+          "radius?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "opacity?: number",
+          "blendMode?: pass-through|normal|darken|multiply|plus-darker|color-burn|lighten|screen|plus-lighter|color-dodge|overlay|soft-light|hard-light|difference|exclusion|hue|saturation|color|luminosity",
+          "rotation?: number",
+          "flip?: horizontal|vertical|both",
+          "effectStyle?: Shadow/Bottom/Level-1|Shadow/Bottom/Level-2|Shadow/Bottom/Level-3|Shadow/Bottom/Level-4|Shadow/Top/Level-1|Shadow/Top/Level-2|Shadow/Top/Level-3|Shadow/Top/Level-4|Effect/Overlay",
+          "modes?: { theme?: light|dark; componentTheme?: ZenComponentTheme; density?: ZenDensity; radius?: ZenRadius; emphasis?: ZenEmphasis; breakpoint?: Exclude<ZenBreakpoint, auto>; typography?: ZenTypography; brand?: ZenBrand; }",
+          "hideOn?: ResponsiveBreakpoint[]",
+          "columns?: Responsive<number|string>",
+          "minColumnWidth?: number|string = 240",
+          "gap?: Responsive<none|ZenScaleInput|giant|xgiant|2xgiant> = md",
+          "rowGap?: Responsive<none|ZenScaleInput|giant|xgiant|2xgiant>",
+          "columnGap?: Responsive<none|ZenScaleInput|giant|xgiant|2xgiant>",
+          "align?: start|center|end|stretch",
+          "stackBelow?: number",
+          "padding?: Responsive<none|ZenScaleInput|4xl|ZenMargin>",
+          "as?: div|section|article|aside|header|footer|main|nav|form|fieldset|ul|ol|li = div",
+          "children?: ReactNode",
+          "clip?: boolean = false",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "Box": [
+          "width?: hug|fill|number",
+          "minWidth?: number",
+          "maxWidth?: number",
+          "alignSelf?: start|center|end|stretch",
+          "height?: hug|fill|number",
+          "minHeight?: number",
+          "maxHeight?: number",
+          "span?: Responsive<number|full>",
+          "rowSpan?: Responsive<number>",
+          "position?: static|absolute",
+          "constraintX?: left|right|left-right|center",
+          "constraintY?: top|bottom|top-bottom|center",
+          "insetTop?: ZenPadding|number",
+          "insetRight?: ZenPadding|number",
+          "insetBottom?: ZenPadding|number",
+          "insetLeft?: ZenPadding|number",
+          "sticky?: top|bottom",
+          "effectStyle?: Shadow/Bottom/Level-1|Shadow/Bottom/Level-2|Shadow/Bottom/Level-3|Shadow/Bottom/Level-4|Shadow/Top/Level-1|Shadow/Top/Level-2|Shadow/Top/Level-3|Shadow/Top/Level-4|Effect/Overlay",
+          "clip?: boolean",
+          "radiusTopLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusTopRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "cornerSmoothing?: number",
+          "image?: string",
+          "imageFit?: fill|fit|crop|tile",
+          "imageCrop?: { x: number; y: number; width: number; height: number }",
+          "imageScale?: number",
+          "gradient?: ZenGradient",
+          "surface?: BoxSurface|ShapeFill = none",
+          "border?: none|pale|subtle = none",
+          "borderWeight?: number",
+          "borderSides?: all|top|right|bottom|left",
+          "borderStyle?: solid|dashed",
+          "radius?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "opacity?: number",
+          "blendMode?: pass-through|normal|darken|multiply|plus-darker|color-burn|lighten|screen|plus-lighter|color-dodge|overlay|soft-light|hard-light|difference|exclusion|hue|saturation|color|luminosity",
+          "rotation?: number",
+          "flip?: horizontal|vertical|both",
+          "modes?: { theme?: light|dark; componentTheme?: ZenComponentTheme; density?: ZenDensity; radius?: ZenRadius; emphasis?: ZenEmphasis; breakpoint?: Exclude<ZenBreakpoint, auto>; typography?: ZenTypography; brand?: ZenBrand; }",
+          "hideOn?: ResponsiveBreakpoint[]",
+          "padding?: Responsive<none|ZenScaleInput|4xl|ZenMargin>",
+          "paddingX?: Responsive<none|ZenScaleInput|4xl|ZenMargin>",
+          "paddingY?: Responsive<none|ZenScaleInput|4xl|ZenMargin>",
+          "scroll?: x|y",
+          "group?: boolean",
+          "mask?: boolean",
+          "as?: div|section|article|aside|header|footer|main|nav|form|fieldset|ul|ol|li = div",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "Container": [
+          "maxWidth?: sm|md|lg|xl|full = lg",
+          "gutter?: boolean = true",
+          "as?: div|section|article|aside|header|footer|main|nav|form|fieldset|ul|ol|li = div",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "Build page structure with Stack and Grid and pick the gap by the relationship, the same step everywhere: 2xs inside one inline item, xs a thing and its label or a toolbar row, sm a group of Buttons or choices, md blocks inside one surface and stacked form fields, lg columns and groups inside a surface, xl page sections (Figma Master-Layout).",
+        "Step up one level at least between groups: the gap between groups is always larger than the gap inside them.",
+        "Use Stack direction=\\"row\\" with justify=\\"between\\" for a title + actions row.",
+        "Use Grid minColumnWidth for card grids so they reflow from phone to desktop.",
+        "Put a main column next to an aside with Grid columns={{ mobile: 1, desktop: \\"2fr 1fr\\" }} align=\\"start\\"; on phones the aside moves under the main column.",
+        "Lay a dashboard's widgets in one Grid columns={12} with span, every row adding up to 12 (KPIs 3 · 3 · 3 · 3, a hero 8 beside a companion 4), and give the narrower breakpoints their own spans (tablet: KPIs 3 of 6, the hero \\"full\\"), so no row leaves a hole (skills/zen-component-usage/references/dashboard-layout.md).",
+        "Put page content in a Container so its margin follows the breakpoint.",
+        "Use per-breakpoint values for structure (direction, columns, wrap, hideOn on a side panel) and leave sizes to tokens and modes: gap and padding steps, page margins and type already follow the breakpoint and density, so a per-breakpoint gap or padding is for a structure that changes with it.",
+        "Fill a frame with a colour other than a background layer (surface=\\"accent-solid\\", \\"support-blue-pale\\") only for a deliberate band, tile or hero, and give its text the content colour that reads on it (On-Accent or Inverse on a Solid fill, the family's Strongest on a Pale one): Text and Icon don't change by themselves.",
+        "Give a frame a surface only when it really is a separate layer; a Surface frame on a white (Alt) canvas needs border=\\"pale\\".",
+        "Put the fill, stroke and corners of an auto layout frame on the Stack or Grid itself (Figma's frame with a fill is one layer): <Stack surface=\\"surface\\" padding=\\"lg\\" gap=\\"md\\" radius=\\"lg\\">, not a Box around a Stack.",
+        "Size like Figma auto layout: Hug for content-sized pieces, Fill for what takes the rest of a row or the full width (a main column; a Search next to buttons or filters goes in a Box width=\\"fill\\" maxWidth={240}, since Search has no sizing props and a toolbar Search is at most 240px wide), maxWidth to cap a Fill line of text; use Fixed (a number) only for widths that really are fixed, such as a side column or a preview frame.",
+        "Pin a media overlay with position=\\"absolute\\" and a constraint on token insets: a corner action on a photo is constraintX=\\"right\\" insetRight=\\"sm\\" constraintY=\\"top\\" insetTop=\\"sm\\"; a caption bar is constraintX=\\"left-right\\" constraintY=\\"bottom\\".",
+        "Put background media first and the content after it: the media is absolute (left-right × top-bottom), and the later in-flow content paints above it (Figma auto layout \\"Last on top\\").",
+        "Lift a Surface panel on Canvas/Default with effectStyle=\\"Shadow/Bottom/Level-1\\" and no border: elevation follows the Sidebar, and it is the Card shadow.",
+        "Round only the top corners of top media to the container radius (radiusTopLeft and radiusTopRight), or clip the container; write radius plus only the corners that differ."
+      ],
+      "dont": [
+        "Don't write display:flex / gap: 13px CSS for layout; use Stack/Grid and the scale.",
+        "Don't fix widths and heights in px to make a layout look right at one screen size; Hug and Fill reflow, Fixed does not (and a Fixed child never shrinks in a row).",
+        "Don't space the same relationship differently on different screens, or override a component's own padding or gap.",
+        "Don't make a Box clickable; clickable tiles are Card (or a Box with border=\\"subtle\\" and role=\\"button\\") (harness: box/border-matches-action).",
+        "Don't paint Canvas, Flat or Container on a Box: Canvas is the page, Flat is navigation, Container is modals and sheets.",
+        "Don't nest Containers.",
+        "Don't hide a frame on every breakpoint (hideOn={[\\"desktop\\", \\"tablet\\", \\"mobile\\"]}): it never shows, so delete it; and don't keep two copies of one part hidden in turn when a per-breakpoint direction or columns changes the one part.",
+        "Don't fill a hole in a spanned Grid with CSS order or grid-auto-flow dense: the reading order would no longer match what people see; change the spans or move a cell.",
+        "Don't use position=\\"absolute\\" for what gap, justify or alignSelf can do: an absolute layer leaves the flow and no longer reflows with its siblings.",
+        "Don't place status dots, badges or Card sub-actions by hand with absolute layers; they are component props (Avatar status, BadgeCounter, Card subAction).",
+        "Don't put a shadow on a tinted fill (Subtle, Pale, Surface-Alt) or on a Canvas/Alt page; there a closed border separates the box.",
+        "Don't write style={{ top }} or raw top/right/bottom/left/inset CSS in examples and templates; pin the layer with position, constraints and token insets (style-guard: position/token).",
+        "Don't mix radius=\\"full\\" with a finite corner (radius=\\"full\\" radiusBottomRight=\\"xs\\"): full is 1000px, so the browser scales every corner down to fit and the small corner renders square. Use a finite radius (radius=\\"xl\\" radiusBottomRight=\\"xs\\"); full mixes only with none (harness: radius/full-mixed)."
+      ],
+      "rules": [
+        "search/toolbar-width",
+        "box/border-matches-action",
+        "layout/constraint-needs-absolute",
+        "layout/inset-not-read",
+        "layout/absolute-fill",
+        "layout/stretch-ignores-size",
+        "layout/absolute-align-self",
+        "layout/absolute-parent",
+        "box/effect-needs-surface",
+        "box/blur-needs-tint",
+        "box/shadow-no-border",
+        "box/dashed-is-subtle",
+        "box/group-no-look",
+        "layout/opacity-percent",
+        "radius/redundant-corners",
+        "radius/full-mixed",
+        "shape/px-offset-in-auto-layout",
+        "chip/row-gap",
+        "tag/row-gap",
+        "badge/row-gap",
+        "layout/use-stack",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "text",
+      "title": "Text & Heading",
+      "file": "docs/guidelines/text.md",
+      "apiFile": "docs/api/text.json",
+      "figma": "Text styles (36) + Color/Content variables",
+      "import": "import { Text, Heading, TextRun } from \\"@zen-ds/react\\";",
+      "purpose": "Copy in the Figma text styles and Zen content colours. Heading renders a real h1–h6 whose level follows the page outline; Text covers paragraphs, labels, captions and inline copy; TextRun gives some of a text's words a style of their own (Figma's mixed styles).",
+      "use": [
+        "Page and section titles (Heading level + an optional textStyle).",
+        "Descriptions and meta lines in Body/Small (Text tone=\\"base\\" or \\"light\\"); Caption text always in Light: <Text textStyle=\\"Caption/Regular\\" tone=\\"light\\"> (a colour's Light for an error, the Lights group's Base; harness text/caption-light, the user 2026-10-26).",
+        "Status text in a colour family (tone positive-base / negative-strongest / warning-base / info-base / accent-base), or a Support colour (support-blue-strongest).",
+        "Counts in copy: plural(n, \\"file\\")."
+      ],
+      "avoid": [
+        "A title inside a component that has its own title prop (Dialog, Card header, EmptyState, TopNavigation) → use that prop.",
+        "A link → Link.",
+        "A label for a form field → the field's label prop.",
+        "Long-form rich content → your content renderer, styled with the tokens."
+      ],
+      "props": {
+        "Text": [
+          "width?: hug|fill|number",
+          "minWidth?: number",
+          "maxWidth?: number",
+          "alignSelf?: start|center|end|stretch",
+          "height?: hug|fill|number",
+          "minHeight?: number",
+          "maxHeight?: number",
+          "textStyle?: keyof typeof typographyStyles = Body/Base/Regular",
+          "tone?: ContentTone = strongest",
+          "as?: p|span|div|strong|em|small|label|li|dt|dd|figcaption|legend|code|time = p",
+          "truncate?: boolean|number",
+          "align?: start|center|end|justify",
+          "verticalAlign?: top|middle|bottom",
+          "wrap?: boolean = true",
+          "tabularNumbers?: boolean = false",
+          "htmlFor?: string",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "Heading": [
+          "width?: hug|fill|number",
+          "minWidth?: number",
+          "maxWidth?: number",
+          "alignSelf?: start|center|end|stretch",
+          "height?: hug|fill|number",
+          "minHeight?: number",
+          "maxHeight?: number",
+          "level?: (typeof headingLevels)[number] = 2",
+          "textStyle?: keyof typeof typographyStyles",
+          "tone?: ContentTone = strongest",
+          "truncate?: boolean|number",
+          "align?: start|center|end|justify",
+          "verticalAlign?: top|middle|bottom",
+          "wrap?: boolean = true",
+          "tabularNumbers?: boolean = false",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLHeadingElement>"
+        ],
+        "TextRun": [
+          "bold?: boolean = false",
+          "italic?: boolean = false",
+          "underline?: boolean = false",
+          "strikethrough?: boolean = false",
+          "tone?: ContentTone",
+          "textStyle?: keyof typeof typographyStyles",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLSpanElement>"
+        ]
+      },
+      "do": [
+        "Give a readout that changes in place (a zoom %, \\"3 of 12\\", a quantity between − and +) tabularNumbers and a minWidth, so the controls beside it stay put; keep a time or amount beside a row on one line with wrap={false}.",
+        "Colour emoji take the alpha of their text colour, so one in a light tone (Content/Neutral/Base or Light: captions, DescriptionList terms, muted text) renders faded: wrap the emoji alone in an opaque span, <Text as=\\"span\\" textStyle=… tone=\\"strongest\\">👋</Text>, and keep the words in the light tone (Zen has no Emoji component).",
+        "Give every page or screen exactly one h1, present at all times, that names it and matches document.title (plus the app name). Where the title is shown large (PageHeader, a phone large title) it is Heading/1, like the Figma Master-Layout page title, or a larger Display / Display-Extra style on an emphasis page (a home, a welcome, a storefront), never a smaller style (harness: heading/h1-is-heading-1); a compact app bar title is the screen's h1 and keeps its bar style (Body/Extra/Bold).",
+        "Follow the content hierarchy on the Typography page: page titles h1 Heading/1 (or larger: Display, Display-Extra); sections (a group of cards, a table, a list) h2 Heading/4; card and widget titles one level below the nearest heading above (h3 under a section, h2 right under the page title), always Heading/Subheading; a page title inside a tab (PageHeader headingLevel 2) h2 Heading/2; list group headers one level below the nearest heading above, Body/Small/Bold in tone \\"base\\" (a kicker label); overlay titles h2 by default (h1 also accepted), never Heading/1. On a phone the master screen's large title and a child screen's compact bar title are the h1, so content starts at h2 (audit: outline).",
+        "Step down one level at a time (h1 → h2 → h3); going back up may jump (h4 → h2). Every page or screen starts at h1; a component's headings take their level from where it is placed (headingLevel); fixed regions (Sidebar, Drawer) keep their level on every page.",
+        "Give the same kind of content the same style on a page, whatever its level, and mark up content that looks subordinate one level deeper.",
+        "Separate a section from the cards under it with spacing and containment (the card surface), not with a bigger style.",
+        "Emphasise inside a level with weight (Regular → Medium → Bold) and quiet secondary text with tone (light → base). Sizes stay as they are (a Zen rule; Apple also allows size). When weight carries a state (unread, new), say it in text too.",
+        "Use tone=\\"base\\" for secondary copy and Body/Small meta, and \\"light\\" only for tertiary meta (timestamps, hints); Caption is always \\"light\\".",
+        "Use Text as=\\"span\\" inside a line of other text or a flex row; the default p is a block.",
+        "Pluralise counts with plural(): \\"1 member\\", \\"12 members\\" (harness: copy/plural-count).",
+        "Mark the few words that need weight or colour inside a sentence with TextRun (<Text>Renews on <TextRun bold>Nov 2</TextRun></Text>), so the sentence stays one text for screen readers and translation; a link inside it is a Link."
+      ],
+      "dont": [
+        "Don't pick a heading level for its size; set textStyle instead. A content h1 (the page title shown large) is never smaller than Heading/1: Heading/1, or a Display / Display-Extra style on an emphasis page.",
+        "Don't make a value (metric, price, count) a heading.",
+        "Don't let a heading look larger than the heading it sits under inside one content area (the page body, a card, an overlay); an app bar title and an overlay title are compared only within their own layer.",
+        "Don't colour body text with a colour family's Light token or a raw hex; use tone.",
+        "Don't leave a Caption <Text> without tone=\\"light\\": with no tone it renders Strongest (harness text/caption-light). Only text on a Solid or Subtle fill follows the fill, and a main value standing alone (a quick action's name under its IconButton, a slot's time) keeps its tone (zen-allow-caption-light with the reason where the harness cannot see it).",
+        "Don't truncate essential information without another way to read it (a tooltip or detail view).",
+        "Don't use TextRun outside a Text or Heading, or to set a whole text's style (set the Text's textStyle and tone instead).",
+        "Don't underline words to make them look like a link; a link is a Link."
+      ],
+      "rules": [
+        "text-run/inside-text",
+        "flag/no-emoji-flag",
+        "content/lights-no-light-text",
+        "text/caption-light",
+        "theme/on-solid-content",
+        "heading/h1-is-heading-1",
+        "text/title-strongest",
+        "table/title-heading-4",
+        "badge/count-text-uses-counter",
+        "text/use-text",
+        "copy/plural-count",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "app-shell",
+      "title": "App Shell",
+      "file": "docs/guidelines/app-shell.md",
+      "apiFile": "docs/api/app-shell.json",
+      "figma": "◇ Master-Layout AppShell patterns (16254:1057): Pattern/AppShell/Desktop (16258:1857), Pattern/AppShell/Mobile (16261:136204), Header/AppShell (16243:290461), .Primitives/AppShell/Pane (16254:1099), Action-Bar/Mobile (16326:6489); Header/Action-Item (12280:19532) + Notification-Dot (4116:21789)",
+      "import": "import { AppShell, AppShellHeader, AppShellPane, AppShellAction, AppShellAccount } from \\"@zen-ds/react\\";",
+      "purpose": "The frame of an app, built on Figma's AppShell patterns. From 1024px (desktops, iPad landscape) a desktop pattern: Sidebar · List-Detail · Top-Bar · Workspace · Docs · Focus · Grid, with Header/AppShell, panes, progress, a docked side panel and floating actions. Narrower, with mobile parts (phones, iPad portrait), a mobile pattern: the TopNavigation as a Bar, a Band with a hero, a Band-Sheet or over Media, then the Tab-Bar, a floating glass bar or an Action bar. Without mobile parts a narrow shell keeps its header and opens the Sidebar as a modal drawer. The Body pads Margin-Comfortable, so the page needs no Container for the margins.",
+      "use": [
+        "Every app screen: one AppShell at the root, inside ZenProvider.",
+        "Navigation between a few roots → pattern=\\"sidebar\\" (the default); a list beside its detail (inbox, requests) → \\"list-detail\\"; one company or product without navigation → \\"top-bar\\"; tools around a canvas → \\"workspace\\"; reading → \\"docs\\"; one task with steps → \\"focus\\"; the Sidebar workspace drawn in lines (dense dashboards, analytics, admin) → \\"grid\\".",
+        "A phone or an upright iPad → topNavigation with bottomNavigation (roots) or actionBar (a task's actions); a brand band → mobileTop=\\"band\\" with hero; a profile or a summary rising over colour → \\"band-sheet\\"; a photo, video or map → \\"media\\" with backdrop.",
+        "Header icon actions with an unread dot or count → AppShellAction; the account menu → Menu with an AppShellAccount trigger."
+      ],
+      "avoid": [
+        "Marketing pages → Container + your own header.",
+        "A modal flow → Dialog or SidePanel type=\\"modal\\".",
+        "Page actions (Submit, Export, New) → the PageHeader actions in the header's main, not its top row.",
+        "A second shell inside a pane or a card → one AppShell per screen."
+      ],
+      "props": {
+        "AppShell": [
+          "pattern?: sidebar|list-detail|top-bar|workspace|docs|focus|grid = sidebar",
+          "collapse?: header|sidebar|none = header",
+          "sidebar?: ReactNode",
+          "header?: ReactNode",
+          "leadingPane?: ReactNode",
+          "trailingPane?: ReactNode",
+          "sidePanel?: ReactNode",
+          "progress?: ReactNode",
+          "floatingActions?: ReactNode",
+          "banner?: ReactNode",
+          "canvas?: default|alt|flat = default",
+          "mobileTop?: bar|band|band-sheet|media = bar",
+          "band?: subtle|pale|soft|accent = subtle",
+          "topNavigation?: ReactNode",
+          "hero?: ReactNode",
+          "backdrop?: ReactNode",
+          "bottomNavigation?: ReactNode",
+          "actionBar?: ReactNode",
+          "sidebarCollapsed?: boolean",
+          "defaultSidebarCollapsed?: boolean",
+          "onSidebarCollapsedChange?: (collapsed: boolean) => void",
+          "navOpen?: boolean",
+          "defaultNavOpen?: boolean = false",
+          "onNavOpenChange?: (open: boolean) => void",
+          "navLabel?: string",
+          "mainId?: string",
+          "layout?: auto|AppShellLayout = auto",
+          "children?: ReactNode",
+          "bodyGap?: none|ZenScaleInput|giant|xgiant|2xgiant",
+          "bodyPaddingX?: none|ZenScaleInput|4xl|ZenMargin",
+          "bodyPaddingY?: none|ZenScaleInput|4xl|ZenMargin",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "AppShellHeader": [
+          "leading?: ReactNode",
+          "center?: ReactNode",
+          "actions?: ReactNode",
+          "main?: ReactNode",
+          "sections?: ReactNode",
+          "theme?: default|border-divider|borderless",
+          "density?: medium|small",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "AppShellPane": [
+          "title?: ReactNode",
+          "headingLevel?: 2|3|4 = 2",
+          "action?: ReactNode",
+          "theme?: shadow|default|border|flat-border|pale|subtle|on-container|canvas = shadow",
+          "surface?: default|alt = default",
+          "children?: ReactNode",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ],
+        "AppShellAction": [
+          "icon: IconName|ReactNode",
+          "aria-label: string",
+          "count?: number",
+          "dot?: boolean = false",
+          "tone?: default|active|accent = default",
+          "appearance?: tertiary|flat = tertiary",
+          "tooltip?: ReactNode|false",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLButtonElement>"
+        ],
+        "AppShellAccount": [
+          "name: string",
+          "src?: string",
+          "theme?: Exclude<AvatarTheme, photo> = neutral",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLButtonElement>"
+        ]
+      },
+      "do": [
+        "Put one AppShell at the root of each app screen, inside ZenProvider, and pick the pattern from the screen's job (see Use).",
+        "Never leave a desktop header's top row empty (the user 2026-10-24): Breadcrumbs or a Search on the left (leading), a Search in the centre (center, up to 400) when it helps, and the utilities on the right (actions): help, notifications (AppShellAction with its count), the account Menu last. A header that is its Main row alone puts the Sidebar toggle in the Sidebar, collapse=\\"sidebar\\" (harness: app-shell/top-row-filled).",
+        "With pattern=\\"grid\\", build the page from Boxes and Flat Cards (MetricCard, ChartCard and Card take theme=\\"default\\", no shadow) on the grey Canvas, and give Subtle only to a metric card that should stand out (◇ Master-Layout Rule, 16823:85229).",
+        "One elevation per screen, set by the Sidebar: Canvas default (grey) + the default Sidebar (Surface + shadow) + Shadow cards and panes; Canvas alt (white) + a Sidebar on the canvas (shadow={false}) + bordered cards and panes (theme=\\"border\\"); Canvas flat + a Flat Sidebar + Flat-Border cards. Never a shadowed Sidebar on a white Canvas (harness theme/mixed-elevation, theme/navigation-surface).",
+        "Lead the header's top row with Breadcrumbs (master={false} beside the toggle) or a Search, and keep its right side to utilities in this order: a plan Badge, AppShellAction buttons, the account menu last.",
+        "Put the page's PageHeader in the header's main (one h1) and its views (Tabs) in sections; the Body holds the content at the page margin, with no Container.",
+        "Give both side panes the same width (workspace and docs size them for you) and one theme.",
+        "Show unread items on the action itself (AppShellAction count or dot) so the count is also in its accessible name.",
+        "Store the rail state from onSidebarCollapsedChange so the Sidebar opens the way people left it.",
+        "For an app that runs on phones, give the shell its mobile parts mapped from the header: Sidebar rows → BottomNavigation (up to 5; more → the first 4 + More), Breadcrumbs → Back on a child screen, the PageHeader title → the TopNavigation title (large on a root), at most 3 trailing actions, the account → the avatar on a root (component-usage-rules §17)."
+      ],
+      "dont": [
+        "Don't build your own sidebar + main flex layout, your own panes or your own drawer.",
+        "Don't put primary page actions in the header's top row (harness: app-shell/primary-in-top-bar).",
+        "Don't put a Master crumb right after the header's collapse toggle: master={false}, or collapse=\\"sidebar\\" (harness: app-shell/collapse-beside-master-crumb).",
+        "Don't give a pattern a part it does not draw, such as a trailingPane on sidebar (harness: app-shell/pattern-parts).",
+        "Don't nest AppShells (harness: app-shell/nested).",
+        "Don't repeat the Breadcrumbs in the PageHeader when the top row shows them (harness: app-shell/breadcrumbs-once).",
+        "Don't force layout in an app (harness: app-shell/forced-layout).",
+        "Don't put the PageHeader in the Body when the shell has a topNavigation: on a phone it stays beside the bar's title, two h1s (harness: app-shell/page-header-in-main).",
+        "Don't give the phone bar other words than the PageHeader title (harness: app-shell/top-navigation-title)."
+      ],
+      "rules": [
+        "icon-button/needs-action",
+        "app-shell/primary-in-top-bar",
+        "app-shell/top-row-filled",
+        "app-shell/nested",
+        "app-shell/breadcrumbs-once",
+        "app-shell/forced-layout",
+        "app-shell/page-header-in-main",
+        "app-shell/top-navigation-title",
+        "app-shell/collapse-beside-master-crumb",
+        "app-shell/pattern-parts",
+        "theme/mixed-boxes",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler"
+      ]
+    },
+    {
+      "slug": "page-header",
+      "title": "Page Header",
+      "file": "docs/guidelines/page-header.md",
+      "apiFile": "docs/api/page-header.json",
+      "figma": "◇ Master-Layout page title Heading/1 + Spacing, with Breadcrumbs, Button, Badge and Tabs",
+      "import": "import { PageHeader } from \\"@zen-ds/react\\";",
+      "purpose": "The top of an app page: breadcrumbs or Back, the h1 title with its meta and actions, a description and optional section tabs.",
+      "use": [
+        "The first element of every app page (list, detail, settings, overview).",
+        "Detail pages that need Back and section Tabs."
+      ],
+      "avoid": [
+        "Section titles inside a page → Heading level 2.",
+        "Titles of dialogs, sheets and cards → their own title props.",
+        "Phone screens with a navigation bar → TopNavigation."
+      ],
+      "props": {
+        "PageHeader": [
+          "title: ReactNode",
+          "childTitle?: ReactNode",
+          "description?: ReactNode",
+          "breadcrumbs?: ReactNode",
+          "eyebrow?: ReactNode",
+          "actions?: ReactNode",
+          "meta?: ReactNode",
+          "trailing?: ReactNode",
+          "tabs?: ReactNode",
+          "back?: PageHeaderBack",
+          "headingLevel?: 1|2 = 1",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "Use exactly one PageHeader (one h1) per page.",
+        "Set document.title to the title, then the app name (\\"Invoices · Acme\\"), whenever the page changes (WCAG 2.4.2).",
+        "Start the page's sections at h2 Heading/4; a card right under the PageHeader takes an h2 in Heading/Subheading.",
+        "Order actions Tertiary first, Primary last, and keep one Primary (harness: page-header/one-primary).",
+        "Name Back after the destination (\\"Projects\\"), with the chevron icon; it is visible text (an icon-only TopNavigation Back is labelled \\"Back\\").",
+        "Keep the description to one or two sentences."
+      ],
+      "dont": [
+        "Don't put more than one Primary in actions.",
+        "Don't use a heading level lower than 2 or skip the h1.",
+        "Don't repeat the title in the description."
+      ],
+      "rules": [
+        "page-header/one-primary",
+        "api/overrides-studio-only",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "dashboard-header",
+      "title": "Dashboard Header",
+      "file": "docs/guidelines/dashboard-header.md",
+      "apiFile": "docs/api/dashboard-header.json",
+      "figma": "◇ Master-Layout Primitives/Dashboard/Header (4122:33402): Type Control-Bar · Navigation · Main · Custom",
+      "import": "import { DashboardHeader } from \\"@zen-ds/react\\";",
+      "purpose": "One row of a dashboard page's header: a control bar (Search, filter Chips, a result count and the page's actions), a navigation bar (Breadcrumbs, notifications and the account), the page title row or your own row.",
+      "use": [
+        "The toolbar above a table or a list: Search, filters and the page's actions (type control-bar).",
+        "A dashboard page's navigation bar outside an AppShell: where the page is, then notifications and the account (type navigation).",
+        "A row of your own between the header rows, e.g. a period Segmented and a date range (type custom).",
+        "Converting a Figma Header/Dashboard: every Primitives/Dashboard/Header row keeps its Type."
+      ],
+      "avoid": [
+        "The app frame's top row inside an AppShell → AppShellHeader leading · center · actions.",
+        "A page title with breadcrumbs, Back or section tabs → PageHeader (type main renders the same row without them).",
+        "Phone screens → TopNavigation and the mobile filter row (Chip › Mobile filter row).",
+        "A toolbar inside a card or a table widget → a Stack in the card's header."
+      ],
+      "props": {
+        "DashboardHeader": [
+          "type?: navigation|main|control-bar|custom = control-bar",
+          "leading?: ReactNode",
+          "center?: ReactNode",
+          "trailing?: ReactNode",
+          "search?: ReactNode",
+          "controls?: ReactNode",
+          "subheading?: ReactNode",
+          "actions?: ReactNode",
+          "title?: ReactNode",
+          "childTitle?: ReactNode",
+          "headingLevel?: 1|2 = 1",
+          "children?: ReactNode",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "Inside an AppShell, put the rows in sections (Figma Header/Dashboard): the shell pads each row and keeps the top bar its own.",
+        "Give the Search a placeholder that names what it searches (\\"Search leave requests\\").",
+        "Make filters Chip variant=\\"advanced\\" in controls, each opening its own Popover (harness: dashboard-header/filters-are-chips).",
+        "Write the result count with plural() and update it with the filters (\\"96 results\\", \\"1 result\\").",
+        "Pass the result count as plain text in subheading: the row draws it in Body/Base/Regular, the size of the text around it (user rule 2026-10-16; harness: dashboard-header/count-body).",
+        "Order actions Tertiary first and keep one Primary, last (harness: dashboard-header/one-primary).",
+        "Use only the props of the row's type: search on a navigation row does nothing (harness: dashboard-header/props-of-type)."
+      ],
+      "dont": [
+        "Don't use Buttons as filters in controls.",
+        "Don't make the result count a Heading or give it a heading or display text style: a count beside the filters is body text, not a title.",
+        "Don't put more than one Primary in actions.",
+        "Don't stack two navigation rows, or a navigation row under AppShell's top bar.",
+        "Don't leave type=\\"main\\" without a title (harness: dashboard-header/main-needs-title).",
+        "Don't widen the control-bar Search: the row draws it 240px wide, a toolbar Search's cap (the user's rule, 2026-10-25), and full width on a phone (harness: search/toolbar-width)."
+      ],
+      "rules": [
+        "search/toolbar-width",
+        "dashboard-header/props-of-type",
+        "dashboard-header/count-body",
+        "dashboard-header/one-primary",
+        "dashboard-header/main-needs-title",
+        "dashboard-header/filters-are-chips",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "form",
+      "title": "Form",
+      "file": "docs/guidelines/form.md",
+      "apiFile": "docs/api/form.json",
+      "figma": "No Figma component: composes .Primitives/Input Label + Help-Text, Spacing/Gap and the .Primitives/Modal/Actions pairing (694:9383)",
+      "import": "import { Form, FormField, FormFieldset, FormActions } from \\"@zen-ds/react\\";",
+      "purpose": "Collect a set of values and submit them. Form is a <form noValidate> laid out as a Stack; useFormState holds values and errors and binds every Zen field in one spread; FormField labels custom controls, FormFieldset groups choices and FormActions is the footer row.",
+      "use": [
+        "Anything that saves several values at once: sign-up, settings, create/edit, checkout.",
+        "A custom control that needs a label, help text and an error (Slider, ColorSelector, your own picker) → FormField.",
+        "A group of Checkbox or RadioButton rows with one legend and one error → FormFieldset (kind=\\"radio\\" for radios).",
+        "The Cancel + submit footer of a page or card form → FormActions (it stacks on phones and can stick to the bottom)."
+      ],
+      "avoid": [
+        "A 3–8 field create/edit flow in an overlay → ModalForm (desktop) or BottomSheet (phone), with onSubmit={form.handleSubmit}.",
+        "Settings that apply at once → Toggle, outside any Form.",
+        "A single inline edit (rename a title) → HeadingField, saved on blur.",
+        "Filtering a list → Search and Chip filters; nothing to submit."
+      ],
+      "props": {
+        "Form": [
+          "form?: FormSubmitSource",
+          "onSubmit?: (event: SubmitEvent<HTMLFormElement>) => unknown",
+          "gap?: none|ZenScaleInput|giant|xgiant|2xgiant = lg",
+          "invalidMessage?: (count: number) => string",
+          "noValidate?: boolean = true",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLFormElement>"
+        ],
+        "FormField": [
+          "label?: ReactNode",
+          "helpText?: ReactNode",
+          "error?: ReactNode",
+          "required?: boolean = false",
+          "optional?: boolean = false",
+          "labelTooltip?: boolean|ReactNode",
+          "labelAction?: ReactNode",
+          "controlId?: string",
+          "children: ReactElement",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ],
+        "FormFieldset": [
+          "legend: ReactNode",
+          "hideLegend?: boolean = false",
+          "kind?: group|checkbox|radio|toggle = group",
+          "direction?: column|row = column",
+          "gap?: none|ZenScaleInput|giant|xgiant|2xgiant",
+          "helpText?: ReactNode",
+          "error?: ReactNode",
+          "required?: boolean = false",
+          "optional?: boolean = false",
+          "children?: ReactNode",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLFieldSetElement>"
+        ],
+        "FormActions": [
+          "align?: end|start|between = end",
+          "sticky?: boolean = false",
+          "inset?: none|ZenScaleInput|4xl|ZenMargin",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Bind fields with the helpers ({...form.field(\\"email\\")}, {...form.selectField(\\"role\\")}, {...form.checkboxField(\\"terms\\")}); each one matches its field's own change signature.",
+        "Show an error when the user leaves a field with a bad value or submits, and clear it as soon as the value is fixed (useFormState does both).",
+        "Write each error as the fix: \\"Enter a valid email address, like name@company.com\\".",
+        "Group related fields in a Stack gap md (or a Grid columns={{ mobile: 1, desktop: 2 }}); Form spaces the groups lg.",
+        "Write Tertiary (Cancel) first and Primary (type=\\"submit\\", named for the outcome) last in FormActions: Primary lands on the right, or on top when the actions stack (harness: form/actions-order, form/submit-button).",
+        "Give every FormFieldset a legend, and kind=\\"radio\\" to a group of RadioButtons (harness: form-fieldset/needs-legend, form-fieldset/radio-kind).",
+        "Put field errors from the server on the field with setError; show a failed request (thrown by onSubmit, in submitError) in a Negative InlineMessage with a Try again action, keeping every value.",
+        "Show progress on the submit button while isSubmitting (\\"Saving…\\").",
+        "On a phone, use sticky FormActions so the main action stays above the home indicator while the fields scroll.",
+        "Mark the exception: when most fields are required, label only the optional ones (labelOptional / optional).",
+        "Using react-hook-form? Wrap each Zen field in its <Controller> and map value, the field's change callback (onValueChange(value) on every Zen field — or onChange(event) on the text fields — and onCheckedChange(checked) on Checkbox and Toggle), onBlur and error={fieldState.error?.message}; <Form onSubmit={handleSubmit(onValid)}> still focuses the first invalid field and announces the count."
+      ],
+      "dont": [
+        "Don't disable the submit button until the form is valid; let people submit, then focus and explain the first problem.",
+        "Don't show an error while someone is still typing a new value; wait until they leave the field or submit.",
+        "Don't put Toggles in a Form that is saved later; use a Checkbox, and keep instant Toggles outside the Form (harness: form/toggle-outside-form).",
+        "Don't wrap InputField, SelectField & co. in FormField; they already have label, helpText and error.",
+        "Don't nest a Form inside a ModalForm that has onSubmit (nested forms); pass form.handleSubmit to ModalForm instead.",
+        "Don't clear the fields after a failed submit, and don't use the placeholder as the label or for instructions."
+      ],
+      "rules": [
+        "api/overrides-studio-only",
+        "form/actions-order",
+        "form/submit-button",
+        "form/toggle-outside-form",
+        "form-fieldset/needs-legend",
+        "form-fieldset/radio-kind",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "link",
+      "title": "Link",
+      "file": "docs/guidelines/link.md",
+      "apiFile": "docs/api/link.json",
+      "figma": "Color/Content/Hyperlink (Default · Pressed · Visited) + Focus/Accent; code-first, no Figma component set",
+      "import": "import { Link } from \\"@zen-ds/react\\";",
+      "purpose": "Navigates to another page, section or site from inside text or next to it. It uses the Content/Hyperlink colours and takes the font of the text around it; actions on the page are Buttons.",
+      "use": [
+        "Links inside running text: help copy, descriptions, empty states, inline messages.",
+        "Standalone links to a related page (“View all invoices”, a footer link).",
+        "Other sites (docs, status page) in a new tab with external.",
+        "Client-side routes through your router's link: as={RouterLink} to=\\"/x\\".",
+        "A section head's See all / Show all (user, 2026-10-13: text takes less room than a button): tone=\\"inherit\\" (underlined) in a Body/Base/Medium Text; href when it opens the full list, as=\\"button\\" with aria-expanded when it expands the list in place."
+      ],
+      "avoid": [
+        "An action on this page (save, open a dialog, delete) → Button (level=\\"tertiary\\" or appearance=\\"flat\\").",
+        "A whole row or tile that opens something → ListItem href or a clickable Card.",
+        "Moving between app sections → Sidebar, Tabs or Bottom Navigation.",
+        "The path of parent pages → Breadcrumbs."
+      ],
+      "props": {
+        "Link": [
+          "href?: string",
+          "external?: boolean = false",
+          "underline?: hover|always|none = tone === inherit ? always : hover",
+          "tone?: hyperlink|inherit = hyperlink",
+          "visited?: boolean = false",
+          "as?: ElementType = a",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLAnchorElement>"
+        ]
+      },
+      "do": [
+        "Write link text that names the destination and makes sense on its own (“Billing settings”, “Status page”) (harness: link/vague-text).",
+        "Underline links inside running text with underline=\\"always\\", so they never rely on colour alone.",
+        "Open other sites with external: it adds the icon, the hidden “(opens in a new tab)” and rel=\\"noopener noreferrer\\" (harness: link/new-tab-is-external).",
+        "Render client-side routes with as={RouterLink}; the router's own props (to, replace) are forwarded.",
+        "Place a Link inside a Text or a line of copy: it takes that text style and size.",
+        "Keep tone=\\"inherit\\" links underlined (the default for inherit) in legal lines, captions and footers (harness: link/inherit-needs-underline).",
+        "Turn on visited only for content people scan repeatedly, such as search results and docs."
+      ],
+      "dont": [
+        "Don't use a Link for an action on the page (open a dialog, delete, save); that is a Button (harness: link/needs-href).",
+        "Don't write “click here”, “here”, “read more” or “learn more” as the whole link text (harness: link/vague-text).",
+        "Don't open a new tab with a bare target=\\"_blank\\", and don't open pages of the same app in a new tab (harness: link/new-tab-is-external).",
+        "Don't remove the underline (underline=\\"none\\") where nothing else says it is a link, such as inside a paragraph.",
+        "Don't put a Link inside a clickable row, card or button: nested interactive elements can't be reached reliably."
+      ],
+      "rules": [
+        "link/needs-href",
+        "link/vague-text",
+        "link/new-tab-is-external",
+        "link/inherit-needs-underline",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "menu",
+      "title": "Menu",
+      "file": "docs/guidelines/menu.md",
+      "apiFile": "docs/api/menu.json",
+      "figma": "Popover/Default + Primitives/Popover/Item (page 815:6432), composed as an action menu",
+      "import": "import { Menu, MenuItem, MenuSeparator, MenuGroup } from \\"@zen-ds/react\\";",
+      "purpose": "A button that opens a list of actions for an object: row actions in a table, a card's ⋯, an Edit or New menu. It uses the Popover surface and Popover/Item rows, follows the WAI-ARIA menu button pattern and floats in the overlay layer.",
+      "use": [
+        "Secondary actions on an object that don't fit as buttons (Rename, Duplicate, Move to…, Delete).",
+        "Row actions in a Table (TableActions) and a Card's Sub-Action.",
+        "A menu button in a toolbar or page header (Edit, Share, New) that groups related commands."
+      ],
+      "avoid": [
+        "Choosing a value (sort order, status, assignee) → SelectField, Segmented or Chip variant=\\"advanced\\" + Popover.",
+        "Moving between pages → Sidebar, Tabs or Link.",
+        "One or two actions → show them as buttons.",
+        "Forms or rich content → Dialog or SidePanel."
+      ],
+      "props": {
+        "Menu": [
+          "trigger: ReactElement",
+          "items?: MenuEntry[]",
+          "children?: ReactNode",
+          "onSelect?: (item: MenuItemData) => void",
+          "align?: start|end = start",
+          "open?: boolean",
+          "defaultOpen?: boolean = false",
+          "onOpenChange?: (open: boolean) => void",
+          "aria-label?: string",
+          "className?: string",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>"
+        ],
+        "MenuItem": [
+          "id?: string",
+          "label: string",
+          "icon?: IconName|ReactElement",
+          "caption?: ReactNode",
+          "shortcut?: string",
+          "danger?: boolean = false",
+          "disabled?: boolean = false",
+          "onSelect?: () => void",
+          "className?: string"
+        ],
+        "MenuSeparator": [
+          "className?: string"
+        ],
+        "MenuGroup": [
+          "label: string",
+          "children: ReactNode",
+          "className?: string"
+        ]
+      },
+      "do": [
+        "Name an icon-only trigger after its object, aria-label=\\"Actions for INV-1042\\"; the name also labels the menu.",
+        "Start labels with a verb and keep them to 1–3 words; end with “…” only when the action asks for more input (Move to…).",
+        "Group related actions under MenuGroup headings or between separators; put destructive actions last, marked danger.",
+        "Keep an action that is unavailable right now visible but disabled, with a caption that says why.",
+        "Use align=\\"end\\" when the trigger sits at the right end of a row or card.",
+        "Confirm a destructive choice in a negative Dialog, or offer Undo, after the menu closes; focus returns to the trigger.",
+        "Put menus straight into Table rows and Cards: the menu floats in the overlay layer, so overflow never clips it.",
+        "On a phone, use the same Menu: it opens as an action BottomSheet by itself (SelectField's rule: the nearest data-breakpoint, else ZenProvider's, is mobile), titled by aria-label or the trigger's name, captions as Subtext, group labels and separators kept, shortcuts left out. Don't build a second sheet for phones."
+      ],
+      "dont": [
+        "Don't use a Menu to pick a value or show a checked state; that is SelectField, Segmented or a Chip + Popover (harness: menu/not-for-selection).",
+        "Don't render a Menu without a trigger (harness: menu/needs-trigger), and don't open it on hover.",
+        "Don't put inputs, toggles or several lines of text inside menu items.",
+        "Don't open a menu from a menu item; open a Dialog or SidePanel for the next step.",
+        "Don't hide the one action people use most behind ⋯; show it as a button.",
+        "Don't mix items with and without icons in one menu."
+      ],
+      "rules": [
+        "api/overrides-studio-only",
+        "icon/unknown-name",
+        "menu/not-for-selection",
+        "menu/needs-trigger",
+        "interaction/no-noop-handler",
+        "interaction/controlled-needs-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "provider",
+      "title": "ZenProvider (app root)",
+      "file": "docs/guidelines/provider.md",
+      "apiFile": "docs/api/provider.json",
+      "figma": "Variable modes: Theme, Component Theme, Density, Radius, Emphasis, Breakpoint & Grids, Typography Configuration, Global Colors (Zen-High-Contrast)",
+      "import": "import { ZenProvider, ZenPortalProvider } from \\"@zen-ds/react\\";",
+      "purpose": "The root of every Zen UI. It sets the token modes (data-theme, data-density…), paints the page Canvas and text colour, and hosts the portal that overlays render into, so dialogs, toasts and menus follow the same modes.",
+      "use": [
+        "Wrapping the whole app once, right under React's root.",
+        "Switching a region to another mode (a dark hero, a mobile preview) with a nested provider.",
+        "Following the OS colour scheme with theme=\\"system\\".",
+        "Following the OS Increase Contrast setting with contrast=\\"system\\"."
+      ],
+      "avoid": [
+        "Styling a single component differently → its own props (level, size, theme).",
+        "Setting data-* attributes by hand → pass them as ZenProvider props.",
+        "Painting a card or panel → Card, Box or a Surface token; ZenProvider paints Canvas (the page)."
+      ],
+      "props": {
+        "ZenProvider": [
+          "theme?: light|dark|system",
+          "componentTheme?: neutral-s1|brand-s1|neutral-s2|brand-s2|neutral-s3|neutral-s4|neutral-s5|neutral-s6|neutral-s7",
+          "density?: compact|comfortable|studio",
+          "radius?: rounded|smooth|standard|luxury|studio",
+          "emphasis?: medium|strong|light",
+          "breakpoint?: auto|desktop|tablet|mobile",
+          "typography?: dashboard|popular|mobile|studio",
+          "brand?: zen",
+          "contrast?: standard|high|system",
+          "locale?: string",
+          "labels?: Partial<Omit<ZenLabels, richText|holdActions|opinion>> & { richText?: Partial<ZenLabels[richText]>; holdActions?: Partial<ZenLabels[holdActions]>; opinion?: Partial<ZenLabels[opinion]>; }",
+          "paint?: boolean = true",
+          "syncDocument?: boolean",
+          "portal?: boolean = true",
+          "toastPlacement?: bottom-center|bottom-right|top-center|top-right",
+          "as?: ElementType = div",
+          "id?: string",
+          "className?: string",
+          "style?: CSSProperties",
+          "children?: ReactNode"
+        ],
+        "ZenPortalProvider": [
+          "container: HTMLElement|null",
+          "children: ReactNode"
+        ]
+      },
+      "do": [
+        "Wrap the app in exactly one root ZenProvider and import \\"@zen-ds/react/styles.css\\" once.",
+        "Build phone apps with typography=\\"mobile\\" (and density=\\"comfortable\\" when targets are touch-first).",
+        "Offer light/dark with theme=\\"system\\" or a toggle that sets theme; never hard-code dark colours.",
+        "Nest a provider to switch a region's mode; unset props inherit from the parent.",
+        "Render overlays (Dialog, Toast, Menu…) anywhere inside the provider: they portal into its root and keep its modes.",
+        "Set locale=\\"vi\\" (or your app's language) once on the root: every Zen component's built-in text follows it; override single strings with labels={{ … }} and use a component's own prop (closeLabel, placeholder, aria-label) only for one-off wording."
+      ],
+      "dont": [
+        "Don't set data-theme or data-density on elements by hand, or paint the page background yourself.",
+        "Don't wrap every component in its own provider; one root plus the few regions that really switch modes.",
+        "Don't give a nested provider paint when it only changes typography or density inside a card; pass paint={false}."
+      ],
+      "rules": [
+        "theme/mixed-boxes",
+        "theme/mode-override",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "description-list",
+      "title": "Description List",
+      "file": "docs/guidelines/description-list.md",
+      "apiFile": "docs/api/description-list.json",
+      "figma": "Description List (14859:79180) + .Primitives/Description-List/Item (14859:78890), page ❖ Description List (14857:3)",
+      "import": "import { DescriptionList, DescriptionItem } from \\"@zen-ds/react\\";",
+      "purpose": "Shows read-only term → value pairs in a semantic dl: order summaries and receipts, contact and profile details, specs and metadata.",
+      "use": [
+        "Order summaries, receipts and invoices, closed by one total row (emphasis).",
+        "Contact, profile and account details, each row with an optional Edit or Copy action.",
+        "Product specs and record metadata (IDs, dates, owners) in Cards, Side Panels and Bottom Sheets."
+      ],
+      "avoid": [
+        "Records people compare, sort or select → Table.",
+        "Rows people open or navigate to → List + ListItem.",
+        "Editable forms → labelled fields (InputField, SelectField…); turn one row into a field only for a quick inline edit.",
+        "One key number → Metric / MetricCard."
+      ],
+      "props": {
+        "DescriptionList": [
+          "items?: DescriptionListItem[] = []",
+          "layout?: inline|stacked = inline",
+          "divider?: boolean = false",
+          "stackBelow?: number = 280",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLDListElement>"
+        ],
+        "DescriptionItem": [
+          "term: ReactNode",
+          "description: ReactNode",
+          "action?: ReactNode",
+          "emphasis?: boolean = false",
+          "className?: string",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Keep one end edge (user, 2026-10-04 / 10-06): every row ends on the list's end edge. A row action sits Gap/XSmall (8px) after its own value and takes room only in its row, as an iOS value cell with an accessory and Figma's Item (Content · Action): a row without an action keeps its value on the edge, so Copy on one DNS value next to Type and Host is fine. A Flat icon action lines its icon, not its 32px box, up with the edge. Amounts that add up to a total take no row actions (they must share one edge with the total): a one-off action there (remove a discount) is a removable Badge beside the term.",
+        "Use inline for short values (amounts, dates, statuses) and layout=\\"stacked\\" for long ones (addresses, emails, notes).",
+        "Format every value for people: currency with its symbol, dates written out (\\"2 October 2026\\"), IDs as users see them.",
+        "Close a calculation with one emphasis row, the total; the rows above it stay regular (harness: description-list/one-emphasis).",
+        "Keep terms short nouns in a stable order across screens (Subtotal, Shipping, Tax, Total).",
+        "Name row actions with their row: \`Edit<VisuallyHidden> email</VisuallyHidden>\` or \`aria-label=\\"Copy order number\\"\`.",
+        "Put the list inside a Card, Side Panel or Bottom Sheet body; it takes the container's width and stacks on its own when narrow."
+      ],
+      "dont": [
+        "Don't use it for data people scan across records or sort; use a Table.",
+        "Don't emphasise more than one row, or colour values beyond a status (a positive discount, a negative balance).",
+        "Don't add Divider elements inside the list; use divider (a dl only holds dt/dd groups).",
+        "Don't give a row more than one action, or a Primary button.",
+        "Don't truncate values; long values wrap, or use layout=\\"stacked\\"."
+      ],
+      "rules": [
+        "description-list/one-emphasis",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "action-bar",
+      "title": "Action Bar",
+      "file": "docs/guidelines/action-bar.md",
+      "apiFile": "docs/api/action-bar.json",
+      "figma": "No Figma component: the Bottom-Sheet footer pattern (Large buttons, padding 12/20) on Surface/Default with a Border/Neutral/Pale top rule and the System/Bottom-Indicator safe area",
+      "import": "import { ActionBar } from \\"@zen-ds/react\\";",
+      "purpose": "The footer bar that holds a screen's main actions: the mobile footer CTA (Large, full width, Primary on top), the phone dual footer (Large Tertiary · Primary side by side) and the sticky action row of desktop detail and edit pages (Tertiary · Primary at the end).",
+      "use": [
+        "Phone screens whose main action must stay reachable while the content scrolls (Add to cart, Continue, Place order).",
+        "Desktop edit and detail pages: Save changes / Undo changes next to an unsaved-changes status.",
+        "A running total or selection count next to the action that uses it (summary)."
+      ],
+      "avoid": [
+        "Actions of a Dialog, Side Panel or Bottom Sheet → their own primaryAction / secondaryAction footer.",
+        "App destinations → Bottom Navigation.",
+        "Actions on selected rows → Popover/Bulk-Action.",
+        "One button under a short form → a plain Button row after the fields."
+      ],
+      "props": {
+        "ActionBar": [
+          "position?: sticky|fixed|static = sticky",
+          "direction?: vertical|horizontal = vertical",
+          "surface?: default|alt|glass|none = default",
+          "primaryAction?: ActionBarAction",
+          "secondaryAction?: ActionBarAction",
+          "summary?: ReactNode",
+          "children?: ReactNode",
+          "overrides?: Readonly<Record<string, Readonly<Record<string, unknown>>>>",
+          "ref?: Ref<HTMLDivElement>"
+        ]
+      },
+      "do": [
+        "Hold one Primary, the screen's main action (harness: action-bar/one-primary).",
+        "On phones pick the direction by the actions: vertical when one main action leads (Add to cart, with Save for later below: Large full-width, Primary on top); horizontal when the two are a pair people choose between (Clear all · Show 6 prints, Decline · Accept: two Large buttons, Primary at the end) (harness: action-bar/full-width-size, action-bar/primary-order).",
+        "Prefer primaryAction / secondaryAction: they get the right size and order in both directions, so one set of actions serves phone and desktop.",
+        "Place a sticky bar as the last child of the scrolling content, inside the form it submits (type: \\"submit\\").",
+        "Say what the actions act on in the summary (\\"2 prints · $96.00\\", \\"3 unsaved changes\\") and announce changes with role=\\"status\\".",
+        "Disable the Primary only while its precondition is unmet, and say why in the summary (\\"No changes to save yet\\")."
+      ],
+      "dont": [
+        "Don't put two Primary buttons in the bar, or a Secondary as the alternative.",
+        "Don't use small buttons (2xs · xs · sm) in a vertical bar; stretched thin buttons read as fields.",
+        "Don't add a drop shadow or a tinted fill; the Pale top rule separates the bar.",
+        "Don't stack more than two actions on a phone; move the rest into the page or a More menu.",
+        "Don't use surface=\\"none\\" on a sticky or fixed bar; the content would scroll visibly under the buttons.",
+        "Don't pad the page for the home indicator yourself; the bar already clears the safe area."
+      ],
+      "rules": [
+        "api/overrides-studio-only",
+        "action-bar/one-primary",
+        "action-bar/primary-order",
+        "action-bar/full-width-size",
+        "interaction/no-noop-handler",
+        "interaction/action-without-handler"
+      ]
+    },
+    {
+      "slug": "image",
+      "title": "Image & Thumbnail",
+      "file": "docs/guidelines/image.md",
+      "apiFile": "docs/api/image.json",
+      "figma": "No Figma component: Image-Size scale (Thumbnail, the Avatar steps), Corner-Radius, Skeleton/Shapes while loading, Neutral/Pale frame + icon-image-line on error",
+      "import": "import { Image, Thumbnail } from \\"@zen-ds/react\\";",
+      "purpose": "Shows a picture in a ratio frame that keeps its size while loading (Skeleton) and fails gracefully (neutral placeholder, alt kept). Thumbnail is the fixed square for list rows, tables and pickers.",
+      "use": [
+        "Product, listing and article photos in cards and detail pages (Image with a ratio).",
+        "Galleries and feeds, with a caption (figure/figcaption) when the picture needs a credit or context.",
+        "Pictures in ListItem leading slots, Table media cells and pickers (Thumbnail on the Image-Size scale)."
+      ],
+      "avoid": [
+        "People → Avatar (initials fallback, status, stacks).",
+        "App or category symbols → DockIcon or Icon.",
+        "File types → FileIcon.",
+        "Decorative backgrounds → CSS on the container."
+      ],
+      "props": {
+        "Image": [
+          "radiusTopLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusTopRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomRight?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "radiusBottomLeft?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full",
+          "src?: string",
+          "alt: string",
+          "ratio?: ImageRatioName|number",
+          "fit?: cover|contain = cover",
+          "frame?: boolean = true",
+          "radius?: none|Exclude<ZenScaleInput, 3xs|3xsmall>|full = md",
+          "loading?: lazy|eager = lazy",
+          "caption?: ReactNode",
+          "className?: string",
+          "style?: CSSProperties",
+          "ref?: Ref<HTMLImageElement>"
+        ],
+        "Thumbnail": [
+          "src?: string",
+          "alt: string",
+          "size?: ZenScale|ZenScaleLong = md",
+          "shape?: rounded|circle|square = rounded",
+          "fit?: cover|contain = cover",
+          "loading?: lazy|eager = lazy",
+          "className?: string",
+          "style?: CSSProperties",
+          "ref?: Ref<HTMLImageElement>"
+        ]
+      },
+      "do": [
+        "Use frame={false} for a cut-out picture on a transparent background (a mascot, a product without its backdrop): the frame would show as a faint square around it.",
+        "Always pass alt: what the picture shows in context; alt=\\"\\" only when it is decorative or text beside it names it (harness: image/needs-alt).",
+        "Set ratio so the frame keeps its size while loading and nothing jumps when the picture arrives.",
+        "Use loading=\\"eager\\" only for the first picture on screen; keep the rest lazy.",
+        "Use Thumbnail md (40) in ListItem leading slots, sm (32) in captioned Table cells and xs (24) in plain ones.",
+        "When a picture fails, keep the frame and offer a way forward nearby (Try again, Replace).",
+        "Use fit=\\"contain\\" for logos, documents and cut-outs that must not be cropped."
+      ],
+      "dont": [
+        "Don't use a file name or \\"image of…\\" as alt (harness: image/alt-describes).",
+        "Don't repeat the caption or the row title in alt; screen readers would read it twice.",
+        "Don't size a picture with a fixed width and height; give it a ratio and let it fill its container.",
+        "Don't use Thumbnail for people; Avatar has initials, status and stacks.",
+        "Don't put text over a picture without a scrim or an overlay type that keeps it readable."
+      ],
+      "rules": [
+        "radius/redundant-corners",
+        "radius/full-mixed",
+        "image/needs-alt",
+        "image/alt-describes",
+        "interaction/no-noop-handler"
+      ]
+    },
+    {
+      "slug": "visually-hidden",
+      "title": "Visually Hidden",
+      "file": "docs/guidelines/visually-hidden.md",
+      "apiFile": "docs/api/visually-hidden.json",
+      "figma": "No Figma component: an accessibility primitive; a focused skip link is a Surface pill (Body/Base/Medium, Border/Neutral/Subtle ring, Focus/Accent outline)",
+      "import": "import { VisuallyHidden } from \\"@zen-ds/react\\";",
+      "purpose": "Adds text that only assistive technology reads: names for icon-only table headers, context for repeated links, status announcements, hidden headings and skip links that appear on focus.",
+      "use": [
+        "Column headers that show only an icon or nothing (Actions, Starred).",
+        "Context that makes repeated labels unique (\\"Read more about …\\", \\"Edit email\\").",
+        "Status messages for changes shown only visually (role=\\"status\\": \\"Link copied to the clipboard\\").",
+        "Skip links (as=\\"a\\" + focusable) and headings that name a region for screen-reader navigation."
+      ],
+      "avoid": [
+        "Naming an icon-only button → IconButton aria-label (it also shows the name as a tooltip).",
+        "Naming a field → its label, or aria-label when the context labels it.",
+        "Hiding content from everyone → don't render it.",
+        "Hiding decoration from screen readers → aria-hidden."
+      ],
+      "props": {
+        "VisuallyHidden": [
+          "as?: span|div|p|label|legend|a|h1|h2|h3|h4|h5|h6 = span",
+          "focusable?: boolean = false",
+          "href?: string",
+          "htmlFor?: string",
+          "children?: ReactNode",
+          "ref?: Ref<HTMLElement>"
+        ]
+      },
+      "do": [
+        "Start hidden text that continues a visible label with a space and no punctuation (\`Edit<VisuallyHidden> email</VisuallyHidden>\`) so the name reads as one phrase.",
+        "Render a status region from the start, empty, then change its text; a region inserted together with its message is often not announced.",
+        "Make the skip link the first focusable element of the page and point it at the main content (\`tabIndex={-1}\`).",
+        "Keep the visible label inside the accessible name (WCAG 2.5.3): add words, never replace them."
+      ],
+      "dont": [
+        "Don't hide a link or control without focusable; keyboard users would land on something invisible (harness: visually-hidden/focusable-shows).",
+        "Don't stuff keywords or long instructions into hidden text; screen-reader users hear every word.",
+        "Don't use display:none, visibility:hidden or the hidden attribute for screen-reader text; they remove it from the accessibility tree.",
+        "Don't hide a heading sighted people need too; show it."
+      ],
+      "rules": [
+        "visually-hidden/focusable-shows",
+        "interaction/no-noop-handler"
+      ]
+    }
+  ]
+}
+`;export{e as default};

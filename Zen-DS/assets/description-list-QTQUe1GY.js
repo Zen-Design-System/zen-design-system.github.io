@@ -1,0 +1,1 @@
+var e={DescriptionListItem:`interface DescriptionListItem { id?: string; term: ReactNode; description: ReactNode; action?: ReactNode; emphasis?: boolean; }`};export{e as types};

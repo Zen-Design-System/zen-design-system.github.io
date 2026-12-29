@@ -1,0 +1,1 @@
+var e={ContentTone:`type ContentTone = (typeof contentTones)[number]`,IconSize:`type IconSize = "2xs" | "xs" | "sm" | "base" | "md" | "lg" | "xl" | "2xl" | "3xl"`};export{e as types};

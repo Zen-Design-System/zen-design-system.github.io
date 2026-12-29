@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Zen Design System</title>
+    <script>
+      (function () {
+        var base = "/Zen-DS/";
+        var app = location.pathname.indexOf(base + "studio") === 0 ? base + "studio/" : base;
+        if (location.pathname !== app) location.replace(app + location.search + location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Page not found. <a href="/Zen-DS/">Open Zen Design System</a></p>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+var e={ToastItem:`interface ToastItem extends Omit<ToastProps, "onClose" | "className" | "ref"> { id: string | number; duration?: number | null; }`};export{e as types};

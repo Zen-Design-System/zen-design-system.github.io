@@ -1,0 +1,1 @@
+var e={PageHeaderBack:`interface PageHeaderBack { label: string; onClick: () => void; }`};export{e as types};

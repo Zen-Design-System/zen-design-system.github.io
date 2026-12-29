@@ -1,0 +1,1 @@
+var e={OpinionEmotion:`type OpinionEmotion = "very-disappointed" | "😡" | "Very Disappointed" | "disappointed" | "🙁" | "Disappointed" | "neutral" | "😐" | "Neutral" | "happy" | "😊" | "Happy" | "very-happy" | "😍" | "Very Happy"["id"]`};export{e as types};

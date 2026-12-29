@@ -1,0 +1,1 @@
+var e={ColorFormat:`type ColorFormat = "hex" | "rgb" | "hsl" | "hsb"`};export{e as types};

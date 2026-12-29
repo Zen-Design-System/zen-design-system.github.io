@@ -1,0 +1,1 @@
+var e={FlagName:`type FlagName = (typeof flagNames)[number]`};export{e as types};

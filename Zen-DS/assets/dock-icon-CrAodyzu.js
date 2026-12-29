@@ -1,0 +1,1 @@
+var e={DockIconTheme:`type DockIconTheme = (typeof dockIconThemes)[number]`};export{e as types};

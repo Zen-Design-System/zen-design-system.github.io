@@ -1,0 +1,1 @@
+var e={BreadcrumbEmphasis:`type BreadcrumbEmphasis = "default" | "medium"`,BreadcrumbItemData:`type BreadcrumbItemData = { id: string; label: ReactNode; href?: string; icon?: IconName | ReactNode; level?: BreadcrumbLevel; emphasis?: BreadcrumbEmphasis; state?: "default" | "hover"; dash?: boolean; }`,BreadcrumbLevel:`type BreadcrumbLevel = "master" | "sub"`};export{e as types};

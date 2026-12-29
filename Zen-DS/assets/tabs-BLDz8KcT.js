@@ -1,0 +1,1 @@
+var e={TabOption:`type TabOption = { id: string; label?: ReactNode; icon?: IconName | ReactNode; badge?: number | string; disabled?: boolean; "aria-label"?: string; }`};export{e as types};

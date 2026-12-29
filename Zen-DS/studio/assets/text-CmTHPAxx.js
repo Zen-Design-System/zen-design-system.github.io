@@ -1,0 +1,1 @@
+var e={ContentTone:`type ContentTone = (typeof contentTones)[number]`};export{e as types};

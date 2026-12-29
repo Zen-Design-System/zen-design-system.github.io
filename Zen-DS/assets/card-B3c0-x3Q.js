@@ -1,0 +1,1 @@
+var e={CardSubAction:`interface CardSubAction { label: string; icon?: IconName | ReactElement; onClick?: () => void; }`,Responsive:`type Responsive<T> = T | { desktop?: T; tablet?: T; mobile?: T }`};export{e as types};

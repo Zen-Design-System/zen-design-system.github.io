@@ -1,0 +1,1 @@
+var e={AiChatAction:`interface AiChatAction { icon: IconName | ReactElement; label: string; onClick?: () => void; pressed?: boolean; }`,AiChatSuggestion:`interface AiChatSuggestion { label: string; icon?: IconName | ReactElement; onClick?: () => void; }`};export{e as types};

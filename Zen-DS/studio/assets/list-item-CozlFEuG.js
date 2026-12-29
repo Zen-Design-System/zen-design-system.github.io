@@ -1,0 +1,1 @@
+var e={ContentTone:`type ContentTone = (typeof contentTones)[number]`,Responsive:`type Responsive<T> = T | { desktop?: T; tablet?: T; mobile?: T }`};export{e as types};

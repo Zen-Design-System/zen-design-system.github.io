@@ -1,0 +1,1 @@
+var e={AvatarStatusValue:`type AvatarStatusValue = "active" | "disabled" | "pending" | "inactive"`};export{e as types};

@@ -1,0 +1,1 @@
+import{t as e}from"./typography-configuration-BnSWKxhA.js";export{e as default};

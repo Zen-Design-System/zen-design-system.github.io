@@ -1,0 +1,1 @@
+var e={ColorOption:`interface ColorOption { value: string; label: string; contrast?: "light" | "dark"; }`};export{e as types};

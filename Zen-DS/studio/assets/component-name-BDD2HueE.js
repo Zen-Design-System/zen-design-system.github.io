@@ -1,0 +1,1 @@
+function e(e){let t=String(e??``).normalize(`NFD`).replace(/[̀-ͯ]/g,``).replace(/đ/g,`d`).replace(/Đ/g,`D`).split(/[^A-Za-z0-9]+/).filter(Boolean).map(e=>e.charAt(0).toUpperCase()+e.slice(1)).join(``);return/^[A-Za-z]/.test(t)?t:`Studio${t}`}export{e as t};
