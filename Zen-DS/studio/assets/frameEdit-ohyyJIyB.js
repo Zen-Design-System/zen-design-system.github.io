@@ -1,0 +1,1 @@
+import{t as e}from"./frameEdit-Bu7V1wYY.js";export{e as copyFrame};

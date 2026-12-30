@@ -1,0 +1,1 @@
+import{nt as e}from"./drawTool-B1rQ2o5c.js";export{e as pasteOnBoard};
